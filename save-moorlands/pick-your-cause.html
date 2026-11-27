@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick Your Cause. Share Your Voice. — Save Moorlands Elementary</title>
+  <style>
+    /* SaveMoorlands.com Editorial Design System */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8f7f3;
+      color: #172b4b;
+      font-family: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .font-editorial {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    /* Warm Mustang Navy Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #10244a 0%, #163060 62%, #1d284d 100%);
+      border-top: 5px solid #83051d;
+      border-bottom: 4px solid #83051d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 18%, rgba(131, 5, 29, 0.24) 0%, transparent 52%);
+      pointer-events: none;
+    }
+
+    /* Grid wrapper: unified 3-col grid on screen, clean 2-page groups in print */
+    .causes-grid-wrapper {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 720px) {
+      .causes-grid-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .causes-grid-wrapper {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .print-page-group-1,
+    .print-page-group-2 {
+      display: contents;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* Cause Cards */
+    .cause-card {
+      background-color: #ffffff;
+      border: 1px solid #dce3ed;
+      border-top: 4px solid var(--card-accent, #83051d);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(16, 36, 74, 0.05);
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cause-card:hover {
+      box-shadow: 0 6px 18px rgba(16, 36, 74, 0.09);
+      transform: translateY(-1px);
+    }
+
+    .cause-card[data-claimed="true"] {
+      border-color: #83051d;
+      box-shadow: 0 0 0 1px rgba(131, 5, 29, 0.25), 0 6px 18px rgba(131, 5, 29, 0.09);
+    }
+
+    .cause-card.is-hidden {
+      display: none;
+    }
+
+    .card-icon-badge {
+      background-color: var(--card-tint, #f9eef0);
+      color: var(--card-accent, #83051d);
+      border: 1px solid var(--card-tint-border, #edd3d8);
+    }
+
+    .quote-box {
+      background-color: var(--card-tint, #f9eef0);
+      border-left: 3px solid var(--card-accent, #83051d);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .claim-footer {
+      border-top: 1px solid #e7ebf2;
+      background-color: #fcfbf9;
+      border-radius: 0 0 11px 11px;
+      transition: background-color 150ms ease;
+    }
+
+    .cause-card[data-claimed="true"] .claim-footer {
+      background-color: #f9eef0;
+      border-top-color: #e8cdd3;
+    }
+
+    .claimed-pill {
+      display: none;
+      background-color: #83051d;
+      color: #ffffff;
+    }
+
+    .cause-card[data-claimed="true"] .claimed-pill {
+      display: inline-flex;
+    }
+
+    /* Custom Checkbox (screen + crisp printable box) */
+    .claim-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.75px solid #58677c;
+      border-radius: 4px;
+      background-color: #ffffff;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .claim-checkbox::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      transform: scale(0);
+      transition: transform 110ms ease;
+      background-color: #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    .claim-checkbox:checked {
+      background-color: #83051d;
+      border-color: #83051d;
+    }
+
+    .claim-checkbox:checked::before {
+      transform: scale(1);
+    }
+
+    /* Filter Pills */
+    .filter-pill {
+      border: 1px solid #dce3ed;
+      background-color: #ffffff;
+      color: #172b4b;
+      transition: all 140ms ease;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      background-color: #eef2f8;
+      border-color: #b9c7dc;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background-color: #10244a;
+      color: #ffffff;
+      border-color: #10244a;
+    }
+
+    .filter-pill[aria-pressed="true"] .pill-count {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .pill-count {
+      background-color: #eef2f8;
+      color: #58677c;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      background-color: #ffffff;
+      color: #10244a;
+      border: 1px solid #cfd8e6;
+      transition: all 140ms ease;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: #10244a;
+      color: #ffffff;
+      border-color: #10244a;
+    }
+
+    .copy-btn.is-copied {
+      background-color: #1f6b48;
+      color: #ffffff;
+      border-color: #1f6b48;
+    }
+
+    .pill-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+    .pill-strip::-webkit-scrollbar-thumb {
+      background: #dce3ed;
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       PAGE 3: SPEAKER'S DATA & CITATION REFERENCE (SCREEN + PRINT)
+       ===================================================================== */
+    .citation-section {
+      margin-top: 2rem;
+    }
+
+    .citation-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    .citation-table thead th {
+      background-color: #10244a;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 3px solid #83051d;
+    }
+
+    .citation-table tbody td {
+      padding: 8.5px 11px;
+      border-bottom: 1px solid #e2e7f0;
+      vertical-align: top;
+      color: #172b4b;
+    }
+
+    .citation-table tbody tr:nth-child(even) td {
+      background-color: #faf9f6;
+    }
+
+    .citation-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cause-num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .citation-source-text {
+      color: #364966;
+      font-style: italic;
+    }
+
+    .mic-tip-box {
+      background: linear-gradient(135deg, #10244a 0%, #17305e 100%);
+      border-left: 4px solid #83051d;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       EXACT 3-PAGE US LETTER PRINT LAYOUT
+       Page 1: Warm Hero Header + Causes 1–6 (2 clean rows of 3) + Page 3 Cue
+       Page 2: Running Header + Causes 7–9 (1 row of 3) + Notes + Warm Footer
+       Page 3: Running Header + Data & Official Citations Table + Mic Tip Box
+       ===================================================================== */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.30in 0.34in;
+      }
+
+      html, body {
+        background-color: #ffffff !important;
+        color: #172b4b !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .print-only-flex {
+        display: flex !important;
+      }
+
+      .page-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Compact Editorial Hero for Page 1 */
+      .hero-banner {
+        border-radius: 8px !important;
+        padding: 11px 16px 10px 16px !important;
+        margin-bottom: 8px !important;
+        border-top-width: 4px !important;
+        border-bottom-width: 3px !important;
+      }
+
+      .hero-eyebrow {
+        font-size: 8px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .hero-title {
+        font-size: 20px !important;
+        line-height: 1.1 !important;
+        margin-bottom: 4px !important;
+      }
+
+      .hero-intro {
+        font-size: 9.8px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 0 !important;
+      }
+
+      .hero-tips {
+        display: none !important;
+      }
+
+      /* Split into two crisp 3-column print groups */
+      .causes-grid-wrapper {
+        display: block !important;
+      }
+
+      .print-page-group-1,
+      .print-page-group-2 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+      }
+
+      .print-page-1-cue {
+        margin-top: 8px !important;
+        font-size: 8.5px !important;
+      }
+
+      .print-page-2-header {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-bottom: 10px !important;
+      }
+
+      /* Always print all 9 cards even if filtered on screen */
+      .cause-card,
+      .cause-card.is-hidden {
+        display: flex !important;
+        box-shadow: none !important;
+        transform: none !important;
+        border-radius: 7.5px !important;
+        border-width: 1px !important;
+        border-top-width: 3.5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .cause-card-body {
+        padding: 8.5px 9.5px 7.5px 9.5px !important;
+      }
+
+      .card-top-meta {
+        margin-bottom: 4.5px !important;
+      }
+
+      .card-icon-badge {
+        width: 23px !important;
+        height: 23px !important;
+        border-radius: 5.5px !important;
+      }
+
+      .card-icon-badge svg {
+        width: 13.5px !important;
+        height: 13.5px !important;
+      }
+
+      .card-kicker {
+        font-size: 7.7px !important;
+      }
+
+      .card-title {
+        font-size: 12.4px !important;
+        line-height: 1.16 !important;
+        margin-bottom: 4.5px !important;
+      }
+
+      .card-hook {
+        font-size: 8.95px !important;
+        line-height: 1.28 !important;
+        margin-bottom: 5.5px !important;
+        padding-bottom: 4.5px !important;
+      }
+
+      .card-facts {
+        gap: 4px !important;
+        margin-bottom: 6.5px !important;
+      }
+
+      .card-facts li {
+        font-size: 8.9px !important;
+        line-height: 1.3 !important;
+      }
+
+      .card-facts li span.w-1\.5 {
+        margin-top: 4.5px !important;
+      }
+
+      .quote-box {
+        padding: 6px 7.5px !important;
+        border-radius: 0 5.5px 5.5px 0 !important;
+      }
+
+      .quote-label {
+        font-size: 7.4px !important;
+        margin-bottom: 2.5px !important;
+      }
+
+      .quote-text {
+        font-size: 8.85px !important;
+        line-height: 1.3 !important;
+      }
+
+      .claim-footer,
+      .claimed-pill {
+        display: none !important;
+      }
+
+      .cause-card-body {
+        padding: 9.5px 10px 9.5px 10px !important;
+      }
+
+      /* Print Page 2 Notes & Warm Footer */
+      .print-notes-card {
+        margin-top: 12px !important;
+        padding: 12px 15px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .warm-footer {
+        margin-top: 12px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .footer-dates-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+
+      .footer-date-tile {
+        padding: 7px 8.5px !important;
+      }
+
+      .footer-date-tile .date-kicker {
+        font-size: 9.4px !important;
+      }
+
+      .footer-date-tile .date-label {
+        font-size: 10px !important;
+        line-height: 1.24 !important;
+      }
+
+      .source-footer-line {
+        margin-top: 8px !important;
+        font-size: 8.5px !important;
+      }
+
+      /* =====================================================================
+         PAGE 3 PRINT RULES: FORCED BREAK + SINGLE-PAGE POCKET REFERENCE
+         ===================================================================== */
+      .citation-section {
+        break-before: page !important;
+        page-break-before: always !important;
+        margin-top: 0 !important;
+      }
+
+      .citation-screen-header {
+        display: none !important;
+      }
+
+      .citation-page-header {
+        margin-bottom: 9px !important;
+      }
+
+      .citation-intro-strip {
+        padding: 8px 12px !important;
+        margin-bottom: 9px !important;
+        border-radius: 7px !important;
+      }
+
+      .citation-intro-strip h2 {
+        font-size: 15.5px !important;
+        line-height: 1.16 !important;
+        margin-bottom: 3px !important;
+      }
+
+      .citation-intro-strip p {
+        font-size: 8.8px !important;
+        line-height: 1.32 !important;
+      }
+
+      .citation-table-wrap {
+        border-radius: 7px !important;
+        box-shadow: none !important;
+      }
+
+      .citation-table {
+        font-size: 9.2px !important;
+        line-height: 1.34 !important;
+      }
+
+      .citation-table thead th {
+        font-size: 8.4px !important;
+        padding: 7.5px 9px !important;
+        border-bottom-width: 2.5px !important;
+      }
+
+      .citation-table tbody td {
+        padding: 7.5px 9px !important;
+      }
+
+      .citation-table tbody tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .cause-num-pill {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 9.2px !important;
+        border-radius: 4.5px !important;
+      }
+
+      .cause-ref-title {
+        font-size: 9.5px !important;
+        line-height: 1.22 !important;
+      }
+
+      .mic-tip-box {
+        margin-top: 11px !important;
+        padding: 11px 14px !important;
+        border-radius: 7.5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .mic-tip-box h3 {
+        font-size: 11.8px !important;
+        margin-bottom: 5px !important;
+      }
+
+      .mic-tip-list {
+        gap: 4.5px !important;
+      }
+
+      .mic-tip-list li {
+        font-size: 9px !important;
+        line-height: 1.35 !important;
+      }
+
+      .page3-footer-line {
+        margin-top: 8px !important;
+        font-size: 8.3px !important;
+      }
+    }
+  </style>
+  <style id="tailwind-precompiled">
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.bottom-4{bottom:1rem}.right-4{right:1rem}.z-10{z-index:10}.z-40{z-index:40}.col-span-5{grid-column:span 5 / span 5}.col-span-7{grid-column:span 7 / span 7}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3\.5{margin-bottom:0.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-8{height:2rem}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-8{width:2rem}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-\[1180px\]{max-width:1180px}.max-w-\[960px\]{max-width:960px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.scroll-mt-20{scroll-margin-top:5rem}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-\[3px\]{border-bottom-width:3px}.border-l-4{border-left-width:4px}.border-l-\[3px\]{border-left-width:3px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#10244a\]{--tw-border-opacity:1;border-color:rgb(16 36 74 / var(--tw-border-opacity, 1))}.border-\[\#10244a\]\/15{border-color:rgb(16 36 74 / 0.15)}.border-\[\#83051d\]{--tw-border-opacity:1;border-color:rgb(131 5 29 / var(--tw-border-opacity, 1))}.border-\[\#b5223d\]{--tw-border-opacity:1;border-color:rgb(181 34 61 / var(--tw-border-opacity, 1))}.border-\[\#c5cedb\]{--tw-border-opacity:1;border-color:rgb(197 206 219 / var(--tw-border-opacity, 1))}.border-\[\#cbd5e1\]{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-\[\#dce3ed\]{--tw-border-opacity:1;border-color:rgb(220 227 237 / var(--tw-border-opacity, 1))}.border-\[\#dedbd5\]{--tw-border-opacity:1;border-color:rgb(222 219 213 / var(--tw-border-opacity, 1))}.border-\[\#e2e7f0\]{--tw-border-opacity:1;border-color:rgb(226 231 240 / var(--tw-border-opacity, 1))}.border-\[\#e4c2ca\]{--tw-border-opacity:1;border-color:rgb(228 194 202 / var(--tw-border-opacity, 1))}.border-\[\#eceae4\]{--tw-border-opacity:1;border-color:rgb(236 234 228 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-l-\[\#10244a\]{--tw-border-opacity:1;border-left-color:rgb(16 36 74 / var(--tw-border-opacity, 1))}.border-l-\[\#2c4a7c\]{--tw-border-opacity:1;border-left-color:rgb(44 74 124 / var(--tw-border-opacity, 1))}.border-l-\[\#83051d\]{--tw-border-opacity:1;border-left-color:rgb(131 5 29 / var(--tw-border-opacity, 1))}.bg-\[\#10244a\]{--tw-bg-opacity:1;background-color:rgb(16 36 74 / var(--tw-bg-opacity, 1))}.bg-\[\#2c4a7c\]{--tw-bg-opacity:1;background-color:rgb(44 74 124 / var(--tw-bg-opacity, 1))}.bg-\[\#83051d\]{--tw-bg-opacity:1;background-color:rgb(131 5 29 / var(--tw-bg-opacity, 1))}.bg-\[\#83051d\]\/85{background-color:rgb(131 5 29 / 0.85)}.bg-\[\#e64663\]{--tw-bg-opacity:1;background-color:rgb(230 70 99 / var(--tw-bg-opacity, 1))}.bg-\[\#f8f7f3\]{--tw-bg-opacity:1;background-color:rgb(248 247 243 / var(--tw-bg-opacity, 1))}.bg-\[\#f9eef0\]{--tw-bg-opacity:1;background-color:rgb(249 238 240 / var(--tw-bg-opacity, 1))}.bg-\[\#fcfbf9\]{--tw-bg-opacity:1;background-color:rgb(252 251 249 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-0\.5{padding-bottom:0.125rem}.pb-2{padding-bottom:0.5rem}.pb-2\.5{padding-bottom:0.625rem}.pl-3\.5{padding-left:0.875rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[17\.5px\]{font-size:17.5px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.08em\]{letter-spacing:0.08em}.tracking-\[0\.09em\]{letter-spacing:0.09em}.tracking-\[0\.11em\]{letter-spacing:0.11em}.tracking-\[0\.12em\]{letter-spacing:0.12em}.tracking-\[0\.13em\]{letter-spacing:0.13em}.tracking-\[0\.14em\]{letter-spacing:0.14em}.tracking-\[0\.1em\]{letter-spacing:0.1em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#10244a\]{--tw-text-opacity:1;color:rgb(16 36 74 / var(--tw-text-opacity, 1))}.text-\[\#172b4b\]{--tw-text-opacity:1;color:rgb(23 43 75 / var(--tw-text-opacity, 1))}.text-\[\#2c4a7c\]{--tw-text-opacity:1;color:rgb(44 74 124 / var(--tw-text-opacity, 1))}.text-\[\#58677c\]{--tw-text-opacity:1;color:rgb(88 103 124 / var(--tw-text-opacity, 1))}.text-\[\#690e2c\]{--tw-text-opacity:1;color:rgb(105 14 44 / var(--tw-text-opacity, 1))}.text-\[\#83051d\]{--tw-text-opacity:1;color:rgb(131 5 29 / var(--tw-text-opacity, 1))}.text-\[\#eef2f8\]{--tw-text-opacity:1;color:rgb(238 242 248 / var(--tw-text-opacity, 1))}.text-\[\#f3d4da\]{--tw-text-opacity:1;color:rgb(243 212 218 / var(--tw-text-opacity, 1))}.text-\[\#ffd6de\]{--tw-text-opacity:1;color:rgb(255 214 222 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-\[\#e64663\]{-webkit-text-decoration-color:#e64663;text-decoration-color:#e64663}.decoration-2{text-decoration-thickness:2px}.underline-offset-2{text-underline-offset:2px}.accent-\[\#83051d\]{accent-color:#83051d}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-\[\#83051d\]:hover{--tw-border-opacity:1;border-color:rgb(131 5 29 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#19356b\]:hover{--tw-bg-opacity:1;background-color:rgb(25 53 107 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#690e2c\]:hover{--tw-bg-opacity:1;background-color:rgb(105 14 44 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#83051d\]:hover{--tw-bg-opacity:1;background-color:rgb(131 5 29 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#eef2f8\]:hover{--tw-bg-opacity:1;background-color:rgb(238 242 248 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:text-\[\#10244a\]:hover{--tw-text-opacity:1;color:rgb(16 36 74 / var(--tw-text-opacity, 1))}.hover\:text-\[\#83051d\]:hover{--tw-text-opacity:1;color:rgb(131 5 29 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-\[\#10244a\]:focus{--tw-border-opacity:1;border-color:rgb(16 36 74 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:self-center{align-self:center}.sm\:overflow-visible{overflow:visible}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.sm\:pb-0{padding-bottom:0px}.sm\:text-\[15\.5px\]{font-size:15.5px}.sm\:text-\[34px\]{font-size:34px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}}@media (min-width: 1024px){.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-end{justify-content:flex-end}.lg\:justify-between{justify-content:space-between}}
+  </style>
+</head>
+<body>
+
+  <nav class="no-print" style="background:#0b1a36;border-bottom:2px solid #83051d;padding:7px 14px;font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:12px;">
+    <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
+        <a href="index.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">Toolkit Home</a><a href="top-5-facts.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">1. Top 5 Reasons</a><a href="pick-your-cause.html" style="background:#83051d;color:#fff;padding:5px 10px;border-radius:6px;font-weight:700;text-decoration:none;white-space:nowrap;">2. Pick Your Cause & Email</a><a href="reach-the-board.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">3. Reach the 5 Directors</a>
+      </div>
+      <a href="pdfs/Handout_2_Pick_Your_Cause_Worksheet.pdf" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#ffffff;padding:5px 11px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">
+        Download Print PDF &darr;
+      </a>
+    </div>
+  </nav>
+
+  <div class="page-shell max-w-[1180px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ================================================================
+         WARM MUSTANG NAVY HERO HEADER
+         ================================================================ -->
+    <header class="hero-banner rounded-2xl px-5 sm:px-8 py-6 sm:py-7 text-white shadow-md mb-5">
+      <div class="relative z-10">
+        <div class="hero-eyebrow flex flex-wrap items-center justify-between gap-2 mb-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#f3d4da]">
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#e64663]"></span>
+            Save Moorlands Elementary · Parent Action Handout
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/90 tracking-[0.08em] text-[10px]">savemoorlands.com</span>
+        </div>
+
+        <h1 class="hero-title font-editorial text-2xl sm:text-[34px] font-bold tracking-tight leading-tight text-white mb-2.5">
+          Pick Your Cause. Share Your Voice.
+        </h1>
+
+        <p class="hero-intro text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#eef2f8] max-w-[960px] mb-4">
+          When 20 parents give the same speech, it blends together. When 20 parents each pick <strong class="text-white font-semibold underline decoration-[#e64663] decoration-2 underline-offset-2">ONE issue</strong> they care about, the Board has to listen. Pick your cause and put it in your own words! <span class="text-[#f3d4da] font-medium whitespace-nowrap">Full numbers &amp; exact NSD page citations on Page 3 &rarr;</span>
+        </p>
+
+        <div class="hero-tips flex flex-wrap items-center gap-2 text-xs text-white/90">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+            <strong class="text-[#ffd6de]">1.</strong> Pick 1 cause below
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+            <strong class="text-[#ffd6de]">2.</strong> Add 1 personal detail about your family
+          </span>
+          <a href="mailto:schoolboard@nsd.org?subject=Please%20Keep%20Moorlands%20Elementary%20Open" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#83051d]/85 hover:bg-[#83051d] border border-[#b5223d] transition-colors">
+            <strong class="text-white">3.</strong> Share in 2 minutes at a hearing or email <span class="underline">schoolboard@nsd.org</span>
+          </a>
+          <a href="#citations-reference" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 transition-colors font-medium text-[#ffd6de]">
+            Full numbers &amp; exact NSD page citations (Page 3) &rarr;
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         INTERACTIVE FILTER & PRINT BAR (SCREEN ONLY)
+         ================================================================ -->
+    <div class="no-print bg-white border border-[#dedbd5] rounded-xl px-3.5 py-2.5 mb-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <!-- Category Filter Pills -->
+      <div class="pill-strip flex items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-0.5 sm:pb-0" role="group" aria-label="Filter causes by theme">
+        <button type="button" class="filter-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-filter="all" aria-pressed="true">
+          All 9 Causes <span class="pill-count px-1.5 py-0.5 rounded-full text-[10.5px] font-bold">9</span>
+        </button>
+        <button type="button" class="filter-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-filter="money" aria-pressed="false">
+          Voter Trust &amp; Money <span class="pill-count px-1.5 py-0.5 rounded-full text-[10.5px] font-bold">3</span>
+        </button>
+        <button type="button" class="filter-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-filter="kids" aria-pressed="false">
+          Kids, Classrooms &amp; Safety <span class="pill-count px-1.5 py-0.5 rounded-full text-[10.5px] font-bold">3</span>
+        </button>
+        <button type="button" class="filter-pill inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-filter="fairness" aria-pressed="false">
+          Fairness &amp; Process <span class="pill-count px-1.5 py-0.5 rounded-full text-[10.5px] font-bold">3</span>
+        </button>
+      </div>
+
+      <!-- Email Draft Jump & Print Button -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 shrink-0">
+        <div class="inline-flex items-center gap-1.5">
+          <a href="#email-draft-builder" id="draft-jump-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#10244a] hover:bg-[#19356b] text-white text-xs font-semibold shadow-sm transition-colors whitespace-nowrap">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span id="claim-counter-text">Draft My Email</span>
+          </a>
+          <button id="clear-claims-btn" type="button" class="hidden px-2 py-1 rounded text-[11px] font-semibold underline text-[#83051d] hover:text-[#10244a] cursor-pointer">Clear</button>
+        </div>
+
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#83051d] hover:bg-[#690e2c] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Save 3-Page PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ALL 9 CAUSES GRID
+         (Single unified 3-col grid on screen; clean Page 1 [1-6] & Page 2 [7-9] in print)
+         ================================================================ -->
+    <main class="causes-grid-wrapper">
+
+      <!-- PRINT PAGE 1 GROUP: CAUSES 1–6 -->
+      <div class="print-page-group-1">
+
+        <!-- CAUSE 1: Mustang Burgundy -->
+        <article class="cause-card" data-cause="1" data-category="money" data-claimed="false" style="--card-accent:#83051d; --card-tint:#f9eef0; --card-tint-border:#e9cbd2;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Ballot / Trust Checkmark Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <path d="M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path>
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#83051d] truncate">Cause 1 · Voter Trust</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              The Feb. 2026 Bond Bait-and-Switch
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You voted yes on the Feb. 2026 bond believing Moorlands would be invested in, not closed.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>Just 8 months ago, voters passed a <strong class="text-[#10244a]">$698M bond</strong> promising <strong class="text-[#10244a]">$7.02M for Moorlands</strong>—part of <strong class="text-[#10244a]">$33.7M</strong> across all 4 targeted schools ($6.01M Cottage Lake, $5.61M Sunrise, $15.03M Hollywood Hill).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>Closing Moorlands right after asking families to tax themselves breaks community trust and puts the future 2030 bond at real risk.</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#83051d]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-1" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;I voted yes on the $698M February bond trusting Northshore&rsquo;s promise to invest $7.02M in Moorlands—and $33.7M across these four schools. Proposing closure eight months later feels like a bait-and-switch that jeopardizes the 2030 bond.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="1" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 2: Mustang Navy -->
+        <article class="cause-card" data-cause="2" data-category="kids" data-claimed="false" style="--card-accent:#10244a; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Schoolhouse / Classroom Space Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10.5L12 4l9 6.5"></path>
+                    <path d="M5 9.5V20h14V9.5"></path>
+                    <path d="M9.5 20v-5.5h5V20"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#10244a] truncate">Cause 2 · Classrooms &amp; SpEd</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              Arrowhead Overcrowding &amp; Special Ed Space
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You care about Special Ed inclusion, support rooms, and keeping kids out of aging portables.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>Arrowhead has only <strong class="text-[#10244a]">326 permanent seats</strong> (408 total w/ portables) for <strong class="text-[#10244a]">463 incoming students (142%)</strong>, relying on 1988–1997 poor-condition portables with $2.0M ($3.1M escalated) <strong class="text-[#10244a]">not funded</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>Moorlands already fits everyone indoors inside <strong class="text-[#10244a]">510 permanent seats = 0 portables</strong>, protecting Special Ed rooms.</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#10244a]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-2">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-2" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;Arrowhead only has 326 permanent seats for 463 incoming students—142% of permanent capacity—relying on 1988–1997 portables with no funded fix. Moorlands already has 510 permanent seats and zero portables. Why squeeze Special Ed into aging portables?&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="2" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 3: Warm Slate -->
+        <article class="cause-card" data-cause="3" data-category="kids" data-claimed="false" style="--card-accent:#2c4a7c; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Walking / Safe Route Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="13" cy="4.5" r="2"></circle>
+                    <path d="M9.5 11.5l2.5-2.5 3 2 2.5 1"></path>
+                    <path d="M12 9l-1 5.5-3.5 5"></path>
+                    <path d="M11 14.5l4.5 2 1.5 3.5"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#2c4a7c] truncate">Cause 3 · Safety &amp; Walkability</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              Walkability &amp; Kenmore Traffic Safety
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> Your child walks to school or you&rsquo;ve seen Arrowhead&rsquo;s drop-off line backing up onto the street.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span><strong class="text-[#10244a]">199 walkers</strong> lose walkability, yet the 4 new bus routes only seat <strong class="text-[#10244a]">148 AM / 159 PM</strong>—leaving <strong class="text-[#10244a]">40–51 kids</strong> unseated.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span>Arrowhead doubles buses (<strong class="text-[#10244a]">2 &rarr; 4</strong>) and jumps from <strong class="text-[#10244a]">~280 &rarr; 463 students</strong> where drop-off backs into Kenmore streets with <strong class="text-[#10244a]">$0 budgeted</strong> (plus leaking fire sprinklers &amp; water heater).</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#2c4a7c]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-3">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-3" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;199 Moorlands kids walk safely today. Shifting them to 4 routes that leave 40–51 kids unseated—while doubling buses and nearly doubling students at Arrowhead with $0 budgeted for Kenmore traffic—creates a real safety hazard.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="3" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 4: Mustang Navy -->
+        <article class="cause-card" data-cause="4" data-category="money" data-claimed="false" style="--card-accent:#10244a; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- School Bus Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="12" rx="2"></rect>
+                    <path d="M3 11h18"></path>
+                    <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                    <circle cx="16.5" cy="17.5" r="1.5"></circle>
+                    <path d="M7 17h10"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#10244a] truncate">Cause 4 · Budget &amp; Busing</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              Unrealistic Savings &amp; Unpriced Shelton View Busing
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You want honest budget math or you&rsquo;re a Bothell / Shelton View family.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>Net General Fund savings are just <strong class="text-[#10244a]">$1.16M–$1.21M/yr</strong>—losing <strong class="text-[#10244a]">75–85 families</strong> wipes out every dollar, while <strong class="text-[#10244a]">$134,832</strong> in moving/packing is shifted to Capital Projects.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>NSD budgeted <strong class="text-[#10244a]">$0</strong>—with <strong class="text-[#10244a]">zero traffic or safety study</strong>—for busing/driving <strong class="text-[#10244a]">nearly 500 Shelton View kids</strong> (zero walkers!) into Moorlands&rsquo; tight, church-staged neighborhood.</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#10244a]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-4">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-4" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;Net savings are only $1.16M–$1.21M a year—losing 75 to 85 families wipes out every dollar. Shifting $134,832 in moving costs and budgeting $0—with zero traffic or safety modeling—to bus nearly 500 Bothell kids onto Moorlands&rsquo; tight residential streets hides both the cost and the safety risk.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="4" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 5: Warm Slate -->
+        <article class="cause-card" data-cause="5" data-category="fairness" data-claimed="false" style="--card-accent:#2c4a7c; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Balance Scale Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"></path>
+                    <path d="M5 7h14"></path>
+                    <path d="M5 7l-2.5 6h5L5 7z"></path>
+                    <path d="M19 7l-2.5 6h5L19 7z"></path>
+                    <path d="M8 21h8"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#2c4a7c] truncate">Cause 5 · Fair Standards</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              The 2030 Bond Double Standard
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You&rsquo;re frustrated that community ideas were dismissed unfairly—and keeping Moorlands open was never even tested.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span>Arrowhead is older (<strong class="text-[#10244a]">1957 vs. 1963</strong>), smaller (40,949 vs. 56,279 sq ft), worse condition (0.49 vs. 0.46), and needs a <strong class="text-[#10244a]">2030 bond</strong> for a $74M–$108M+ rebuild + $2.86M ($4.03M escalated) in repairs.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span>Yet EDAC declined to advance Moorlands&rsquo; community plan as relying on a 2030 bond—and <strong class="text-[#10244a]">never modeled</strong> keeping Moorlands open (new 2024 roof &amp; funded $5.63M seismic fix).</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#2c4a7c]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-5">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-5" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;It isn&rsquo;t fair to sideline our community plan over a 2030 bond when Arrowhead is older, smaller, lower-rated, and needs a $74M–$108M+ 2030 rebuild. Please model keeping Moorlands open with its new roof and funded $5.63M seismic upgrade.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="5" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 6: Mustang Burgundy -->
+        <article class="cause-card" data-cause="6" data-category="kids" data-claimed="false" style="--card-accent:#83051d; --card-tint:#f9eef0; --card-tint-border:#e9cbd2;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Thriving Community / Students Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="3.5"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a3.5 3.5 0 0 1 0 6.75"></path>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#83051d] truncate">Cause 6 · Thriving School</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              Moorlands Is Thriving—Not a Small School
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You want to set the record straight about how healthy and full Moorlands actually is.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>Moorlands has <strong class="text-[#10244a]">440 resident / 460 attending students</strong> (73 per grade, <strong class="text-[#10244a]">0 split classes</strong> for two straight years)—directly refuting p. 5&rsquo;s false &ldquo;below 400 resident students&rdquo; claim!</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>Even <em>after</em> closing Moorlands, Arrowhead still drops below 400 to <strong class="text-[#10244a]">395 students</strong> by 2030 anyway.</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#83051d]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-6">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-6" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;Moorlands isn&rsquo;t a small school—we have 440 resident and 460 attending students, 73 per grade, and zero split classes for two years straight. Why dismantle a thriving school for a plan that still drops Arrowhead to 395 by 2030?&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="6" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+      </div><!-- /print-page-group-1 -->
+
+      <!-- PRINT-ONLY PAGE 1 SUBTLE BOTTOM CUE -->
+      <div class="print-only print-only-flex print-page-1-cue items-center justify-between text-[#58677c] border-t border-[#e2e7f0] pt-1">
+        <span><strong class="text-[#83051d]">Full numbers &amp; exact NSD page citations on Page 3 &rarr;</strong></span>
+        <span class="font-semibold uppercase tracking-[0.08em] text-[#10244a]">Page 1 of 3</span>
+      </div>
+
+      <!-- PRINT-ONLY PAGE 2 RUNNING HEADER (Forces clean break onto Page 2) -->
+      <div class="print-only print-only-flex print-page-2-header items-center justify-between pb-2 border-b-2 border-[#10244a]">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#83051d]"></span>
+          <span class="font-editorial font-bold text-[13px] text-[#10244a]">Pick Your Cause. Share Your Voice.</span>
+          <span class="text-[10px] text-[#58677c]">· Continued (Causes 7–9)</span>
+        </div>
+        <span class="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#83051d]">Save Moorlands Elementary · Page 2 of 3</span>
+      </div>
+
+      <!-- PRINT PAGE 2 GROUP: CAUSES 7–9 -->
+      <div class="print-page-group-2">
+
+        <!-- CAUSE 7: Warm Slate -->
+        <article class="cause-card" data-cause="7" data-category="fairness" data-claimed="false" style="--card-accent:#2c4a7c; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Map / Park Acres Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"></polygon>
+                    <line x1="9" y1="3" x2="9" y2="18"></line>
+                    <line x1="15" y1="6" x2="15" y2="21"></line>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#2c4a7c] truncate">Cause 7 · Campus Space</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              6 Adjacent NSD Lots Never Studied in the Report
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You&rsquo;ve heard NSD claim Moorlands&rsquo; 7-acre site is &ldquo;too constrained&rdquo; to keep or improve.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span>NSD&rsquo;s own Capital Facilities Plan lists <strong class="text-[#10244a]">6 undeveloped lots (2 acres)</strong> owned adjacent to Moorlands right beside Moorlands Park.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2c4a7c] mt-1.5 shrink-0"></span>
+                <span>Those 6 lots are <strong class="text-[#10244a]">never mentioned once</strong> in the 91-page closure report—with <strong class="text-[#10244a]">zero site plan</strong> showing why they can&rsquo;t fix drop-off!</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#2c4a7c]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-7">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-7" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;The 91-page closure report dismisses Moorlands over drop-off and site constraints, yet Northshore&rsquo;s own June facilities plan lists 6 adjacent district-owned lots—2 acres right beside Moorlands Park—never studied once in the report!&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="7" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 8: Mustang Burgundy -->
+        <article class="cause-card" data-cause="8" data-category="money" data-claimed="false" style="--card-accent:#83051d; --card-tint:#f9eef0; --card-tint-border:#e9cbd2;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Growth / Forecast Chart Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                    <polyline points="16 7 22 7 22 13"></polyline>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#83051d] truncate">Cause 8 · Honest Forecasts</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              Growth Fees in June, Closures in November
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You care about honest long-term forecasting with our local cities and counties.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>June 22, 2026&rsquo;s CFP certified K–5 growth to <strong class="text-[#10244a]">10,048 by 2030</strong> to collect <strong class="text-[#10244a]">$8,400–$11,395/home</strong> in GMA impact fees across Kenmore, Bothell, Woodinville &amp; both counties.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#83051d] mt-1.5 shrink-0"></span>
+                <span>Nov. 16&rsquo;s internal draft slashed 2030 to <strong class="text-[#10244a]">8,370 (1,678-student swing)</strong> via flat multipliers (0.946 / 0.923 / 0.901) before January&rsquo;s demographer update.</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#83051d]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-8">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-8" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;In June, Northshore certified growth to 10,048 K–5 students to collect $8,400–$11,395 per home in impact fees. Five months later, an internal draft slashed that by 1,678 students using flat multipliers—before January&rsquo;s demographer report even arrives.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="8" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+        <!-- CAUSE 9: Mustang Navy -->
+        <article class="cause-card" data-cause="9" data-category="fairness" data-claimed="false" style="--card-accent:#10244a; --card-tint:#eef2f8; --card-tint-border:#cfdbee;">
+          <div class="cause-card-body p-4 flex flex-col flex-1">
+            <div class="card-top-meta flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="card-icon-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+                  <!-- Clock / Policy Process Icon -->
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                </div>
+                <span class="card-kicker text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#10244a] truncate">Cause 9 · Fair Process</span>
+              </div>
+              <span class="claimed-pill no-print items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0">In Draft</span>
+            </div>
+
+            <h2 class="card-title font-editorial text-[17.5px] font-bold text-[#10244a] leading-snug mb-2">
+              A Rushed, Questionable Process
+            </h2>
+
+            <p class="card-hook text-[12.5px] leading-snug text-[#58677c] pb-2.5 mb-2.5 border-b border-[#eceae4]">
+              <strong class="text-[#172b4b] font-semibold">Speak on this if:</strong> You care about fair rules, transparency, and following the Board&rsquo;s own written policy.
+            </p>
+
+            <ul class="card-facts flex flex-col gap-2 mb-3.5 text-[12.5px] leading-snug text-[#172b4b]">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>Policy 9270 requires hearings within <strong class="text-[#10244a]">90 days</strong> after a complete written report (Nov. 23 &rarr; Feb. 21), yet March 1–2 hearings fall on <strong class="text-[#10244a]">Days 98–99</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#10244a] mt-1.5 shrink-0"></span>
+                <span>Only <strong class="text-[#10244a]">1,385 families</strong> took Spring&rsquo;s survey (~half felt uninformed), Cabinet gave EDAC off-meeting input, and <strong class="text-[#10244a]">Fri. Jan. 8</strong> proposals can&rsquo;t be reviewed by <strong class="text-[#10244a]">Mon. Jan. 11</strong> (EDAC meets Jan. 14!).</span>
+              </li>
+            </ul>
+
+            <div class="quote-box p-3 mt-auto">
+              <div class="quote-label flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.11em] text-[#10244a]">Say It Like This</span>
+                <button type="button" class="copy-btn no-print inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold" data-copy-target="quote-9">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Starter</span>
+                </button>
+              </div>
+              <p id="quote-9" class="quote-text text-[12.5px] leading-relaxed text-[#172b4b] italic">
+                &ldquo;This process is demonstrably rushed: Spring&rsquo;s survey reached just 1,385 families (half uninformed), March 1–2 hearings fall past Policy 9270&rsquo;s 90-day window (Days 98–99), appraisals are missing, and Fri. Jan. 8 proposals can&rsquo;t be reviewed before Mon. Jan. 11. Please slow down.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <label class="claim-footer no-print px-4 py-2.5 flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" class="claim-checkbox" data-claim-id="9" />
+            <span class="claim-label-text text-xs font-semibold text-[#172b4b]">Add to my email draft</span>
+            <a href="#email-draft-builder" onclick="event.stopPropagation()" class="ml-auto text-[11px] font-semibold text-[#83051d] hover:underline">Draft &darr;</a>
+          </label>
+        </article>
+
+      </div><!-- /print-page-group-2 -->
+    </main>
+
+    <!-- ================================================================
+         INTERACTIVE EMAIL DRAFT BUILDER (SCREEN ONLY · NO-PRINT)
+         ================================================================ -->
+    <section id="email-draft-builder" class="no-print mt-7 rounded-2xl border-2 border-[#10244a]/15 bg-white shadow-sm overflow-hidden scroll-mt-20">
+      <div class="bg-[#10244a] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b-[3px] border-[#83051d]">
+        <div>
+          <div class="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#f3d4da]">Interactive Email Builder · Ready in 60 Seconds</div>
+          <h2 class="font-editorial text-lg sm:text-xl font-bold text-white leading-snug">
+            Draft Your Personal Email to the School Board
+          </h2>
+        </div>
+        <span id="builder-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#83051d] text-white text-xs font-semibold w-fit">
+          Pick 1–2 causes above (or click below)
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-[#fcfbf9] space-y-4">
+        <!-- Quick Cause Toggle Chips -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-[#10244a]">
+              1. Choose 1–2 Causes to Include in Your Email
+            </label>
+            <span class="text-[11.5px] text-[#58677c]">Tip: 1 or 2 focused points make the strongest impression</span>
+          </div>
+          <div id="builder-cause-chips" class="flex flex-wrap gap-1.5">
+            <button type="button" data-chip-cause="1" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">1 · Feb. Bond Trust</button>
+            <button type="button" data-chip-cause="2" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">2 · Arrowhead Space &amp; SpEd</button>
+            <button type="button" data-chip-cause="3" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">3 · Walkers &amp; Kenmore Traffic</button>
+            <button type="button" data-chip-cause="4" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">4 · Fragile Savings &amp; Shelton View</button>
+            <button type="button" data-chip-cause="5" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">5 · 2030 Bond Double Standard</button>
+            <button type="button" data-chip-cause="6" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">6 · Moorlands Is Thriving (460)</button>
+            <button type="button" data-chip-cause="7" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">7 · 6 Unstudied NSD Lots</button>
+            <button type="button" data-chip-cause="8" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">8 · Growth Fees vs. Closures</button>
+            <button type="button" data-chip-cause="9" class="builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer">9 · Rushed Policy 9270 Process</button>
+          </div>
+        </div>
+
+        <!-- Recipient & Personalization Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          <div>
+            <label for="builder-recipient" class="block text-xs font-bold uppercase tracking-wider text-[#10244a] mb-1">
+              2. Send To
+            </label>
+            <select id="builder-recipient" class="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-xs font-medium text-[#172b4b] focus:outline-none focus:border-[#10244a]">
+              <option value="all">All 5 School Board Directors (schoolboard@nsd.org)</option>
+              <option value="sotak">Elisabeth Sotak — D2 · VP (Kenmore &amp; SpEd Liaison)</option>
+              <option value="tran">Hân Trần — D3 · Leg. Rep (King Co. &amp; PTSA Liaison)</option>
+              <option value="weir">Dr. Robert Weir — D5 (Sept. 2026 Independent Appointee)</option>
+              <option value="hayes">Sandy Hayes — D4 · Board President (Bothell Liaison)</option>
+              <option value="sanderson">Carson Sanderson — D1 (Operations &amp; SpEd Liaison)</option>
+            </select>
+            <label id="builder-cc-wrap" class="hidden mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] text-[#58677c] cursor-pointer select-none">
+              <input type="checkbox" id="builder-cc-board" checked class="accent-[#83051d]" />
+              <span>CC <strong>schoolboard@nsd.org</strong> for public record</span>
+            </label>
+          </div>
+
+          <div>
+            <label for="builder-name" class="block text-xs font-bold uppercase tracking-wider text-[#10244a] mb-1">
+              Your Name <span class="font-normal text-[#58677c] lowercase">(optional)</span>
+            </label>
+            <input type="text" id="builder-name" placeholder="e.g., Alex Rivera" class="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-xs text-[#172b4b] focus:outline-none focus:border-[#10244a]" />
+          </div>
+
+          <div>
+            <label for="builder-role" class="block text-xs font-bold uppercase tracking-wider text-[#10244a] mb-1">
+              Child&rsquo;s Grade / Neighborhood <span class="font-normal text-[#58677c] lowercase">(optional)</span>
+            </label>
+            <input type="text" id="builder-role" placeholder="e.g., Kenmore neighbor &amp; Moorlands 2nd grade parent" class="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-xs text-[#172b4b] focus:outline-none focus:border-[#10244a]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="builder-story" class="block text-xs font-bold uppercase tracking-wider text-[#10244a] mb-1">
+            3. Add One Sentence in Your Own Voice <span class="font-normal text-[#58677c] lowercase">(optional — makes your note stand out!)</span>
+          </label>
+          <input type="text" id="builder-story" placeholder="e.g., Our kids walk safely to Moorlands every morning and thrive in this tight-knit community." class="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-xs text-[#172b4b] focus:outline-none focus:border-[#10244a]" />
+        </div>
+
+        <!-- Subject + Citations Toggle -->
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-end">
+          <div>
+            <label for="builder-subject" class="block text-xs font-bold uppercase tracking-wider text-[#10244a] mb-1">
+              Email Subject Line <span class="font-normal text-[#58677c] lowercase">(editable)</span>
+            </label>
+            <input type="text" id="builder-subject" class="w-full rounded-lg border border-[#cbd5e1] bg-white px-3 py-2 text-xs font-medium text-[#172b4b] focus:outline-none focus:border-[#10244a]" value="Please Keep Moorlands Elementary Open — Kenmore Family Feedback" />
+          </div>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] cursor-pointer select-none">
+            <input type="checkbox" id="builder-include-cites" checked class="accent-[#83051d]" />
+            <span>Include official NSD page citations</span>
+          </label>
+        </div>
+
+        <!-- Editable Draft Body -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <label for="builder-body" class="text-xs font-bold uppercase tracking-wider text-[#10244a]">
+              4. Review &amp; Edit Your Email Draft
+            </label>
+            <span id="builder-word-count" class="text-[11px] font-medium text-[#58677c]">0 words</span>
+          </div>
+          <textarea id="builder-body" rows="9" class="w-full rounded-xl border border-[#cbd5e1] bg-white p-3.5 text-[12.5px] leading-relaxed text-[#172b4b] focus:outline-none focus:border-[#10244a]"></textarea>
+        </div>
+
+        <!-- Send / Copy Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="builder-mailto-btn" href="mailto:schoolboard@nsd.org" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#83051d] hover:bg-[#690e2c] text-white text-xs font-bold shadow-sm transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>Open in Email App</span>
+            </a>
+            <a id="builder-gmail-btn" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#10244a] hover:bg-[#19356b] text-white text-xs font-bold shadow-sm transition-colors">
+              <span>Open in Gmail &nearr;</span>
+            </a>
+            <button type="button" id="builder-copy-all-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#cbd5e1] bg-white hover:bg-[#eef2f8] text-[#10244a] text-xs font-bold transition-colors cursor-pointer">
+              <span>Copy Full Email</span>
+            </button>
+          </div>
+          <button type="button" id="builder-reset-text-btn" class="text-xs font-semibold text-[#58677c] hover:text-[#83051d] underline cursor-pointer">
+            Reset draft text
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PRINT-ONLY PERSONAL PREP & NOTES CARD (BALANCES PAGE 2 BEAUTIFULLY)
+         ================================================================ -->
+    <section class="print-only print-notes-card mt-4 bg-[#f8f7f3] border border-[#dedbd5] rounded-xl p-4">
+      <div class="grid grid-cols-12 gap-4 items-start">
+        <div class="col-span-5 pr-2 border-r border-[#dedbd5]">
+          <div class="text-[9px] font-bold uppercase tracking-[0.11em] text-[#83051d] mb-1">3-Step Quick Prep</div>
+          <h3 class="font-editorial text-[13px] font-bold text-[#10244a] mb-1.5">How to Make Your Voice Count</h3>
+          <ol class="text-[9.5px] leading-snug text-[#172b4b] space-y-1 pl-3.5 list-decimal">
+            <li><strong>Pick 1 or 2 causes above</strong> that matter most to your family so neighbors cover different angles.</li>
+            <li><strong>Add one real detail</strong>—your child&rsquo;s grade, your walk to school, or why Moorlands matters to your family.</li>
+            <li><strong>Speak or send:</strong> Public comments are ~2 minutes, or paste your note into a short email to <strong>schoolboard@nsd.org</strong>.</li>
+          </ol>
+        </div>
+        <div class="col-span-7">
+          <div class="text-[9px] font-bold uppercase tracking-[0.11em] text-[#10244a] mb-1.5">My Personal Opening Line &amp; Notes</div>
+          <div class="space-y-4 pt-1">
+            <div class="border-b border-[#c5cedb] h-3.5"></div>
+            <div class="border-b border-[#c5cedb] h-3.5"></div>
+            <div class="border-b border-[#c5cedb] h-3.5"></div>
+            <div class="border-b border-[#c5cedb] h-3.5"></div>
+            <div class="border-b border-[#c5cedb] h-3.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WARM FOOTER BAR: KEY DATES & BOARD EMAIL
+         ================================================================ -->
+    <footer class="warm-footer mt-6 rounded-2xl overflow-hidden border border-[#dce3ed] bg-white shadow-sm">
+      <!-- Top Mustang Navy & Burgundy Action Header -->
+      <div class="bg-[#10244a] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b-[3px] border-[#83051d]">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.13em] text-[#f3d4da]">Mark Your Calendar · Speak Up Early</div>
+          <h2 class="font-editorial text-base sm:text-lg font-bold text-white leading-snug">Key Dates &amp; How to Reach the School Board</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="mailto:schoolboard@nsd.org?subject=Please%20Keep%20Moorlands%20Elementary%20Open" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#83051d] hover:bg-[#690e2c] text-white text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            schoolboard@nsd.org
+          </a>
+          <button type="button" id="copy-email-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Copy Email
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Key Dates Grid -->
+      <div class="p-4 sm:p-5 bg-[#f8f7f3]">
+        <div class="footer-dates-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div class="footer-date-tile bg-white border border-[#dce3ed] border-l-[3px] border-l-[#10244a] rounded-lg px-3 py-2.5">
+            <div class="date-kicker text-[11px] font-bold uppercase tracking-wide text-[#83051d]">Dec. 1–3</div>
+            <div class="date-label text-xs font-semibold text-[#10244a] mt-0.5">Virtual Sessions</div>
+          </div>
+          <div class="footer-date-tile bg-white border border-[#dce3ed] border-l-[3px] border-l-[#83051d] rounded-lg px-3 py-2.5">
+            <div class="date-kicker text-[11px] font-bold uppercase tracking-wide text-[#83051d]">Jan. 8</div>
+            <div class="date-label text-xs font-semibold text-[#10244a] mt-0.5">Alternative Proposal Deadline</div>
+          </div>
+          <div class="footer-date-tile bg-white border border-[#dce3ed] border-l-[3px] border-l-[#2c4a7c] rounded-lg px-3 py-2.5">
+            <div class="date-kicker text-[11px] font-bold uppercase tracking-wide text-[#83051d]">Jan. 14</div>
+            <div class="date-label text-xs font-semibold text-[#10244a] mt-0.5">Conversations with the Board</div>
+          </div>
+          <div class="footer-date-tile bg-white border border-[#dce3ed] border-l-[3px] border-l-[#10244a] rounded-lg px-3 py-2.5">
+            <div class="date-kicker text-[11px] font-bold uppercase tracking-wide text-[#83051d]">Jan. 26/28 &amp; Mar. 1/2</div>
+            <div class="date-label text-xs font-semibold text-[#10244a] mt-0.5">Public Hearings</div>
+          </div>
+          <div class="footer-date-tile bg-[#f9eef0] border border-[#e4c2ca] border-l-[3px] border-l-[#83051d] rounded-lg px-3 py-2.5">
+            <div class="date-kicker text-[11px] font-bold uppercase tracking-wide text-[#83051d]">Mar. 22</div>
+            <div class="date-label text-xs font-bold text-[#690e2c] mt-0.5">Board Vote</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quiet 1-Line Source Footer with Page 3 Cue -->
+    <p class="source-footer-line mt-3 text-center text-[11px] text-[#58677c]">
+      Prepared by Moorlands Elementary families · <strong class="text-[#83051d]">Full numbers &amp; exact NSD page citations on Page 3 &rarr;</strong> · <strong class="font-semibold text-[#10244a]">savemoorlands.com</strong>
+    </p>
+
+    <!-- ================================================================
+         PAGE 3: SPEAKER'S DATA & OFFICIAL CITATION POCKET REFERENCE
+         (Forced clean print page break onto Page 3 of 3)
+         ================================================================ -->
+    <section id="citations-reference" class="citation-section" aria-labelledby="citations-heading">
+
+      <!-- PRINT-ONLY PAGE 3 RUNNING HEADER -->
+      <div class="print-only print-only-flex citation-page-header items-center justify-between pb-2 border-b-2 border-[#10244a]">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#83051d]"></span>
+          <span class="font-editorial font-bold text-[13px] text-[#10244a]">Pick Your Cause · Official Data &amp; Citation Reference</span>
+        </div>
+        <span class="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#83051d]">PAGE 3 OF 3</span>
+      </div>
+
+      <!-- SCREEN + PRINT EDITORIAL INTRO STRIP -->
+      <div class="citation-intro-strip bg-[#f8f7f3] border border-[#dedbd5] border-l-4 border-l-[#83051d] rounded-xl px-4 py-3 mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+          <div>
+            <div class="citation-screen-header text-[10px] font-bold uppercase tracking-[0.13em] text-[#83051d] mb-0.5">Page 3 · Speaker&rsquo;s Pocket Reference</div>
+            <h2 id="citations-heading" class="font-editorial text-xl font-bold text-[#10244a] leading-snug">
+              Data &amp; Official Citations Pocket Reference
+            </h2>
+          </div>
+          <span class="citation-screen-header inline-flex items-center px-2.5 py-1 rounded-full bg-[#10244a] text-white text-[10.5px] font-semibold uppercase tracking-wider self-start sm:self-center">
+            All 9 Causes · Verified Receipts
+          </span>
+        </div>
+        <p class="text-xs text-[#58677c] mt-1 leading-relaxed">
+          <strong class="text-[#10244a]">Document Key:</strong> <em>Analysis</em> = NSD <em>Elementary School Closure Analysis</em> (Board Policy 9270 Analysis, Nov. 20, 2026; presented Nov. 23, 2026, 91 pp.) &middot; <em>CFP</em> = NSD 2026–2032 Capital Facilities Plan (adopted June 22, 2026) &middot; <em>Policy 9270</em> = NSD Board School Closure Policy &middot; <em>Feb. 2026 Bond</em> = Voter-approved $698M Capital Bond.
+        </p>
+      </div>
+
+      <!-- 9-ROW EDITORIAL CITATION TABLE -->
+      <div class="citation-table-wrap bg-white border border-[#dce3ed] rounded-xl overflow-hidden shadow-sm">
+        <table class="citation-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Cause</th>
+              <th style="width: 45%;">Key Verified Figures</th>
+              <th style="width: 33%;">Exact NSD Document &amp; Page Citations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Cause 1 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#83051d;">1</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Feb. 2026 Bond Bait-and-Switch</div>
+                </div>
+              </td>
+              <td>
+                <strong class="text-[#10244a]">$698M</strong> Feb. 2026 bond passed 8 months ago promising <strong class="text-[#10244a]">$7.02M</strong> for Moorlands (<strong class="text-[#10244a]">$33.7M</strong> across all 4 targeted schools: $6.01M Cottage Lake, $5.61M Sunrise, $15.03M Hollywood Hill).
+              </td>
+              <td class="citation-source-text">
+                Analysis Appendix C pp. 79, 82, 85, 88; CFP p. 22 ($698M Bond); Analysis pp. 29, 89–90
+              </td>
+            </tr>
+
+            <!-- Cause 2 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#10244a;">2</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Arrowhead Overcrowding &amp; SpEd</div>
+                </div>
+              </td>
+              <td>
+                Arrowhead has <strong class="text-[#10244a]">326 permanent seats</strong> (408 total w/ portables) vs. <strong class="text-[#10244a]">463 incoming students (142%</strong> of permanent capacity); relies on 5 poor-condition 1988–1997 portables with <strong class="text-[#10244a]">$2.0M ($3.1M escalated) not funded</strong>. Moorlands: <strong class="text-[#10244a]">510 permanent seats = 0 portables</strong>.
+              </td>
+              <td class="citation-source-text">
+                CFP Table 4.2 (p. 14) Instructional Capacity vs. Analysis pp. 15, 28–29 Design Capacity; Appendix C Item #7 (p. 90)
+              </td>
+            </tr>
+
+            <!-- Cause 3 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#2c4a7c;">3</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Walkability &amp; Kenmore Traffic</div>
+                </div>
+              </td>
+              <td>
+                <strong class="text-[#10244a]">199 walkers</strong> displaced; 4 new bus routes seat only <strong class="text-[#10244a]">148 AM / 159 PM</strong> (<strong class="text-[#10244a]">40–51 kids</strong> unseated); Arrowhead doubles buses (2 &rarr; 4) &amp; nearly doubles enrollment (~280 &rarr; 463) with <strong class="text-[#10244a]">$0 budgeted</strong> for Kenmore traffic (plus leaking fire sprinklers &amp; water heater).
+              </td>
+              <td class="citation-source-text">
+                Analysis pp. 15, 29–31, 89–91 (compare Hollywood Hill $2.5M/$2.89M traffic fix, p. 87)
+              </td>
+            </tr>
+
+            <!-- Cause 4 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#10244a;">4</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Unrealistic Savings &amp; Unpriced Busing</div>
+                </div>
+              </td>
+              <td>
+                Net savings are <strong class="text-[#10244a]">$1.21M/yr</strong> General Fund (<strong class="text-[#10244a]">$1.16M</strong> all funds after carrying cost); losing <strong class="text-[#10244a]">75–85 families</strong> wipes out every dollar; <strong class="text-[#10244a]">$134,832</strong> moving/packing shifted to Capital Projects; <strong class="text-[#10244a]">$0 budgeted</strong> for 2 yrs busing <strong class="text-[#10244a]">nearly 500 Shelton View kids</strong> (Bothell &rarr; Kenmore) &amp; moving twice.
+              </td>
+              <td class="citation-source-text">
+                Analysis pp. 21–22, 32–34, 79 (zero attrition modeled; $134,832 Capital Projects; swing-site costs &amp; Moorlands neighborhood traffic/safety unmodeled)
+              </td>
+            </tr>
+
+            <!-- Cause 5 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#2c4a7c;">5</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">2030 Bond Double Standard</div>
+                </div>
+              </td>
+              <td>
+                Arrowhead is older (<strong class="text-[#10244a]">1957 vs. 1963</strong>), smaller (<strong class="text-[#10244a]">40,949 vs. 56,279 sq ft</strong>), worse condition (<strong class="text-[#10244a]">0.49 vs. 0.46</strong>), and needs a <strong class="text-[#10244a]">2030 bond</strong> for $74M–$108M+ rebuild + $2.86M ($4.03M escalated) deferred repairs—yet Moorlands&rsquo; plan was declined over 2030 bond risk and keeping Moorlands open (2024 roof + funded $5.63M seismic) was never modeled.
+              </td>
+              <td class="citation-source-text">
+                Nov. 17 Alternative Proposal Update; Analysis pp. 29, 32, 75, 77–79, 89–90; CFP Table 6.1 (p. 23) &amp; p. 26
+              </td>
+            </tr>
+
+            <!-- Cause 6 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#83051d;">6</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Moorlands Is Thriving</div>
+                </div>
+              </td>
+              <td>
+                Moorlands has <strong class="text-[#10244a]">440 resident / 460 attending students</strong> (73/grade, <strong class="text-[#10244a]">0 split classes</strong> for two straight years), refuting p. 5&rsquo;s false &ldquo;all four below 400&rdquo; (and p. 11&rsquo;s &ldquo;below 400–700&rdquo;) claims—and Arrowhead still drops to <strong class="text-[#10244a]">395</strong> by 2030 even after closing Moorlands.
+              </td>
+              <td class="citation-source-text">
+                Analysis pp. 5, 7, 11–12, 25, 27–28
+              </td>
+            </tr>
+
+            <!-- Cause 7 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#2c4a7c;">7</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">6 Unstudied Adjacent NSD Lots</div>
+                </div>
+              </td>
+              <td>
+                NSD&rsquo;s own CFP inventories <strong class="text-[#10244a]">6 undeveloped lots (2 acres)</strong> owned adjacent to Moorlands right beside Moorlands Park—never mentioned or studied once in the 91-page closure report for solving drop-off or keeping Moorlands open.
+              </td>
+              <td class="citation-source-text">
+                CFP Table 4.3 (p. 15, &ldquo;6 undeveloped parcels adjacent to Moorlands Elementary — 2 acres&rdquo;) vs. Analysis pp. 31–32, 35–36, 75, 77, 79
+              </td>
+            </tr>
+
+            <!-- Cause 8 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#83051d;">8</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Growth Fees vs. Closures</div>
+                </div>
+              </td>
+              <td>
+                June 22, 2026 CFP certified K–5 growth to <strong class="text-[#10244a]">10,048</strong> by 2030 to collect <strong class="text-[#10244a]">$8,400–$11,395/home</strong> in GMA impact fees; Nov. 16 internal draft slashed 2030 to <strong class="text-[#10244a]">8,370 (1,678-student swing)</strong> via flat multipliers (0.946 / 0.923 / 0.901) before January&rsquo;s demographer update.
+              </td>
+              <td class="citation-source-text">
+                CFP pp. 7–9 (Tables 2.1–2.2) &amp; pp. 24–25 (GMA impact fees) vs. Analysis pp. 4–5, 8, 10–11, 72–73 (Appendix A)
+              </td>
+            </tr>
+
+            <!-- Cause 9 -->
+            <tr>
+              <td>
+                <div class="flex items-start gap-2">
+                  <span class="cause-num-pill" style="background-color:#10244a;">9</span>
+                  <div class="cause-ref-title font-bold text-[#10244a] leading-snug">Rushed Policy 9270 Process</div>
+                </div>
+              </td>
+              <td>
+                Policy 9270 requires hearings within <strong class="text-[#10244a]">90 days</strong> after a complete written report (Nov. 23 &rarr; Feb. 21), yet March 1–2 fall on <strong class="text-[#10244a]">Days 98–99</strong>; lacks property appraisals &amp; lease rates, uses draft projections, conflicting FAQ vote dates (<strong class="text-[#10244a]">Mar. 8 vs. Mar. 22</strong>); Spring survey reached <strong class="text-[#10244a]">1,385 families</strong> (~half uninformed); off-meeting Cabinet input; impossible <strong class="text-[#10244a]">Fri. Jan. 8 &rarr; Mon. Jan. 11</strong> review.
+              </td>
+              <td class="citation-source-text">
+                Analysis p. 72, App. B p. 74, pp. 22 &amp; 35; RCW 28A.335.020; NSD Spring 2026 Survey, Sunrise/HHE FAQs, EDAC Membership &amp; Proposal Review Process pages
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CRISP 3-LINE "HOW TO CITE AT THE MICROPHONE" TIP BOX -->
+      <aside class="mic-tip-box mt-4 rounded-xl px-5 py-3.5 shadow-sm">
+        <div class="flex items-center gap-2 mb-1.5">
+          <svg class="w-4 h-4 text-[#f3d4da] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" x2="12" y1="19" y2="22"></line>
+          </svg>
+          <h3 class="font-editorial text-sm font-bold text-white tracking-wide">How to Cite at the Microphone</h3>
+        </div>
+        <ul class="mic-tip-list flex flex-col gap-1.5 text-xs leading-relaxed text-[#eef2f8]">
+          <li><strong class="text-[#ffd6de]">1. Keep it natural:</strong> You don&rsquo;t need to rattle off five page numbers—just say, <em>&ldquo;According to your own June Capital Facilities Plan, Table 4.2&hellip;&rdquo;</em> and hand a printed copy of this page to the Board Clerk.</li>
+          <li><strong class="text-[#ffd6de]">2. Put receipts in the record:</strong> Highlight your cause&rsquo;s row when submitting written testimony—or copy the exact citation line straight into your email to <strong class="text-white underline">schoolboard@nsd.org</strong>.</li>
+          <li><strong class="text-[#ffd6de]">3. Close with one clear ask:</strong> End with a direct question for the Board (e.g., <em>&ldquo;Will you wait for January&rsquo;s demographer report and model keeping Moorlands open before any vote?&rdquo;</em>).</li>
+        </ul>
+      </aside>
+
+      <!-- Quiet Page 3 Footer Line -->
+      <p class="page3-footer-line mt-2.5 text-center text-[10.5px] text-[#58677c]">
+        Save Moorlands Elementary · Verified Community Reference Sheet · All figures sourced directly from Northshore School District public records · <strong class="font-semibold text-[#10244a]">savemoorlands.com</strong>
+      </p>
+
+    </section>
+
+  </div>
+
+  <!-- Floating Quick-Jump Pill (Screen Only, Appears When 1+ Causes Selected) -->
+  <div id="floating-draft-pill" class="no-print hidden fixed bottom-4 right-4 z-40">
+    <a href="#email-draft-builder" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#83051d] hover:bg-[#690e2c] text-white text-xs font-bold shadow-lg border border-white/20 transition-all">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+      <span id="floating-draft-text">1 cause added — Open Email Draft &darr;</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'savemoorlands_handout2_draft_causes_v2';
+      const cards = Array.from(document.querySelectorAll('.cause-card'));
+      const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
+      const checkboxes = Array.from(document.querySelectorAll('.claim-checkbox'));
+      const chipButtons = Array.from(document.querySelectorAll('[data-chip-cause]'));
+      const counterText = document.getElementById('claim-counter-text');
+      const clearBtn = document.getElementById('clear-claims-btn');
+      const statusPill = document.getElementById('builder-status-pill');
+      const floatingPill = document.getElementById('floating-draft-pill');
+      const floatingText = document.getElementById('floating-draft-text');
+
+      const recipientSelect = document.getElementById('builder-recipient');
+      const ccWrap = document.getElementById('builder-cc-wrap');
+      const ccBoardCheckbox = document.getElementById('builder-cc-board');
+      const nameInput = document.getElementById('builder-name');
+      const roleInput = document.getElementById('builder-role');
+      const storyInput = document.getElementById('builder-story');
+      const subjectInput = document.getElementById('builder-subject');
+      const includeCitesCheckbox = document.getElementById('builder-include-cites');
+      const bodyTextarea = document.getElementById('builder-body');
+      const wordCountEl = document.getElementById('builder-word-count');
+      const mailtoBtn = document.getElementById('builder-mailto-btn');
+      const gmailBtn = document.getElementById('builder-gmail-btn');
+      const copyAllBtn = document.getElementById('builder-copy-all-btn');
+      const resetTextBtn = document.getElementById('builder-reset-text-btn');
+
+      const RECIPIENTS = {
+        all: { email: 'schoolboard@nsd.org', salutation: 'Dear Northshore School Board Directors,' },
+        sotak: { email: 'sbdistrict2@nsd.org', salutation: 'Dear Vice President Sotak,' },
+        tran: { email: 'sbdistrict3@nsd.org', salutation: 'Dear Director Trần,' },
+        weir: { email: 'sbdistrict5@nsd.org', salutation: 'Dear Dr. Weir,' },
+        hayes: { email: 'sbdistrict4@nsd.org', salutation: 'Dear President Hayes,' },
+        sanderson: { email: 'sbdistrict1@nsd.org', salutation: 'Dear Director Sanderson,' }
+      };
+
+      const CAUSE_DATA = {
+        '1': {
+          shortTitle: 'Feb. 2026 Bond Trust',
+          point: 'Just eight months ago, Northshore voters approved the $698M February 2026 bond on an explicit promise to invest $7.02M in Moorlands ($33.7M across the four schools now slated for closure). Proposing to close Moorlands right after families voted to tax themselves breaks voter trust and puts the future 2030 bond in serious jeopardy.',
+          cite: 'Ref: NSD Closure Analysis Appendix C, pp. 79, 82, 85, 88; June 2026 CFP p. 22.'
+        },
+        '2': {
+          shortTitle: 'Arrowhead Capacity & Special Ed',
+          point: 'Arrowhead Elementary has only 326 permanent instructional seats (408 total even with portables) for 463 incoming consolidated students—142% of permanent capacity—relying on five 1988–1997 poor-condition portables whose $2.0M ($3.10M escalated) replacement is NOT FUNDED. Meanwhile, Moorlands already fits every child indoors inside 510 permanent seats with zero portables, protecting dedicated Special Education rooms.',
+          cite: 'Ref: June 2026 CFP Table 4.2 (p. 14) vs. Closure Analysis pp. 15, 28–29 & Appendix C Item #7 (p. 90).'
+        },
+        '3': {
+          shortTitle: 'Walkability & Kenmore Traffic Safety',
+          point: 'Closing Moorlands eliminates walkability for 199 neighborhood walkers while adding only 4 bus routes with 148 AM / 159 PM seats—leaving 40 to 51 former walkers unseated—and doubling bus routes at Arrowhead (2 to 4) where drop-off already backs into public Kenmore streets at ~280 students with $0 budgeted for traffic safety.',
+          cite: 'Ref: Closure Analysis pp. 15, 29–31, 89–91 (compare $2.5M/$2.89M traffic fix at Hollywood Hill, p. 87).'
+        },
+        '4': {
+          shortTitle: 'Fragile Savings & Unmodeled Shelton View Busing',
+          point: 'Projected General Fund net savings are just $1.21M/yr ($1.16M across all funds after carrying costs) with zero student attrition modeled—meaning if only 75–85 families leave NSD, net savings vanish completely. Meanwhile, $134,832 in moving costs is shifted to Capital Projects, and $0 is budgeted—with zero traffic or safety modeling—for two years of busing/driving nearly 500 Bothell (Shelton View) students onto Moorlands’ tight, church-staged residential streets.',
+          cite: 'Ref: Closure Analysis pp. 21–22, 32–34, 79.'
+        },
+        '5': {
+          shortTitle: 'The 2030 Bond Double Standard',
+          point: 'EDAC declined to advance Moorlands’ community-developed alternative as relying on a 2030 bond, yet keeping consolidated students safely at Arrowhead long-term requires a 2030 bond for a $74M–$108M+ replacement plus $2.86M ($4.03M escalated) in deferred repairs (including leaking fire sprinklers and water heater) on an older 1957 building. Meanwhile, keeping Moorlands open (1963 building, new 2024 roof, funded $5.63M seismic upgrade) was never modeled.',
+          cite: 'Ref: Nov. 17 Alternative Proposal Update; Closure Analysis pp. 29, 32, 75, 77–79, 89–90; CFP pp. 23, 26.'
+        },
+        '6': {
+          shortTitle: 'Moorlands Is Thriving (460 Students)',
+          point: 'Moorlands is a thriving neighborhood school with 440 resident and 460 attending students (73 per grade and zero split classes for two straight years)—directly refuting page 5’s false claim that all four targeted schools are below 400 resident students. Even after closing Moorlands, Arrowhead is still projected to drop below 400 to 395 students by 2030 anyway.',
+          cite: 'Ref: Closure Analysis pp. 5, 7, 11–12, 25, 27–28.'
+        },
+        '7': {
+          shortTitle: '6 Unstudied Adjacent NSD Parcels',
+          point: 'While the Closure Analysis dismisses Moorlands’ 7-acre campus over drop-off and site constraints, NSD’s own June 2026 Capital Facilities Plan inventories 6 undeveloped district-owned parcels (2 acres) adjacent to Moorlands right beside Moorlands Park—yet the 91-page report never mentions or evaluates those 6 lots once.',
+          cite: 'Ref: June 2026 CFP Table 4.3 (p. 15) vs. Closure Analysis pp. 31–32, 35–36, 75, 77, 79.'
+        },
+        '8': {
+          shortTitle: 'June Growth Fees vs. November Closures',
+          point: 'On June 22, 2026, the Board unanimously adopted a Capital Facilities Plan projecting K–5 enrollment growing to 10,048 by 2030 to justify $8,400–$11,395 per-home GMA growth impact fees. Five months later, a Nov. 16 internal draft slashed 2030 K–5 enrollment by 1,678 students to 8,370 using flat districtwide multipliers (0.946 / 0.923 / 0.901)—before the January 2027 demographer update is even complete.',
+          cite: 'Ref: June 2026 CFP Tables 2.1–2.2 (pp. 7–9) & pp. 24–25 vs. Closure Analysis pp. 4–5, 8, 10–11, 72–73.'
+        },
+        '9': {
+          shortTitle: 'Rushed Process & Policy 9270 Compliance',
+          point: 'This process is demonstrably rushed: Board Policy 9270 requires public hearings within 90 days following a complete written analysis (Nov. 23 to Feb. 21), yet March 1–2 hearings fall on Days 98–99; mandatory property appraisals and lease rates are missing; Spring’s survey reached only 1,385 families (roughly half uninformed); and proposals due Friday, Jan. 8 cannot be meaningfully reviewed before Monday, Jan. 11 ahead of EDAC’s final Jan. 14 meeting.',
+          cite: 'Ref: Closure Analysis p. 72, Appendix B p. 74, pp. 22 & 35; RCW 28A.335.020; NSD Spring 2026 Survey.'
+        }
+      };
+
+      let savedIds = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) savedIds = parsed;
+        }
+      } catch (e) {
+        savedIds = [];
+      }
+
+      function getSelectedIds() {
+        return checkboxes
+          .filter(cb => cb.checked)
+          .map(cb => cb.getAttribute('data-claim-id'));
+      }
+
+      function persistSelection(ids) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        } catch (e) {}
+      }
+
+      function syncSendLinks() {
+        const recKey = recipientSelect ? recipientSelect.value : 'all';
+        const rec = RECIPIENTS[recKey] || RECIPIENTS.all;
+        const subject = subjectInput ? subjectInput.value.trim() : 'Please Keep Moorlands Elementary Open';
+        const body = bodyTextarea ? bodyTextarea.value : '';
+        const includeCc = recKey !== 'all' && ccBoardCheckbox && ccBoardCheckbox.checked;
+        const ccParam = includeCc ? 'schoolboard@nsd.org' : '';
+
+        if (wordCountEl && bodyTextarea) {
+          const words = body.trim() ? body.trim().split(/\s+/).length : 0;
+          wordCountEl.textContent = words + (words === 1 ? ' word' : ' words') + ' (aim for under 350 words)';
+        }
+
+        const mailtoParts = [];
+        if (ccParam) mailtoParts.push('cc=' + encodeURIComponent(ccParam));
+        mailtoParts.push('subject=' + encodeURIComponent(subject));
+        mailtoParts.push('body=' + encodeURIComponent(body));
+        if (mailtoBtn) {
+          mailtoBtn.href = 'mailto:' + rec.email + '?' + mailtoParts.join('&');
+        }
+
+        const gmailParams = [
+          'view=cm',
+          'fs=1',
+          'to=' + encodeURIComponent(rec.email),
+          'su=' + encodeURIComponent(subject),
+          'body=' + encodeURIComponent(body)
+        ];
+        if (ccParam) gmailParams.push('cc=' + encodeURIComponent(ccParam));
+        if (gmailBtn) {
+          gmailBtn.href = 'https://mail.google.com/mail/?' + gmailParams.join('&');
+        }
+      }
+
+      function generateDraftText() {
+        const ids = getSelectedIds();
+        const recKey = recipientSelect ? recipientSelect.value : 'all';
+        const rec = RECIPIENTS[recKey] || RECIPIENTS.all;
+        const name = nameInput ? nameInput.value.trim() : '';
+        const role = roleInput ? roleInput.value.trim() : '';
+        const story = storyInput ? storyInput.value.trim() : '';
+        const withCites = includeCitesCheckbox ? includeCitesCheckbox.checked : true;
+
+        const lines = [rec.salutation, ''];
+
+        let intro = '';
+        if (name && role) {
+          intro = 'My name is ' + name + ', and I am writing as a ' + role + ' to respectfully ask you to keep Moorlands Elementary open.';
+        } else if (name) {
+          intro = 'My name is ' + name + ', and I am writing as a Northshore community member to respectfully ask you to keep Moorlands Elementary open.';
+        } else if (role) {
+          intro = 'I am writing as a ' + role + ' to respectfully ask you to keep Moorlands Elementary open.';
+        } else {
+          intro = 'I am writing as a Moorlands Elementary family member in Kenmore to respectfully ask you to keep our neighborhood school open.';
+        }
+        if (story) {
+          intro += ' ' + story;
+        }
+        lines.push(intro, '');
+
+        if (ids.length === 0) {
+          lines.push('Moorlands is a thriving neighborhood school of 460 students with zero split classes, 510 permanent indoor seats (requiring zero portables), a new 2024 roof, and voter-approved February 2026 bond upgrades. Closing it right after the February bond breaks community trust without solving Northshore’s long-term capacity or budget challenges.');
+          lines.push('');
+          lines.push('(Tip: Check 1 or 2 specific causes above—or click the numbered buttons in Step 1—to automatically insert those talking points and page citations here!)');
+          lines.push('');
+        } else {
+          if (ids.length === 1) {
+            const c = CAUSE_DATA[ids[0]];
+            if (c) {
+              lines.push(c.point + (withCites ? ' (' + c.cite + ')' : ''), '');
+            }
+          } else {
+            lines.push('In reviewing the District’s closure analysis and June 2026 Capital Facilities Plan, I want to highlight ' + ids.length + ' specific concerns:');
+            lines.push('');
+            ids.forEach(id => {
+              const c = CAUSE_DATA[id];
+              if (c) {
+                lines.push('• ' + c.shortTitle + ': ' + c.point + (withCites ? ' (' + c.cite + ')' : ''));
+                lines.push('');
+              }
+            });
+          }
+        }
+
+        lines.push('Before voting to close any school, please pause this rushed timeline, wait for the January 2027 demographer update and complete Policy 9270 analysis, and require staff to model keeping Moorlands Elementary open permanently.');
+        lines.push('');
+        lines.push('Thank you for your time and service to Northshore students and families,');
+        lines.push(name || '[Your Name]');
+        if (role) lines.push(role);
+
+        if (bodyTextarea) {
+          bodyTextarea.value = lines.join('\n');
+        }
+        syncSendLinks();
+      }
+
+      function updateSelectionUI(regenerateBody) {
+        const ids = getSelectedIds();
+        const count = ids.length;
+
+        checkboxes.forEach(cb => {
+          const card = cb.closest('.cause-card');
+          if (card) {
+            card.setAttribute('data-claimed', cb.checked ? 'true' : 'false');
+          }
+        });
+
+        chipButtons.forEach(chip => {
+          const cid = chip.getAttribute('data-chip-cause');
+          const active = ids.includes(cid);
+          if (active) {
+            chip.className = 'builder-chip px-2.5 py-1 rounded-lg border border-[#83051d] bg-[#83051d] text-xs font-semibold text-white transition-colors cursor-pointer';
+          } else {
+            chip.className = 'builder-chip px-2.5 py-1 rounded-lg border border-[#dce3ed] bg-white text-xs font-semibold text-[#172b4b] hover:border-[#83051d] transition-colors cursor-pointer';
+          }
+        });
+
+        if (counterText) {
+          counterText.textContent = count > 0 ? 'Draft My Email (' + count + ' selected)' : 'Draft My Email';
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', count === 0);
+        }
+        if (statusPill) {
+          statusPill.textContent = count > 0
+            ? count + (count === 1 ? ' cause' : ' causes') + ' included in your draft'
+            : 'Pick 1–2 causes above (or click below)';
+        }
+        if (floatingPill && floatingText) {
+          if (count > 0) {
+            floatingPill.classList.remove('hidden');
+            floatingText.textContent = count + (count === 1 ? ' cause' : ' causes') + ' added — Open Email Draft ↓';
+          } else {
+            floatingPill.classList.add('hidden');
+          }
+        }
+        if (ccWrap && recipientSelect) {
+          ccWrap.classList.toggle('hidden', recipientSelect.value === 'all');
+        }
+
+        persistSelection(ids);
+        if (regenerateBody !== false) {
+          generateDraftText();
+        } else {
+          syncSendLinks();
+        }
+      }
+
+      // Restore saved cause selection
+      checkboxes.forEach(cb => {
+        const id = cb.getAttribute('data-claim-id');
+        if (savedIds.includes(id)) {
+          cb.checked = true;
+        }
+        cb.addEventListener('change', () => updateSelectionUI(true));
+      });
+
+      chipButtons.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const cid = chip.getAttribute('data-chip-cause');
+          const cb = checkboxes.find(c => c.getAttribute('data-claim-id') === cid);
+          if (cb) {
+            cb.checked = !cb.checked;
+            updateSelectionUI(true);
+          }
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          checkboxes.forEach(cb => { cb.checked = false; });
+          updateSelectionUI(true);
+        });
+      }
+
+      [recipientSelect, ccBoardCheckbox, nameInput, roleInput, storyInput, includeCitesCheckbox].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', () => updateSelectionUI(true));
+        el.addEventListener('change', () => updateSelectionUI(true));
+      });
+
+      if (subjectInput) subjectInput.addEventListener('input', syncSendLinks);
+      if (bodyTextarea) bodyTextarea.addEventListener('input', syncSendLinks);
+      if (resetTextBtn) resetTextBtn.addEventListener('click', generateDraftText);
+
+      updateSelectionUI(true);
+
+      // Filter pills
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-filter');
+          filterButtons.forEach(b => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      // Clipboard helper with reliable fallback
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            resolve();
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener('click', () => {
+          const subj = subjectInput ? subjectInput.value.trim() : '';
+          const body = bodyTextarea ? bodyTextarea.value : '';
+          const full = 'Subject: ' + subj + '\n\n' + body;
+          const span = copyAllBtn.querySelector('span');
+          const orig = span ? span.textContent : 'Copy Full Email';
+          copyTextToClipboard(full).then(() => {
+            if (span) span.textContent = 'Copied Subject & Body!';
+            setTimeout(() => { if (span) span.textContent = orig; }, 2000);
+          });
+        });
+      }
+
+      // Copy starter buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          const rawText = el.textContent.trim().replace(/^[\u201C"]+|[\u201D"]+$/g, '');
+          const labelSpan = btn.querySelector('span');
+          const origLabel = labelSpan ? labelSpan.textContent : 'Copy Starter';
+
+          copyTextToClipboard(rawText).then(() => {
+            btn.classList.add('is-copied');
+            if (labelSpan) labelSpan.textContent = 'Copied!';
+            setTimeout(() => {
+              btn.classList.remove('is-copied');
+              if (labelSpan) labelSpan.textContent = origLabel;
+            }, 1800);
+          }).catch(() => {
+            if (labelSpan) labelSpan.textContent = 'Select text';
+            setTimeout(() => {
+              if (labelSpan) labelSpan.textContent = origLabel;
+            }, 1800);
+          });
+        });
+      });
+
+      // Copy Board Email button
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          copyTextToClipboard('schoolboard@nsd.org').then(() => {
+            copyEmailBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyEmailBtn.textContent = 'Copy Email';
+            }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+<!-- Self-contained upload-ready HTML (precompiled Tailwind CSS included) -->
+<!-- Email Draft Builder v2 (precompiled standalone HTML) -->
