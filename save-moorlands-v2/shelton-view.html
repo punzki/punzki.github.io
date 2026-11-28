@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Shelton View &amp; Bothell Neighbors — Save Moorlands Elementary</title>
+  <meta name="description" content="A verified NSD guide for Shelton View Elementary and Bothell families: protect your Canyon Park MS to Bothell HS feeder pattern, put Shelton View's single-site relocation plan in writing before any vote, and keep September 2030 on schedule with zero schools closed." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310244a'/%3E%3Crect y='27' width='32' height='5' fill='%2383051d'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10244a;
+      --navy-deep: #0a1730;
+      --burgundy: #83051d;
+      --burgundy-dark: #650416;
+      --blush: #fdf5f6;
+      --blush-tint: #f5e6e9;
+      --surface: #ffffff;
+      --canvas: #faf9f7;
+      --ink: #1a2433;
+      --muted: #526075;
+      --border: #e3e6ec;
+      --link-navy: #1e3a5f;
+      --backdrop: rgba(10, 23, 48, 0.38);
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --max: 1120px;
+      --radius: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    svg { max-width: 100%; height: auto; }
+    :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 4px;
+      z-index: 1200;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(18px, 4vw, 38px);
+    }
+
+    /* Sticky Navy Header + Subtle Chapter Progress Rail */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(10, 23, 48, 0.97);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 22px;
+      padding-block: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .brand-loc { font-size: 13px; color: rgba(255, 255, 255, 0.68); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      padding-block: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .nav-links a:hover { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.35); }
+    .nav-links a[aria-current="page"] { color: #ffffff; border-bottom-color: var(--burgundy); font-weight: 600; }
+
+    .chapter-rail {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-rail-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-rail-inner::-webkit-scrollbar { display: none; }
+
+    .rail-steps {
+      display: flex;
+      align-items: center;
+      gap: 4px 12px;
+      white-space: nowrap;
+    }
+    .rail-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 3px 7px;
+      border-radius: 4px;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+    .rail-step:hover { color: var(--navy-deep); }
+    .rail-step.is-active {
+      color: var(--burgundy);
+      background: var(--blush);
+      font-weight: 500;
+    }
+    .rail-sep { color: var(--border); font-family: var(--font-mono); font-size: 11px; user-select: none; }
+    .rail-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Moorlands Navy Hero */
+    .hero-band {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--burgundy);
+      padding-block: clamp(36px, 5.5vw, 60px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px 44px;
+      align-items: end;
+    }
+    @media (min-width: 860px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.72fr); }
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e8b8c1;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 500;
+      line-height: 1.09;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .hero-deck {
+      margin: 15px 0 0;
+      font-size: clamp(16.5px, 1.8vw, 18.2px);
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 22px;
+    }
+    .btn-burgundy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--burgundy);
+      color: #ffffff;
+      border: 1px solid var(--burgundy);
+      border-radius: 5px;
+      padding: 11px 19px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-burgundy:hover { background: var(--burgundy-dark); }
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 5px;
+      padding: 11px 17px;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.48);
+    }
+
+    .hero-meta-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 3px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .hero-meta-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #e8b8c1;
+      margin-bottom: 6px;
+    }
+    .hero-meta-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.22;
+    }
+    .hero-meta-note {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Sticky Chapter Split Bands */
+    .chapter-band {
+      padding-block: clamp(44px, 6vw, 76px);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-band--white { background: var(--surface); }
+    .chapter-band--blush { background: var(--blush); }
+
+    .chapter-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px 52px;
+      align-items: start;
+    }
+    .chapter-sticky { position: static; }
+
+    @media (min-width: 860px) {
+      .chapter-split { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+      .chapter-sticky { position: sticky; top: 104px; }
+    }
+
+    .chapter-sticky-bar {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+    .chapter-theme {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--navy-deep);
+    }
+
+    .chapter-takeaway {
+      margin: 12px 0 0;
+      font-size: 15.5px;
+      line-height: 1.56;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .visual-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .chapter-band--white .visual-card { background: var(--canvas); }
+    .chapter-band--blush .visual-card,
+    .visual-card--burgundy { border-top-color: var(--burgundy); }
+
+    .visual-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 859px) {
+      .topbar { position: static; backdrop-filter: none; }
+      .chapter-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        z-index: 55;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 2px 10px rgba(10, 23, 48, 0.06);
+      }
+      .chapter-rail-inner { height: 40px; padding-block: 0; overflow-x: visible; }
+      .rail-steps { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 2px 6px; }
+      .rail-steps::-webkit-scrollbar { display: none; }
+      .rail-status { flex-shrink: 0; padding-left: 8px; border-left: 1px solid var(--border); }
+      body { padding-top: 40px; }
+      .chapter-sticky { display: contents; }
+      .chapter-head-sticky {
+        position: sticky;
+        top: 40px;
+        z-index: 25;
+        margin-inline: -18px;
+        padding: 10px 18px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--canvas);
+      }
+      .chapter-band--white .chapter-head-sticky { background: var(--surface); }
+      .chapter-band--blush .chapter-head-sticky { background: var(--blush); }
+      .chapter-takeaway { margin-top: 8px; font-size: 14.5px; }
+      .visual-card { margin-top: 6px; }
+    }
+
+    /* Scroll-Reveal Beats */
+    .beats-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .beat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chapter-band--white .beat { background: var(--canvas); }
+    .beat--burgundy { border-left-color: var(--burgundy); }
+
+    .js-reveal .beat { opacity: 0; transform: translateY(18px); }
+    .js-reveal .beat.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal .beat { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    .beat-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .beat--burgundy .beat-kicker { color: var(--burgundy); }
+
+    .beat h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: var(--navy-deep);
+    }
+    .beat p {
+      margin: 0;
+      font-size: 15.3px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(16, 36, 74, 0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--navy-deep);
+    }
+
+    .winwin-callout {
+      margin-top: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .winwin-callout h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .winwin-callout p {
+      margin: 0;
+      font-size: 14.8px;
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Interactive Email Builder & Share Tools */
+    .builder-band {
+      padding-block: clamp(44px, 6vw, 72px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 96px;
+    }
+    .builder-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(10, 23, 48, 0.05);
+    }
+    .builder-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 3px solid var(--burgundy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .builder-head-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #e8b8c1;
+      margin-bottom: 4px;
+    }
+    .builder-head h2 { color: #ffffff; font-size: clamp(22px, 2.6vw, 28px); }
+    .builder-badge {
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .builder-body {
+      padding: 22px 24px 24px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+    .field-label span {
+      font-family: var(--font-sans);
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .reason-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+    }
+    .reason-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+    .reason-chip.active { background: var(--blush); border-color: var(--burgundy); }
+    .reason-chip input { margin-top: 2px; accent-color: var(--burgundy); flex-shrink: 0; }
+    .reason-chip-num { font-family: var(--font-mono); font-weight: 600; color: var(--burgundy); }
+    .reason-chip-title { font-weight: 600; color: var(--navy-deep); }
+
+    .form-grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) { .form-grid-3 { grid-template-columns: 1.25fr 0.85fr 1fr; } }
+
+    .form-grid-subj { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: end; }
+    @media (min-width: 760px) { .form-grid-subj { grid-template-columns: 1fr auto; } }
+
+    .input-ctrl, .draft-textarea {
+      width: 100%;
+      border: 1px solid #cbd3e0;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 9px 12px;
+    }
+    .draft-textarea { line-height: 1.56; padding: 13px 14px; resize: vertical; }
+    .cc-toggle, .cite-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .cite-toggle {
+      margin-top: 0;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cc-toggle input, .cite-toggle input { accent-color: var(--burgundy); }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid #cbd3e0;
+      border-radius: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-reset {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Neighbor Share + Info Session Questions */
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 26px;
+    }
+    @media (min-width: 820px) { .share-grid { grid-template-columns: 1fr 1.12fr; } }
+
+    .share-panel {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .share-panel--burgundy { border-top-color: var(--burgundy); }
+    .share-panel h3 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--navy-deep);
+    }
+    .chat-blurb-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .zoom-q-list { display: flex; flex-direction: column; gap: 11px; }
+    .zoom-q-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--burgundy);
+      border-radius: 5px;
+      padding: 12px 14px;
+    }
+    .zoom-q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .zoom-q-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+    .btn-mini-copy {
+      background: var(--canvas);
+      border: 1px solid #cbd3e0;
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .zoom-q-text { margin: 0; font-size: 13.8px; line-height: 1.48; color: var(--ink); }
+
+    /* Page 2 Ledger & 3-Point Ask */
+    .ref-band {
+      padding-block: clamp(44px, 6vw, 72px);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 96px;
+    }
+    .ledger-wrap {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.48;
+    }
+    .ledger-table th, .ledger-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ledger-table thead th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-deep);
+      background: var(--canvas);
+    }
+    .ledger-table tbody tr:last-child td { border-bottom: none; }
+
+    .motion-box {
+      margin-top: 22px;
+      background: var(--blush);
+      border: 1px solid #e6c5cd;
+      border-left: 4px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .motion-box h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--burgundy-dark);
+    }
+    .motion-box ol {
+      margin: 0;
+      padding-left: 19px;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+    .motion-box li { margin-bottom: 6px; }
+
+    /* Concept 1 Source-Quote Dotted Underline Triggers & Popover */
+    .source-trigger {
+      font-weight: inherit;
+      color: var(--link-navy);
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(30, 58, 95, 0.55);
+      text-underline-offset: 4px;
+      text-decoration-skip-ink: auto;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .source-trigger:hover,
+    .source-trigger[aria-expanded="true"] {
+      color: var(--burgundy);
+      background-color: var(--blush);
+      text-decoration-style: solid;
+      text-decoration-color: var(--burgundy);
+    }
+    .hero-band .source-trigger,
+    .winwin-callout .source-trigger {
+      color: #ffd6de;
+      text-decoration-color: rgba(255, 214, 222, 0.55);
+    }
+    .hero-band .source-trigger:hover,
+    .hero-band .source-trigger[aria-expanded="true"],
+    .winwin-callout .source-trigger:hover,
+    .winwin-callout .source-trigger[aria-expanded="true"] {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      text-decoration-color: #ffffff;
+    }
+
+    .source-popover-backdrop { position: fixed; inset: 0; z-index: 990; background: var(--backdrop); }
+    .source-popover {
+      position: fixed;
+      z-index: 1000;
+      width: min(420px, calc(100vw - 24px));
+      max-height: min(470px, calc(100vh - 24px));
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--burgundy);
+      border-radius: 6px;
+      box-shadow: 0 18px 42px rgba(10, 23, 48, 0.16);
+      outline: none;
+    }
+    .sp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .sp-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .sp-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--navy-deep);
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+    .sp-close {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sp-close:hover { background: var(--canvas); border-color: var(--border); color: var(--ink); }
+    .sp-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; }
+    .sp-quote {
+      margin: 0;
+      padding: 2px 0 2px 14px;
+      border-left: 2px solid var(--burgundy);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.56;
+      color: var(--ink);
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+    .sp-context {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .sp-footer {
+      padding: 11px 16px 13px;
+      border-top: 1px solid var(--border);
+      background: var(--canvas);
+      border-radius: 0 0 6px 6px;
+      flex-shrink: 0;
+    }
+    .sp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(16, 36, 74, 0.4);
+    }
+    .sp-link:hover { color: var(--burgundy); text-decoration-color: var(--burgundy); }
+
+    @media (max-width: 699px) {
+      .source-popover { left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; max-height: 76vh; }
+    }
+
+    .site-footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 3px solid var(--burgundy);
+      padding-block: 28px 40px;
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+    }
+    .footer-links a:hover { color: #e8b8c1; }
+
+    .print-only { display: none; }
+
+    /* =====================================================================
+       EXACT 2-PAGE US LETTER PRINT LAYOUT (Handout_5_Shelton_View_Families_Guide.pdf)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.30in 0.34in;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #172b4b !important;
+        font-size: 9.6pt !important;
+        line-height: 1.32 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      a::after { content: none !important; }
+      .source-trigger {
+        color: inherit !important;
+        text-decoration: none !important;
+        background: transparent !important;
+      }
+
+      .no-print,
+      .topbar,
+      .chapter-rail,
+      .builder-band,
+      .site-footer,
+      .source-popover,
+      .source-popover-backdrop,
+      .hero-actions,
+      .hero-meta-card,
+      .visual-card,
+      .chapter-takeaway {
+        display: none !important;
+      }
+
+      .print-only { display: block !important; }
+
+      .wrap {
+        max-width: 100% !important;
+        padding-inline: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Page 1: Hero + 5 Reasons + Win-Win Callout */
+      .hero-band {
+        padding: 11px 16px !important;
+        border-radius: 7px !important;
+        margin-bottom: 9px !important;
+        border-bottom-width: 3px !important;
+      }
+      .hero-grid { display: block !important; }
+      .hero-kicker { font-size: 7.4pt !important; margin-bottom: 2px !important; }
+      h1 { font-size: 17.5pt !important; line-height: 1.12 !important; }
+      .hero-deck {
+        font-size: 8.6pt !important;
+        line-height: 1.3 !important;
+        margin-top: 4px !important;
+        max-width: 100% !important;
+      }
+
+      .chapter-band {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .chapter-split { display: block !important; }
+      .chapter-sticky { position: static !important; margin: 0 0 5px !important; }
+      .chapter-head-sticky {
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 0 3px !important;
+        border-bottom: 1.5px solid #10244a !important;
+        background: transparent !important;
+        display: flex !important;
+        align-items: baseline !important;
+        justify-content: space-between !important;
+      }
+      .chapter-sticky-bar { margin: 0 !important; }
+      .chapter-num { font-size: 7.4pt !important; }
+      .chapter-theme { font-size: 7pt !important; }
+      h2 { font-size: 11.8pt !important; line-height: 1.15 !important; }
+
+      .beats-col {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 7.5px !important;
+      }
+
+      .beat,
+      .js-reveal .beat {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        background: #ffffff !important;
+        border: 1px solid #d7dfe9 !important;
+        border-left: 3.5px solid #10244a !important;
+        border-radius: 6px !important;
+        padding: 7.5px 9.5px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .beat--burgundy { border-left-color: #83051d !important; background: #fdf5f6 !important; }
+      .beat-featured { grid-column: 1 / -1 !important; }
+
+      .beat-kicker { font-size: 7pt !important; margin-bottom: 2px !important; }
+      .beat h3 { font-size: 10.2pt !important; line-height: 1.18 !important; margin-bottom: 3px !important; }
+      .beat p { font-size: 8.15pt !important; line-height: 1.3 !important; }
+
+      .winwin-callout {
+        margin-top: 8px !important;
+        padding: 8.5px 12px !important;
+        border-radius: 6px !important;
+        break-inside: avoid !important;
+      }
+      .winwin-callout h3 { font-size: 10.5pt !important; margin-bottom: 3px !important; }
+      .winwin-callout p { font-size: 8.1pt !important; line-height: 1.3 !important; }
+
+      /* Page 2: Verified Ledger + 3-Point Ask */
+      .ref-band {
+        break-before: page !important;
+        page-break-before: always !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .print-running-head {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 8px !important;
+        border-bottom: 2px solid #10244a !important;
+        font-size: 8.5pt !important;
+      }
+      .ledger-wrap { margin-top: 6px !important; border-radius: 6px !important; }
+      .ledger-table { font-size: 8pt !important; line-height: 1.28 !important; }
+      .ledger-table th { font-size: 7.2pt !important; padding: 5.5px 8px !important; }
+      .ledger-table td { padding: 6px 8px !important; }
+      .ledger-table tr { break-inside: avoid !important; }
+
+      .motion-box {
+        margin-top: 9px !important;
+        padding: 9px 12px !important;
+        border-radius: 6px !important;
+        break-inside: avoid !important;
+      }
+      .motion-box h3 { font-size: 10.8pt !important; margin-bottom: 4px !important; }
+      .motion-box ol { font-size: 8.2pt !important; line-height: 1.32 !important; padding-left: 16px !important; }
+      .motion-box li { margin-bottom: 3px !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-title">Save Moorlands</span>
+        <span class="brand-loc">Kenmore, WA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html">Save Moorlands</a>
+        <a href="./top-5-facts.html">The 5 Facts</a>
+        <a href="./pick-your-cause.html">All 9 Issues</a>
+        <a href="./reach-the-board.html">School Board</a>
+        <a href="./stop-the-clock.html">Pause the Clock</a>
+        <a href="./shelton-view.html" aria-current="page">Shelton View</a>
+      </nav>
+    </div>
+
+    <div class="chapter-rail" aria-label="Shelton View guide sections">
+      <div class="wrap chapter-rail-inner">
+        <div class="rail-steps">
+          <a class="rail-step is-active" href="#sv-points" data-rail="sv-points">01 5 Verified Facts</a>
+          <span class="rail-sep" aria-hidden="true">&middot;</span>
+          <a class="rail-step" href="#sv-emailer" data-rail="sv-emailer">02 Email &amp; Share</a>
+          <span class="rail-sep" aria-hidden="true">&middot;</span>
+          <a class="rail-step" href="#verified-citations" data-rail="verified-citations">03 NSD Citations</a>
+        </div>
+        <span class="rail-status" id="rail-status">01 / 03</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- MOORLANDS NAVY HERO -->
+    <section class="hero-band" aria-labelledby="sv-hero-heading">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">Shelton View Elementary &middot; Bothell, WA</div>
+          <h1 id="sv-hero-heading">Protect Your Rebuild &amp; Feeder Pattern.</h1>
+          <p class="hero-deck">You voted for a safe rebuild—you never voted to close another community&rsquo;s school, and you never asked for a plan that <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">splits Shelton View classmates in 6th grade</a> or buses ~500 Bothell kids to Kenmore with $0 budgeted.</p>
+          <div class="hero-actions">
+            <a class="btn-burgundy" href="#sv-emailer">Send a Note to the Board &rarr;</a>
+            <a class="btn-ghost-light" href="./pdfs/Handout_5_Shelton_View_Families_Guide.pdf" target="_blank" rel="noopener noreferrer">2-Page Family Guide (PDF)</a>
+          </div>
+        </div>
+
+        <div class="hero-meta-card">
+          <div class="hero-meta-label">Shared Goal &middot; Bothell &amp; Kenmore</div>
+          <div class="hero-meta-title">Zero Schools Closed</div>
+          <p class="hero-meta-note">Shelton View deserves a funded single-site plan in writing before March—keeping September 2030 on schedule without closing Moorlands.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01: ALL 5 VERIFIED SHELTON VIEW POINTS IN EXACT ORDER -->
+    <section class="chapter-band chapter-band--blush" id="sv-points" data-chapter="01" aria-labelledby="sv1-head">
+      <div class="wrap chapter-split">
+        <div class="chapter-sticky">
+          <div class="chapter-head-sticky">
+            <div class="chapter-sticky-bar">
+              <span class="chapter-num">01 / 03</span>
+              <span class="chapter-theme">5 Verified Shelton View Facts</span>
+            </div>
+            <h2 id="sv1-head">What NSD&rsquo;s Records Show for Shelton View Families.</h2>
+            <p class="chapter-takeaway">In NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer">Spring 2026 survey (150 parents, 23 staff)</a>, families asked to keep classmates and feeder patterns together with reasonable travel time.</p>
+          </div>
+
+          <div class="visual-card visual-card--burgundy">
+            <div class="visual-label">Canyon Park MS Split &amp; Relocation Timeline</div>
+            <svg viewBox="0 0 460 112" role="img" aria-label="Diagram showing 5 Shelton View pockets (~88 students) moving from Canyon Park MS to Kenmore MS for grades 6 through 8 before returning to Bothell High School in 9th grade, alongside $0 budgeted for swing busing.">
+              <rect x="0" y="6" width="142" height="52" rx="4" fill="#fdf5f6" stroke="#e4c1c9"/>
+              <text x="10" y="24" fill="#83051d" font-family="IBM Plex Mono, monospace" font-size="9">SV 0N, 0S, 1, 2, 5</text>
+              <text x="10" y="42" fill="#1a2433" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">~88 students (6&ndash;8)</text>
+
+              <line x1="146" y1="32" x2="165" y2="32" stroke="#83051d" stroke-width="2"/>
+              <polygon points="164,27 171,32 164,37" fill="#83051d"/>
+              <rect x="174" y="6" width="136" height="52" rx="4" fill="#ffffff" stroke="#d5dce8"/>
+              <text x="184" y="24" fill="#10244a" font-family="IBM Plex Mono, monospace" font-size="9">GRADES 6&ndash;8</text>
+              <text x="184" y="42" fill="#83051d" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Kenmore MS (split)</text>
+
+              <line x1="314" y1="32" x2="333" y2="32" stroke="#10244a" stroke-width="2"/>
+              <polygon points="332,27 339,32 332,37" fill="#10244a"/>
+              <rect x="342" y="6" width="118" height="52" rx="4" fill="#10244a"/>
+              <text x="352" y="24" fill="#e8b8c1" font-family="IBM Plex Mono, monospace" font-size="9">9TH GRADE</text>
+              <text x="352" y="42" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Bothell High</text>
+
+              <text x="0" y="84" fill="#526075" font-family="IBM Plex Mono, monospace" font-size="9.5">SHELTON VIEW NAMED 0 TIMES IN 91-PAGE CLOSURE ANALYSIS</text>
+              <text x="0" y="102" fill="#83051d" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">$0 swing busing budgeted &bull; Relocation decided after March vote</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="beats-col">
+          <!-- #1 -->
+          <article class="beat beat--burgundy beat-featured">
+            <div class="beat-kicker">Point #1 &middot; Buried on NSD&rsquo;s Scenario Webpage &amp; Omitted from Closure Analysis p. 3</div>
+            <h3>Permanent Canyon Park MS Feeder Split (SV 0N, 0S, 1, 2, 5)</h3>
+            <p>All three EDAC scenarios on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">NSD&rsquo;s middle-school rebalancing table</a> (<a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" class="source-trigger" data-source-id="ms-map-oct26" target="_blank" rel="noopener noreferrer">Oct. 26 Board map</a>) permanently rezone five Shelton View neighborhoods (<strong>SV 0N, 0S, 1, 2, and 5</strong> &mdash; ~88 students) out of 100%-Bothell-High <strong>Canyon Park Middle School</strong> into split-feeder <strong>Kenmore Middle School</strong> for grades 6&ndash;8 before returning to Bothell High School in 9th grade. This shift was left out of <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">Closure Analysis p. 3</a>, and NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20EDAC%20proposals%20depend%20on%20each%20other,unless%20a%20southern%20site%20closes." class="source-trigger" data-source-id="mofaq-codependent" target="_blank" rel="noopener noreferrer">Moorlands FAQ</a> and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377" class="source-trigger" data-source-id="hhefaq-q26-ms" target="_blank" rel="noopener noreferrer">Hollywood Hill FAQ Q26</a> confirm those K&ndash;12 shifts only happen if a southern elementary school closes.</p>
+          </article>
+
+          <!-- #2 -->
+          <article class="beat">
+            <div class="beat-kicker">Point #2 &middot; Analysis pp. 21, 30&ndash;32, 34, 36, 78&ndash;79</div>
+            <h3>Commuter Gridlock, $0 Bus Budget &amp; $18.9M in Cancelled Fixes</h3>
+            <p>Moving ~500 zero-walker Bothell students across SR-522 rush hour comes with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer">$0 budgeted for busing or swing-site operations</a> and zero ride-time modeling. Without Moorlands&rsquo; 199 walkers, families face <span class="inline-code">Poor</span> traffic, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" class="source-trigger" data-source-id="ca-moorlands-swing-constraints" target="_blank" rel="noopener noreferrer">church-staged drop-off, no cafeteria, no NSD-owned playground, and $18.9M in cancelled HVAC, lighting, water-heater, and security upgrades</a>.</p>
+          </article>
+
+          <!-- #3 -->
+          <article class="beat">
+            <div class="beat-kicker">Point #3 &middot; CFP Tables 4.2 &amp; 4.3 (pp. 14&ndash;15)</div>
+            <h3>Unexplored Bothell Options Prove NSD Skipped Its Homework</h3>
+            <p>NSD presented a false binary between splitting Shelton View or closing Moorlands without evaluating local options already listed in its <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer">June 2026 Capital Facilities Plan</a>: <strong>217&ndash;280 empty indoor seats</strong> at Ruby Bridges (built 2020), <strong>23 unrestricted acres</strong> beside Bothell schools (10 ac Westhill, 7 ac Ruby Bridges, 6 ac Bothell High), and <strong>26 unscheduled district portables</strong>. Skipping every local option shows NSD never tested alternatives before proposing closure.</p>
+          </article>
+
+          <!-- #4 -->
+          <article class="beat">
+            <div class="beat-kicker">Point #4 &middot; CFP pp. 17, 23 &amp; Shelton View Webpage</div>
+            <h3>Zero Written Single-Site Guarantee &amp; Sept. 2030 Delay Risk</h3>
+            <p>&ldquo;Shelton View&rdquo; appears <strong>zero times</strong> in the 91-page Closure Analysis, and &ldquo;Moorlands&rdquo; appears <strong>zero times</strong> on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">NSD&rsquo;s Shelton View relocation webpage</a>, which delays site guidance until after March. Tying Shelton View&rsquo;s <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">$108M ($114.74M bond web) Summer 2028 rebuild</a> to a legally vulnerable closure (<a href="https://www.thejoltnews.com/stories/court-ruling-today-halts-olympia-school-closure-process,14844#:~:text=arbitrary%2C%20capricious%20and%20contrary%20to%20law,was%20enacted." class="source-trigger" data-source-id="ruling-olympia-2024" target="_blank" rel="noopener noreferrer">Olympia SD Policy 9270 precedent</a>) risks delaying September 2030.</p>
+          </article>
+
+          <!-- #5 -->
+          <article class="beat beat--burgundy">
+            <div class="beat-kicker">Point #5 &middot; Analysis pp. 32, 35, 78&ndash;79</div>
+            <h3><span class="inline-code">Proposed by: 2029</span> <span class="inline-code">Seismic, High</span> Conflict</h3>
+            <p>Moorlands is the only study school rated <span class="inline-code">Seismic, High</span>, with its <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer">$5.63M structural retrofit listed three times as <span class="inline-code">Proposed by: 2029</span></a>—after Shelton View&rsquo;s Fall 2028 move-in, risking either Year 1 in an un-retrofitted building or structural construction around displaced students.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="winwin-callout">
+          <h3>You Voted for a Safe Rebuild—Not to Close Another Community&rsquo;s School</h3>
+          <p>You voted yes on the <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer">February 2026 bond</a> for a safe new school by September 2030—you never voted to close another community&rsquo;s school, and you never asked for this. Shelton View deserves a guaranteed single-site plan in writing, an intact <strong>Canyon Park MS &rarr; Bothell HS</strong> feeder, and <strong>zero schools closed</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: INTERACTIVE SHELTON VIEW EMAIL BUILDER + CHAT BLURB + ZOOM Q&A (SCREEN ONLY) -->
+    <section class="builder-band no-print" id="sv-emailer" data-chapter="02" aria-labelledby="sv2-head">
+      <div class="wrap">
+        <div class="builder-shell">
+          <div class="builder-head">
+            <div>
+              <div class="builder-head-kicker">Shelton View &amp; Bothell Family Email Builder</div>
+              <h2 id="sv2-head">Write to the Board to Protect Shelton View&rsquo;s Feeder &amp; Rebuild</h2>
+            </div>
+            <span class="builder-badge" id="sv-active-count-badge">3 Reasons Selected</span>
+          </div>
+
+          <div class="builder-body">
+            <div>
+              <span class="field-label">Points to Include <span>(Points #1, #2 &amp; #4 start checked to keep your note under ~320 words)</span></span>
+              <div class="reason-chips" role="group" aria-label="Select Shelton View points">
+                <label class="reason-chip active">
+                  <input type="checkbox" class="sv-reason-cb" value="r1" checked />
+                  <span><span class="reason-chip-num">#1</span> <span class="reason-chip-title">Canyon Park MS Split</span> (~88 SV kids moved to Kenmore MS)</span>
+                </label>
+                <label class="reason-chip active">
+                  <input type="checkbox" class="sv-reason-cb" value="r2" checked />
+                  <span><span class="reason-chip-num">#2</span> <span class="reason-chip-title">$0 SR-522 Bus Plan</span> (no cafeteria, church lot &amp; $18.9M cuts)</span>
+                </label>
+                <label class="reason-chip">
+                  <input type="checkbox" class="sv-reason-cb" value="r3" />
+                  <span><span class="reason-chip-num">#3</span> <span class="reason-chip-title">Skipped Bothell Homework</span> (unexplored CFP options)</span>
+                </label>
+                <label class="reason-chip active">
+                  <input type="checkbox" class="sv-reason-cb" value="r4" checked />
+                  <span><span class="reason-chip-num">#4</span> <span class="reason-chip-title">Zero Written Guarantee</span> (deferred until after March vote)</span>
+                </label>
+                <label class="reason-chip">
+                  <input type="checkbox" class="sv-reason-cb" value="r5" />
+                  <span><span class="reason-chip-num">#5</span> <span class="reason-chip-title">2029 Seismic Conflict</span> (retrofit scheduled after Fall 2028)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label for="sv-recipient" class="field-label">Recipient</label>
+                <select id="sv-recipient" class="input-ctrl">
+                  <option value="all">All 5 Board Directors (schoolboard@nsd.org)</option>
+                  <option value="hayes">Sandy Hayes &mdash; D4 &middot; Board President (City of Bothell Liaison)</option>
+                  <option value="sanderson">Carson Sanderson &mdash; D1 (Snohomish Co. &amp; SpEd PTSA Liaison)</option>
+                  <option value="sotak">Elisabeth Sotak &mdash; D2 &middot; VP (Kenmore &amp; SpEd PTSA Liaison)</option>
+                  <option value="tran">H&acirc;n Tr&#7847;n &mdash; D3 &middot; Leg. Rep (King Co. &amp; PTSA Council Liaison)</option>
+                  <option value="weir">Dr. Robert Weir &mdash; D5 (Sept. 2026 Independent Appointee)</option>
+                </select>
+                <label id="sv-cc-wrap" class="cc-toggle" hidden>
+                  <input type="checkbox" id="sv-cc-board" checked />
+                  <span>CC <strong>schoolboard@nsd.org</strong> for official Board record</span>
+                </label>
+              </div>
+
+              <div>
+                <label for="sv-name" class="field-label">Your Name <span>(optional)</span></label>
+                <input type="text" id="sv-name" class="input-ctrl" placeholder="e.g., Taylor Kim" />
+              </div>
+
+              <div>
+                <label for="sv-role" class="field-label">Neighborhood / Grade <span>(optional)</span></label>
+                <input type="text" id="sv-role" class="input-ctrl" placeholder="e.g., Bothell resident &amp; Shelton View 2nd grade parent" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sv-story" class="field-label">Personal Note <span>(optional)</span></label>
+              <input type="text" id="sv-story" class="input-ctrl" placeholder="e.g., We voted yes on the 2026 bond so Shelton View classmates could stay together through Canyon Park MS and Bothell High." />
+            </div>
+
+            <div class="form-grid-subj">
+              <div>
+                <label for="sv-subject" class="field-label">Subject Line <span>(editable)</span></label>
+                <input type="text" id="sv-subject" class="input-ctrl" value="Keep Canyon Park MS Intact &amp; Publish Shelton View’s Written Relocation Plan Before Any Vote" />
+              </div>
+              <label class="cite-toggle">
+                <input type="checkbox" id="sv-cites" checked />
+                <span>Include NSD page citations</span>
+              </label>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <label for="sv-body" class="field-label" style="margin:0;">Message Draft</label>
+                <span id="sv-word-count" style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">0 words</span>
+              </div>
+              <textarea id="sv-body" rows="10" class="draft-textarea"></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a id="sv-mailto-btn" href="mailto:schoolboard@nsd.org" class="btn-burgundy" style="padding:10px 16px;font-size:14px;">Open in Email App</a>
+                <a id="sv-gmail-btn" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" class="btn-navy">Open in Gmail &nearr;</a>
+                <button type="button" id="sv-copy-email-btn" class="btn-outline">Copy Full Email</button>
+              </div>
+              <button type="button" id="sv-reset-btn" class="btn-reset">Reset draft text</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parent Chat Blurb + 3 Zoom Q&A Questions -->
+        <div class="share-grid">
+          <div class="share-panel share-panel--burgundy">
+            <div class="beat-kicker" style="color:var(--burgundy);">Shelton View Parent Chats &amp; PTA</div>
+            <h3>Shareable Neighbor Message</h3>
+            <div id="sv-chat-blurb" class="chat-blurb-box">Heads-up for Shelton View &amp; Bothell families — as Shelton View families, we voted for a safe rebuild in Feb. 2026; we never voted to close another community's school, and we didn't ask for this. 3 buried details worth checking before the Board votes:
+
+1) Hidden Canyon Park MS Split: Buried on NSD's Scenario 1–3 webpage (and left out of p. 3 of the 91-page Closure Analysis), ALL THREE closure scenarios permanently rezone 5 Shelton View pockets (SV 0N, 0S, 1, 2 &amp; 5 — ~88 kids) out of Canyon Park MS into Kenmore MS in Fall 2028—breaking up Shelton View classmates for grades 6–8 (moving them out of a 100%-Bothell-High cohort into a split-feeder middle school before routing them back to Bothell HS in 9th grade).
+
+2) $0 Kenmore Commute &amp; Zero Written Guarantee: "Shelton View" appears zero times in the 91-page Closure Analysis (which defers our actual relocation decision until AFTER March), while busing ~500 zero-walker Bothell kids across SR-522 rush hour comes with $0 budgeted for buses, zero ride-time study, an unguaranteed church lot, no cafeteria, a 2029 seismic conflict, and $18.9M in cancelled upgrades.
+
+3) Skipped Bothell Homework: NSD claimed the only choices were splitting Shelton View or closing Moorlands, yet never evaluated a single local option in its own June 2026 Capital Plan (including 217–280 empty indoor seats at 2020-built Ruby Bridges, 23 unrestricted acres beside Bothell schools, and 26 unscheduled portables).
+
+2-page NSD citation guide + 60-second Board email builder:
+https://punzki.github.io/save-moorlands-v2/shelton-view.html</div>
+            <button type="button" id="sv-copy-blurb-btn" class="btn-burgundy" style="justify-content:center;width:100%;">Copy Message for Parent Chat</button>
+          </div>
+
+          <div class="share-panel">
+            <div class="beat-kicker">NSD Info Sessions &amp; Board Q&amp;A</div>
+            <h3>Questions for Virtual Sessions &amp; Comments</h3>
+            <div class="zoom-q-list">
+              <div class="zoom-q-item">
+                <div class="zoom-q-top">
+                  <span class="zoom-q-label">Q1 &middot; Canyon Park MS Split (SV 0N, 0S, 1, 2, 5)</span>
+                  <button type="button" class="btn-mini-copy" data-copy-q="sv-q1">Copy Q1</button>
+                </div>
+                <p id="sv-q1" class="zoom-q-text">In NSD&rsquo;s Spring 2026 survey (150 Shelton View parents, 23 staff), families prioritized keeping classmates and feeder patterns together. Why do all three scenarios permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, and 5 &mdash; ~88 students) out of Canyon Park MS into Kenmore MS for grades 6&ndash;8 while keeping Bothell High, why was this omitted from Closure Analysis p. 3, and will the Board keep Shelton View&rsquo;s Canyon Park MS &rarr; Bothell HS feeder 100% intact?</p>
+              </div>
+
+              <div class="zoom-q-item">
+                <div class="zoom-q-top">
+                  <span class="zoom-q-label">Q2 &middot; Written Single-Site Plan &amp; Bothell Options</span>
+                  <button type="button" class="btn-mini-copy" data-copy-q="sv-q2">Copy Q2</button>
+                </div>
+                <p id="sv-q2" class="zoom-q-text">NSD framed a choice between splitting Shelton View or closing Moorlands without evaluating local options in its own June 2026 CFP (217&ndash;280 empty indoor seats at Ruby Bridges on Table 4.2, 23 unrestricted acres beside Bothell schools on Table 4.3, and 26 unscheduled portables)—while naming &ldquo;Shelton View&rdquo; zero times in the 91-page Closure Analysis. Will the Board publish Shelton View&rsquo;s funded single-site relocation plan and review all Bothell options before any closure vote?</p>
+              </div>
+
+              <div class="zoom-q-item">
+                <div class="zoom-q-top">
+                  <span class="zoom-q-label">Q3 &middot; Sept. 2030 &amp; 2029 Seismic Conflict</span>
+                  <button type="button" class="btn-mini-copy" data-copy-q="sv-q3">Copy Q3</button>
+                </div>
+                <p id="sv-q3" class="zoom-q-text">Moorlands is the sole study school rated &ldquo;Seismic, High&rdquo; with its $5.63M retrofit listed three times as &ldquo;Proposed by: 2029&rdquo;—after Shelton View&rsquo;s Fall 2028 move-in. Will the Board decouple Shelton View&rsquo;s $108M Summer 2028 rebuild from legally contested closures so our September 2030 opening stays on schedule?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: VERIFIED NSD CITATION LEDGER & 3-POINT ASK (PAGE 2 IN PRINT) -->
+    <section class="ref-band" id="verified-citations" data-chapter="03" aria-labelledby="sv3-head">
+      <div class="print-only print-running-head wrap">
+        <span style="font-family:var(--font-serif);font-weight:700;color:#10244a;">Shelton View &amp; Bothell Family Guide &middot; Verified NSD Citations</span>
+        <span style="font-family:var(--font-mono);color:#83051d;font-weight:600;">Page 2 of 2</span>
+      </div>
+
+      <div class="wrap">
+        <div class="chapter-num" style="margin-bottom:6px;">03 / 03 &middot; Official NSD Receipts</div>
+        <h2 id="sv3-head">Verified NSD Citations for Shelton View Families</h2>
+
+        <div class="ledger-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th style="width:23%;">Shelton View Issue</th>
+                <th style="width:48%;">What Official NSD Records Show</th>
+                <th style="width:29%;">Exact NSD Citations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#1 &middot; Canyon Park MS Feeder Split</strong></td>
+                <td>Permanently rezones <strong>5 Shelton View pockets</strong> (SV 0N, 0S, 1, 2, 5 &mdash; ~88 students) from <strong>Canyon Park MS &rarr; Kenmore MS</strong> for grades 6&ndash;8 in Fall 2028 (moving them out of a 100%-Bothell-HS cohort into a split-feeder middle school before returning to Bothell HS in 9th grade); identical across Scenarios 1&ndash;3 and omitted from Analysis p. 3.</td>
+                <td><a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">Scenario 1&ndash;3 Webpage</a>; <a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" class="source-trigger" data-source-id="ms-map-oct26" target="_blank" rel="noopener noreferrer">Oct. 26 Board MS Map</a>; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377" class="source-trigger" data-source-id="hhefaq-q26-ms" target="_blank" rel="noopener noreferrer">HH FAQ Q26</a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">Analysis p. 3</a></td>
+              </tr>
+              <tr>
+                <td><strong>#2 &middot; Commuter Traffic &amp; $0 Swing Budget</strong></td>
+                <td>Budgets <strong>$0</strong> in conversion, operating, or busing funds (zero route/ride-time modeling) for ~500 zero-walker Bothell students; <span class="inline-code">Poor</span> traffic, church-staged drop-off, no cafeteria, no NSD playground, and <strong>$18.9M</strong> in cancelled Moorlands HVAC, lighting, water-heater &amp; security work.</td>
+                <td><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer">Analysis pp. 21, 30&ndash;34</a> &amp; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" class="source-trigger" data-source-id="ca-moorlands-swing-constraints" target="_blank" rel="noopener noreferrer">p. 36, 77&ndash;79</a>; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer">Spring 2026 Survey</a></td>
+              </tr>
+              <tr>
+                <td><strong>#3 &middot; Unexplored Bothell Options</strong></td>
+                <td>Evaluated zero local options in NSD&rsquo;s June 2026 CFP: <strong>217&ndash;280 empty indoor seats</strong> at Ruby Bridges (395 projected vs. 612 perm. / 675 design), <strong>23 unrestricted Bothell acres</strong> (Westhill 10 ac, Ruby Bridges 7 ac, Bothell High 6 ac), and <strong>26 unscheduled district portables</strong> (132 owned vs. 106 scheduled).</td>
+                <td><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer">June 2026 CFP Tables 4.2&ndash;4.3 (pp. 14&ndash;15)</a></td>
+              </tr>
+              <tr>
+                <td><strong>#4 &middot; Missing Guarantees &amp; Sept. 2030 Risk</strong></td>
+                <td>&ldquo;Shelton View&rdquo; appears 0 times in the Closure Analysis; &ldquo;Moorlands&rdquo; appears 0 times on the Shelton View relocation page (deferred until after March). Tying the <strong>$108M</strong> ($114.74M bond web) Summer 2028&ndash;Sept. 2030 rebuild to a contested closure risks RCW 28A.645.010 court delay.</td>
+                <td><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">CFP pp. 17, 23</a>; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">Shelton View Webpage</a>; <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer">2026 Bond Webpage</a></td>
+              </tr>
+              <tr>
+                <td><strong>#5 &middot; 2029 Seismic Conflict</strong></td>
+                <td>Moorlands is the sole study school rated <span class="inline-code">Seismic, High</span> (<strong>$5,634,161</strong> 2026-bond structural retrofit), listed three times as <span class="inline-code">Proposed by: 2029</span> despite Shelton View&rsquo;s scheduled Fall 2028 move-in.</td>
+                <td><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer">Analysis pp. 32, 35, 78&ndash;79</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="motion-box" aria-label="Three-Point Constructive Ask">
+          <h3>Constructive 3-Point Ask to the Northshore School Board</h3>
+          <ol>
+            <li><strong>Keep Shelton View&rsquo;s Canyon Park MS &rarr; Bothell HS Feeder Pattern 100% Intact</strong> (remove SV 0N, 0S, 1, 2, 5 from the Kenmore MS split).</li>
+            <li><strong>Put Shelton View&rsquo;s Single-Site Plan &amp; Guarantees in Writing Before Any Closure Vote</strong>—publish funded bus routes, SR-522 ride-time caps, drop-off/childcare plans, pre-2028 seismic completion, and a transparent review of all unexplored Bothell-area options before running the 90-day clock.</li>
+            <li><strong>Protect Shelton View&rsquo;s September 2030 Opening</strong> by decoupling the Summer 2028 rebuild from legally contested closures (<em>Olympia SD</em> Policy 9270 precedent) and closing zero schools.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <span>Save Moorlands &middot; Kenmore &amp; Bothell parent and neighbor coalition.</span>
+      <div class="footer-links">
+        <a href="./index.html">Save Moorlands</a>
+        <a href="./top-5-facts.html">The 5 Facts</a>
+        <a href="./pick-your-cause.html">All 9 Issues</a>
+        <a href="./reach-the-board.html">School Board</a>
+        <a href="./stop-the-clock.html">Pause the Clock</a>
+        <a href="./shelton-view.html">Shelton View</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Concept 1 Archival Source-Quote Popover -->
+  <div id="source-popover-backdrop" class="source-popover-backdrop" aria-hidden="true" hidden></div>
+  <div id="source-popover" class="source-popover" role="dialog" aria-modal="false" aria-labelledby="sp-title" tabindex="-1" hidden>
+    <div class="sp-header">
+      <div>
+        <div id="sp-meta" class="sp-meta"></div>
+        <div id="sp-title" class="sp-title"></div>
+      </div>
+      <button type="button" class="sp-close" aria-label="Close source quote">&times;</button>
+    </div>
+    <div class="sp-body">
+      <blockquote id="sp-quote" class="sp-quote"></blockquote>
+      <div id="sp-context" class="sp-context" hidden></div>
+    </div>
+    <div class="sp-footer">
+      <a id="sp-link" class="sp-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="sp-link-label">Open exact source</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+  window.SAVE_MOORLANDS_SOURCES = {"scen1-ms-split":{"catalogId":"Q-SCEN1-MS-SPLIT","docTitle":"NSD Scenario 1 & K–12 Boundaries Webpage","docDate":"Fall 2026","locationLabel":"Middle Schools (Every Scenario) Tab","quote":"Elementary boundaries inform middle and high school student assignments. As a result EDAC reviewed secondary school data and made recommendations to balance student enrollment. A few neighborhoods would move into new schools. About 88 students will move from Canyon Park to Kenmore Middle, and about 82 students will move from Skyview to Canyon Park. About 170 middle school students would change schools.\nTable: \"Shelton View 0N | Canyon Park → Kenmore | 20; Shelton View 0S | Canyon Park → Kenmore | 23; Shelton View 1 | Canyon Park → Kenmore | 0; Shelton View 2 | Canyon Park → Kenmore | 15; Shelton View 5 | Canyon Park → Kenmore | 30; Crystal Springs 3 | Skyview → Canyon Park | 82; Total | 170\"","context":"Shows all three EDAC scenarios permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, 5 — ~88 projected 2028 students) from Canyon Park MS to Kenmore MS for grades 6–8, while all 10 Shelton View pockets remain at Bothell High School.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568","linkLabel":"View Middle Schools tab on NSD Scenario 1 Webpage","sourceType":"webpage"},"ms-map-oct26":{"catalogId":"Q-MS-MAP-PNG","docTitle":"Board Presentation: Middle School Rebalancing Map","docDate":"October 26, 2026","locationLabel":"Middle School Rebalancing Map","quote":"Table: SV0N: Canyon Park → Kenmore MS (20) | SV0S: Canyon Park → Kenmore MS (23) | SV1: Canyon Park → Kenmore MS (0) | SV2: Canyon Park → Kenmore MS (15) | SV5: Canyon Park → Kenmore MS (30) | CS3: Skyview → Canyon Park (82)\nCapacity Table: Canyon Park: Design Capacity 1,118 | 2028: 885 | 2029: 888 | 2030: 856 · Kenmore: Design Capacity 965 | 2028: 826 | 2029: 810 | 2030: 812","context":"Shows the official Board map shifting the 5 Shelton View pockets (~88 students) from Canyon Park MS to Kenmore MS for grades 6–8 while all 10 Shelton View pockets remain in Bothell High School's attendance area.","url":"https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png","linkLabel":"View Oct. 26 Board middle school rebalancing map (PNG)","sourceType":"image"},"ca-p3-omits-ms":{"catalogId":"Q-CA-P3-OMITS-MS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Introduction · Page 3","quote":"This report covers elementary schools only. The district is also reviewing middle and high school boundaries, but no middle or high school would close. Board Policy 9270 governs school closures, so those boundary changes are not part of this analysis.","context":"Confirms the 91-page Policy 9270 Closure Analysis covers elementary schools only, excludes middle and high school boundary changes, and contains zero mentions of Shelton View.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3","linkLabel":"Read Introduction (p. 3) in Policy 9270 Analysis PDF","sourceType":"pdf"},"mofaq-codependent":{"catalogId":"Q-MOFAQ-CODEPENDENT","docTitle":"NSD Moorlands FAQ","docDate":"November 2026","locationLabel":"Boundary Codependency Response","quote":"Splitting Shelton View for two years is a valid alternative to evaluate, however the entire rest of the boundary adjustments would no longer be able to happen. The boundary adjustments are codependent on Shelton View not using seats at other schools.\nThe EDAC proposals depend on each other, and the other K-12 boundary changes do not work unless a southern site closes. Using Moorlands as an interim site is part of the plan.","context":"Shows NSD's Moorlands FAQ states that the broader K–12 boundary shifts depend on closing a southern elementary school.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20EDAC%20proposals%20depend%20on%20each%20other,unless%20a%20southern%20site%20closes.","linkLabel":"Read boundary codependency response on NSD Moorlands FAQ","sourceType":"webpage"},"hhefaq-q26-ms":{"catalogId":"Q-HHEFAQ-Q26-MS","docTitle":"NSD Hollywood Hill FAQ","docDate":"November 2026","locationLabel":"Q26 · Middle School Boundaries","quote":"Response : The east-side elementary scenarios do not change middle school boundaries. Middle school assignment is based on a student's home address, not on the elementary school attended. The only proposed middle school changes move some Shelton View-area pockets to Kenmore Middle School and a Crystal Springs pocket to Canyon Park), and they are the same in all three scenarios.","context":"Confirms that eastside elementary scenarios do not change middle school boundaries and the Shelton View to Kenmore MS shift is identical across all three scenarios.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377","linkLabel":"Read Q26 on NSD Hollywood Hill FAQ","sourceType":"webpage"},"sv-web-survey-150":{"catalogId":"Q-SV-SURVEY-150","docTitle":"NSD Shelton View Temporary Relocation Plan","docDate":"Fall 2026","locationLabel":"Spring 2026 Survey Summary","quote":"Northshore’s Communications and Engagement Department distributed a survey to families and staff to gather community voice about this process in Spring 2026. The survey was completed by 150 parents or guardians and 23 staff members. [...] On average, both groups reported opposition to a multi-site model with staff reporting stronger opposition than families. [...] However, a rank-ordering exercise showed how strongly families wanted their students to be kept with classmates. Families and staff supported keeping travel time to the new school reasonable. Written comments from families indicated the importance of keeping student groups together. Some responses indicated a desire to keep grade levels or students in the same feeder patterns together.","context":"Summarizes the Spring 2026 survey of 150 Shelton View parents and 23 staff, highlighting priorities to keep classmates and feeder patterns together and keep travel time reasonable.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together.","linkLabel":"Read Spring 2026 survey summary on NSD Shelton View Webpage","sourceType":"webpage"},"sv-web-no-plan-march":{"catalogId":"Q-SV-NO-PLAN-MARCH","docTitle":"NSD Shelton View Temporary Relocation Plan","docDate":"Fall 2026","locationLabel":"Relocation Overview & Timeline","quote":"Overview: \"Once decisions have been made by the Board to address imbalanced enrollment districtwide, guidance will be provided by the Board on the relocation of Shelton View. Any approved changes will take place Fall 2028.\"\nMarch 2027: \"School Board votes on potential school changes to address imbalanced enrollment districtwide. After making these decisions, guidance will be provided by the Board on the relocation of Shelton View.\"\nFall 2028 – Spring 2030: \"Shelton View students and staff temporarily relocated for 2 years.\"","context":"Shows Shelton View has no written relocation guarantee yet (with Moorlands mentioned 0 times on the page) because the Board plans to issue relocation guidance only after the March vote.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028.","linkLabel":"Read relocation overview on NSD Shelton View Webpage","sourceType":"webpage"},"cfp-sv-sept2030":{"catalogId":"Q-CFP-SV-SEPT2030","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 5 · Page 17","quote":"Shelton View Elementary School Replacement Project scope includes the demolition and full replacement of the existing elementary school. [...] The new elementary school will be designed to accommodate a capacity of 530 students. Construction will begin in the summer of 2028, with occupancy scheduled for September 2030. The capacity of the site will increase by approximately 163 students.","context":"Confirms Shelton View's replacement project is scheduled to begin construction in Summer 2028 and open for 530 students in September 2030.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17","linkLabel":"Read Shelton View replacement plan (p. 17) in NSD CFP PDF","sourceType":"pdf"},"bond-web-shelton-view":{"catalogId":"Q-BOND-SV-114M","docTitle":"NSD Capital Projects Bond Webpage","docDate":"February 2026","locationLabel":"Shelton View Tab","quote":"The February 10, 2026 bond would benefit Shelton View by funding a $114.74 million project that would replace our school buildings. Since space is limited on our campus, the site will not accommodate constructing new facilities while students are on site. [...] During construction, all students and staff would move to other Northshore elementary schools.","context":"Shows NSD's February 2026 bond overview for Shelton View's $114.74M rebuild never stated that another neighborhood school would need to close.","url":"https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822","linkLabel":"View Shelton View tab on NSD Bond Webpage","sourceType":"webpage"},"cfp-bothell-options":{"catalogId":"Q-CFP-BOTHELL-OPTIONS","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Tables 4.2–4.3 & Portables · Pages 14–15","quote":"CFP p. 14 (Table 4.2): \"Ruby Bridges | Permanent: 612 | Portable: 0 | Portable %: 0% | Total: 612\"\nScenario 1: \"Ruby Bridges | Design capacity: 675 | 2028: 395 | 2029: 417 | 2030: 410\"\nCFP p. 15 (Portable Classrooms): \"Of the 132 portable classrooms the District owns, 106 are currently scheduled for classroom instruction and education support programs.\"\nCFP p. 15 (Table 4.3): \"2 undeveloped parcels adjacent to Westhill Elementary: 10 [acres] | 4 undeveloped parcels adjacent to Bothell High: 6 [acres] | 1 undeveloped parcel adjacent to Ruby Bridges Elementary: 7 [acres]\"","context":"Shows NSD's June 2026 CFP lists 217–280 open seats at Ruby Bridges, 23 unrestricted Bothell-area acres, and 26 unscheduled district portables that have not yet been evaluated as local alternatives.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15","linkLabel":"Read Table 4.3 & portables (p. 15) in NSD CFP PDF","sourceType":"pdf"},"ca-moorlands-seismic-2029":{"catalogId":"Q-CA-MO-SEISMIC-2029","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E, G & Appendix C · Pages 32, 35 & 78–79","quote":"p. 32: \"Seismic upgrades | Est. cost (2025 $): $5,634,161 | Proposed by: 2029 | If closed or repurposed: Proceeds | Funding: 2026 bond\"\np. 35: \"Seismic: upgrades estimated at $5.6 million, proposed by 2029.\"\np. 78 (Item #5): \"Seismic upgrades | $5,634,161 | Proposed by: 2029 | Escalated cost: $5,634,161 | Proceeds | 2026 bond (funded) | Proceeds if closed or repurposed within four years because of higher need and potential use as a swing site.\"\np. 79 (2026 bond projects, Item #2): \"Seismic, High | Seismic retrofits to existing buildings to increase life safety | $5,634,161 | Seismic upgrades\"","context":"Documents that Moorlands is the only study school rated Seismic, High, with its $5.63M life-safety retrofit listed across pages 32, 35, and 78 as proposed by 2029—after Fall 2028.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78","linkLabel":"Read Moorlands seismic schedule (p. 78) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moving-costs":{"catalogId":"Q-CA-MOVING-COSTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item F · Pages 21 & 34","quote":"p. 21: \"These one-time costs are paid from the Capital Projects Fund and do not reduce the General Fund savings. [...] Reopening or conversion cost for a future use of a closed building is not part of the closure cost.\"\np. 34: \"Total (Capital Projects Fund) | Staff: 50 | Cost: $134,832\"\np. 34: \"Operating costs during repurposing would be estimated with the construction schedule.\"","context":"Shows $134,832 in Moorlands moving costs is charged to Capital Projects rather than General Fund savings, while swing-site operating and busing costs are not yet estimated.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34","linkLabel":"Read Item F moving costs (p. 34) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-swing-constraints":{"catalogId":"Q-CA-MO-SWING-CONSTRAINTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E & H · Pages 31–32 & 35–36","quote":"p. 31: \"Traffic flow: Poor | Cafeteria: No\"\np. 36: \"Site constraints. The 7-acre campus has limited parking and relies on a neighboring church for parent drop-off. The playground and athletic field are not owned by the district, which would affect any use that needs outdoor space.\"\np. 35 (Capital costs avoided): \"Closing or repurposing Moorlands avoids about $18.9 million (escalated) in capital work that would otherwise be needed to keep it in service as a school (Item E).\"","context":"Documents that Moorlands has poor traffic flow, no cafeteria, and no district-owned playground, relies on a neighboring church lot for drop-off, and avoids $18.9M in upgrades (HVAC, lighting, water heaters, security) even if repurposed.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36","linkLabel":"Read Item H site constraints (p. 36) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ruling-olympia-2024":{"catalogId":"Q-OLY-RULING-2024","docTitle":"Thurston County Superior Court Ruling (Olympia SD)","docDate":"March 8, 2024","locationLabel":"Judge Anne Egeler Oral Ruling","quote":"“The board's December 14, 2023 decision to open a 90-day public comment period for closing Madison and/or McKenny was arbitrary, capricious and contrary to law,” [...] “The injury at issue is the lack of notice and lack of a meaningful opportunity for citizen involvement before the school board makes the final decision,” [...] “In the absence of a written analysis. The public cannot understand or evaluate the proposal or provide meaningful comment at the hearings because the December 14, 2023 vote did not comply with the policy or the statute under which it was enacted.”","context":"Documents the March 8, 2024 Thurston County Superior Court ruling halting a 90-day closure period under WSSDA Policy 6883 and RCW 28A.335.020 when the written analysis was incomplete.","url":"https://www.thejoltnews.com/stories/court-ruling-today-halts-olympia-school-closure-process,14844#:~:text=arbitrary%2C%20capricious%20and%20contrary%20to%20law,was%20enacted.","linkLabel":"Read March 8, 2024 Olympia ruling report in The JOLT News","sourceType":"ruling"}};
+
+  (function () {
+    'use strict';
+
+    /* Chapter Progress Rail & Scroll-Reveal */
+    var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+    var railLinks = Array.prototype.slice.call(document.querySelectorAll('.rail-step[data-rail]'));
+    var railStatus = document.getElementById('rail-status');
+
+    function updateRail(id, num) {
+      railLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-rail') === id); });
+      if (railStatus && num) railStatus.textContent = num + ' / 03';
+    }
+
+    if ('IntersectionObserver' in window && chapters.length) {
+      var chapterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) updateRail(entry.target.id, entry.target.getAttribute('data-chapter'));
+        });
+      }, { rootMargin: '-28% 0px -58% 0px', threshold: 0 });
+      chapters.forEach(function (ch) { chapterObserver.observe(ch); });
+    }
+
+    var beats = Array.prototype.slice.call(document.querySelectorAll('.beat'));
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      document.documentElement.classList.add('js-reveal');
+      var beatObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            beatObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+      beats.forEach(function (beat) {
+        var r = beat.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92) beat.classList.add('is-visible');
+        else beatObserver.observe(beat);
+      });
+    } else {
+      beats.forEach(function (beat) { beat.classList.add('is-visible'); });
+    }
+
+    /* Interactive Shelton View Email Builder */
+    var RECIPIENTS = {
+      all: { email: 'schoolboard@nsd.org', salutation: 'Dear President Hayes, Vice President Sotak, and Directors Sanderson, Trần, and Weir,' },
+      hayes: { email: 'sbdistrict4@nsd.org', salutation: 'Dear President Hayes,' },
+      sanderson: { email: 'sbdistrict1@nsd.org', salutation: 'Dear Director Sanderson,' },
+      sotak: { email: 'sbdistrict2@nsd.org', salutation: 'Dear Vice President Sotak,' },
+      tran: { email: 'sbdistrict3@nsd.org', salutation: 'Dear Director Trần,' },
+      weir: { email: 'sbdistrict5@nsd.org', salutation: 'Dear Dr. Weir,' }
+    };
+
+    var REASON_POINTS = {
+      r1: {
+        text: '• Keep Canyon Park MS → Bothell HS Intact: All three EDAC scenarios permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, 5 — ~88 students) out of Canyon Park MS into Kenmore MS—breaking up Shelton View classmates for grades 6–8 (moving them out of a 100%-Bothell-High cohort into a split-feeder middle school before returning to Bothell High in 9th grade).',
+        cite: ' (Scenario 1–3 Webpage; Moorlands & Hollywood Hill FAQs; Analysis p. 3.)'
+      },
+      r2: {
+        text: '• Avoid an Unfunded SR-522 Commute: Busing ~500 zero-walker Bothell students to Moorlands has $0 budgeted, zero ride-time study, "Poor" traffic relying on an unguaranteed church lot, no cafeteria or NSD playground, and $18.9M in cancelled upgrades.',
+        cite: ' (Analysis pp. 21, 30–32, 34, 36, 78–79.)'
+      },
+      r3: {
+        text: '• Complete the Unfinished Bothell Homework: NSD presented a false binary between splitting Shelton View or closing Moorlands without evaluating a single Bothell-area capacity or school-adjacent parcel option listed in its own June 2026 Capital Facilities Plan.',
+        cite: ' (June 2026 CFP Tables 4.2–4.3, pp. 14–15.)'
+      },
+      r4: {
+        text: '• Put Shelton View’s Relocation Plan in Writing Before Any Vote: "Shelton View" appears 0 times in the 91-page Closure Analysis (which defers our relocation decision until after March), and tying our $108M Summer 2028 start to a contested Policy 9270 vote risks delaying September 2030.',
+        cite: ' (Shelton View Webpage; CFP pp. 17, 23; RCW 28A.645.010.)'
+      },
+      r5: {
+        text: '• Avoid the 2029 Seismic Conflict: Moorlands is the sole study school rated "Seismic, High," with its $5.63M retrofit listed three times as "Proposed by: 2029"—after Shelton View’s Fall 2028 move-in.',
+        cite: ' (Analysis pp. 32, 35, 78–79.)'
+      }
+    };
+
+    var reasonCbs = Array.prototype.slice.call(document.querySelectorAll('.sv-reason-cb'));
+    var badgeEl = document.getElementById('sv-active-count-badge');
+    var recEl = document.getElementById('sv-recipient');
+    var ccWrapEl = document.getElementById('sv-cc-wrap');
+    var ccCheckEl = document.getElementById('sv-cc-board');
+    var nameEl = document.getElementById('sv-name');
+    var roleEl = document.getElementById('sv-role');
+    var storyEl = document.getElementById('sv-story');
+    var subjEl = document.getElementById('sv-subject');
+    var citesEl = document.getElementById('sv-cites');
+    var bodyEl = document.getElementById('sv-body');
+    var wordEl = document.getElementById('sv-word-count');
+    var mailtoEl = document.getElementById('sv-mailto-btn');
+    var gmailEl = document.getElementById('sv-gmail-btn');
+    var copyEmailBtn = document.getElementById('sv-copy-email-btn');
+    var resetBtn = document.getElementById('sv-reset-btn');
+
+    function copySafe(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); document.body.removeChild(ta); resolve(); }
+        catch (e) { document.body.removeChild(ta); reject(e); }
+      });
+    }
+
+    function syncLinks() {
+      var recKey = recEl ? recEl.value : 'all';
+      var rec = RECIPIENTS[recKey] || RECIPIENTS.all;
+      var subj = subjEl ? subjEl.value.trim() : 'Keep Canyon Park MS Intact & Publish Shelton View’s Written Relocation Plan Before Any Vote';
+      var body = bodyEl ? bodyEl.value : '';
+      var useCc = recKey !== 'all' && ccCheckEl && ccCheckEl.checked;
+      var ccAddr = useCc ? 'schoolboard@nsd.org' : '';
+
+      if (wordEl) {
+        var count = body.trim() ? body.trim().split(/\s+/).length : 0;
+        wordEl.textContent = count + (count === 1 ? ' word' : ' words') + (count <= 330 ? ' (concise & under 330 words)' : ' (detailed draft)');
+      }
+
+      var mParts = [];
+      if (ccAddr) mParts.push('cc=' + encodeURIComponent(ccAddr));
+      mParts.push('subject=' + encodeURIComponent(subj));
+      mParts.push('body=' + encodeURIComponent(body));
+      if (mailtoEl) mailtoEl.href = 'mailto:' + rec.email + '?' + mParts.join('&');
+
+      var gParts = ['view=cm', 'fs=1', 'to=' + encodeURIComponent(rec.email), 'su=' + encodeURIComponent(subj), 'body=' + encodeURIComponent(body)];
+      if (ccAddr) gParts.push('cc=' + encodeURIComponent(ccAddr));
+      if (gmailEl) gmailEl.href = 'https://mail.google.com/mail/?' + gParts.join('&');
+    }
+
+    function buildDraft() {
+      var recKey = recEl ? recEl.value : 'all';
+      var rec = RECIPIENTS[recKey] || RECIPIENTS.all;
+      var name = nameEl ? nameEl.value.trim() : '';
+      var role = roleEl ? roleEl.value.trim() : '';
+      var story = storyEl ? storyEl.value.trim() : '';
+      var withCites = citesEl ? citesEl.checked : true;
+
+      if (ccWrapEl) ccWrapEl.hidden = (recKey === 'all');
+
+      var selectedKeys = [];
+      reasonCbs.forEach(function (cb) {
+        var chip = cb.closest('.reason-chip');
+        if (chip) chip.classList.toggle('active', cb.checked);
+        if (cb.checked) selectedKeys.push(cb.value);
+      });
+
+      if (badgeEl) badgeEl.textContent = selectedKeys.length + (selectedKeys.length === 1 ? ' Reason Selected' : ' Reasons Selected');
+
+      var lines = [rec.salutation, ''];
+      var who = '';
+      if (name && role) who = 'My name is ' + name + ', and I am writing as a ' + role;
+      else if (name) who = 'My name is ' + name + ', and I am writing as a Shelton View and Bothell neighbor';
+      else if (role) who = 'I am writing as a ' + role;
+      else who = 'I am writing as a Shelton View Elementary and Bothell community member';
+
+      var intro = who + ' regarding the EDAC closure and boundary proposals. As Shelton View families, we voted in February 2026 for a safe rebuild—we never voted to close another community’s school or asked for a plan that splits five Shelton View neighborhoods out of Canyon Park MS while leaving our own relocation unwritten.';
+      if (story) intro += ' ' + story;
+      lines.push(intro, '');
+      lines.push('In NSD’s Spring 2026 survey (150 Shelton View parents, 23 staff), our community opposed a multi-site split and prioritized keeping classmates, feeder patterns, and travel times reasonable:', '');
+
+      if (selectedKeys.length === 0) {
+        lines.push('• Keep Our Feeder Intact & Put Shelton View’s Plan in Writing First: Rather than permanently splitting Shelton View’s Canyon Park MS feeder pattern or deferring Shelton View’s relocation plan until after a March closure vote ($0 budgeted for buses), the Board should require a complete, funded single-site plan and transparent review of all unexplored Bothell options up front.' + (withCites ? ' (Scenario 1–3 Webpage; Analysis pp. 21, 34; CFP pp. 14–15.)' : ''), '');
+      } else {
+        selectedKeys.forEach(function (k) {
+          var item = REASON_POINTS[k];
+          if (item) lines.push(item.text + (withCites ? item.cite : ''), '');
+        });
+      }
+
+      lines.push('Please (1) keep Shelton View’s Canyon Park MS → Bothell HS feeder 100% intact, (2) put Shelton View’s single-site plan, funded bus routes, pre-2028 seismic completion, and evaluation of unexplored Bothell options in writing before any closure vote, and (3) decouple our Summer 2028 rebuild from legally contested closures so September 2030 stays on schedule.', '');
+      lines.push('Thank you for serving Northshore students and families,');
+      lines.push(name || '[Your Name]');
+      if (role) lines.push(role);
+
+      if (bodyEl) bodyEl.value = lines.join('\n');
+      syncLinks();
+    }
+
+    reasonCbs.forEach(function (cb) { cb.addEventListener('change', buildDraft); });
+    [recEl, ccCheckEl, nameEl, roleEl, storyEl, citesEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', buildDraft);
+      el.addEventListener('change', buildDraft);
+    });
+    if (subjEl) subjEl.addEventListener('input', syncLinks);
+    if (bodyEl) bodyEl.addEventListener('input', syncLinks);
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        reasonCbs.forEach(function (cb) { cb.checked = (cb.value === 'r1' || cb.value === 'r2' || cb.value === 'r4'); });
+        if (subjEl) subjEl.value = 'Keep Canyon Park MS Intact & Publish Shelton View’s Written Relocation Plan Before Any Vote';
+        buildDraft();
+      });
+    }
+
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', function () {
+        var s = subjEl ? subjEl.value.trim() : '';
+        var b = bodyEl ? bodyEl.value : '';
+        var orig = copyEmailBtn.textContent;
+        copySafe('Subject: ' + s + '\n\n' + b).then(function () {
+          copyEmailBtn.textContent = 'Copied Subject & Body!';
+          setTimeout(function () { copyEmailBtn.textContent = orig; }, 2000);
+        });
+      });
+    }
+
+    var copyBlurbBtn = document.getElementById('sv-copy-blurb-btn');
+    var blurbEl = document.getElementById('sv-chat-blurb');
+    if (copyBlurbBtn && blurbEl) {
+      copyBlurbBtn.addEventListener('click', function () {
+        var orig = copyBlurbBtn.textContent;
+        copySafe(blurbEl.textContent.trim()).then(function () {
+          copyBlurbBtn.textContent = 'Copied Parent Chat Message!';
+          setTimeout(function () { copyBlurbBtn.textContent = orig; }, 2000);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-copy-q]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var qEl = document.getElementById(btn.getAttribute('data-copy-q'));
+        if (!qEl) return;
+        var orig = btn.textContent;
+        copySafe(qEl.textContent.trim()).then(function () {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = orig; }, 1800);
+        });
+      });
+    });
+
+    buildDraft();
+
+    /* Concept 1 Archival Source-Quote Popover */
+    var SOURCES = window.SAVE_MOORLANDS_SOURCES || {};
+    var popover = document.getElementById('source-popover');
+    var backdrop = document.getElementById('source-popover-backdrop');
+    if (!popover || !backdrop) return;
+
+    var titleEl = document.getElementById('sp-title');
+    var metaEl = document.getElementById('sp-meta');
+    var quoteEl = document.getElementById('sp-quote');
+    var contextEl = document.getElementById('sp-context');
+    var linkEl = document.getElementById('sp-link');
+    var linkLabelEl = document.getElementById('sp-link-label');
+    var spBodyEl = popover.querySelector('.sp-body');
+    var closeBtn = popover.querySelector('.sp-close');
+    var activeTrigger = null;
+    var rafId = null;
+
+    function positionPopover(trigger) {
+      if (!trigger) return;
+      if (window.innerWidth < 700) {
+        popover.style.top = ''; popover.style.left = ''; popover.style.right = ''; popover.style.bottom = '';
+        popover.setAttribute('aria-modal', 'true');
+        backdrop.hidden = false; popover.hidden = false; popover.style.visibility = '';
+        return;
+      }
+      backdrop.hidden = true;
+      popover.setAttribute('aria-modal', 'false');
+      popover.style.right = ''; popover.style.bottom = ''; popover.style.top = '0px'; popover.style.left = '0px';
+      popover.hidden = false; popover.style.visibility = 'hidden';
+
+      var popRect = popover.getBoundingClientRect();
+      var trigRect = trigger.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      var vh = window.innerHeight;
+      var GAP = 10, MARGIN = 12;
+
+      var maxLeft = Math.max(MARGIN, vw - popRect.width - MARGIN);
+      var left = trigRect.left + (trigRect.width / 2) - (popRect.width / 2);
+      popover.style.left = Math.round(Math.max(MARGIN, Math.min(left, maxLeft))) + 'px';
+
+      popRect = popover.getBoundingClientRect();
+      var maxTop = Math.max(MARGIN, vh - popRect.height - MARGIN);
+      var top;
+      if (trigRect.bottom >= MARGIN && vh - trigRect.bottom >= popRect.height + GAP + MARGIN) top = trigRect.bottom + GAP;
+      else if (trigRect.top <= vh - MARGIN && trigRect.top >= popRect.height + GAP + MARGIN) top = trigRect.top - popRect.height - GAP;
+      else top = (vh - trigRect.bottom >= trigRect.top) ? trigRect.bottom + GAP : trigRect.top - popRect.height - GAP;
+      popover.style.top = Math.round(Math.max(MARGIN, Math.min(top, maxTop))) + 'px';
+      popover.style.visibility = '';
+    }
+
+    function closePopover(restoreFocus) {
+      if (popover.hidden) return;
+      popover.hidden = true; popover.style.visibility = ''; backdrop.hidden = true;
+      var prev = activeTrigger; activeTrigger = null;
+      if (prev) prev.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && prev) prev.focus({ preventScroll: true });
+    }
+
+    function openPopover(trigger) {
+      var id = trigger.getAttribute('data-source-id');
+      if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+      var src = SOURCES[id];
+      if (activeTrigger && activeTrigger !== trigger) activeTrigger.setAttribute('aria-expanded', 'false');
+      titleEl.textContent = src.docTitle || '';
+      metaEl.textContent = [src.docDate, src.locationLabel].filter(Boolean).join(' · ');
+      quoteEl.textContent = src.quote || '';
+      if (src.context && src.context.trim()) { contextEl.textContent = src.context.trim(); contextEl.hidden = false; }
+      else { contextEl.textContent = ''; contextEl.hidden = true; }
+      linkEl.href = src.url || '#';
+      linkLabelEl.textContent = src.linkLabel || 'Open exact source';
+      activeTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      positionPopover(trigger);
+      if (spBodyEl) spBodyEl.scrollTop = 0;
+      popover.scrollTop = 0;
+      popover.focus({ preventScroll: true });
+    }
+
+    var triggers = document.querySelectorAll('.source-trigger[data-source-id]');
+    for (var j = 0; j < triggers.length; j++) {
+      (function (trigger) {
+        var id = trigger.getAttribute('data-source-id');
+        if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+        trigger.setAttribute('role', 'button');
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-controls', 'source-popover');
+        trigger.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault(); e.stopPropagation();
+          if (activeTrigger === trigger && !popover.hidden) closePopover(true);
+          else openPopover(trigger);
+        });
+      })(triggers[j]);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { closePopover(true); });
+    backdrop.addEventListener('click', function () { closePopover(true); });
+    document.addEventListener('click', function (e) {
+      if (popover.hidden) return;
+      if (popover.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+      closePopover(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!popover.hidden && e.key === 'Escape') { e.preventDefault(); closePopover(true); }
+    });
+    function scheduleReposition(fromScroll) {
+      if (!activeTrigger || popover.hidden || rafId !== null) return;
+      rafId = window.requestAnimationFrame(function () {
+        rafId = null;
+        if (!activeTrigger || popover.hidden) return;
+        if (fromScroll && window.innerWidth >= 700) {
+          var r = activeTrigger.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) { closePopover(false); return; }
+        }
+        positionPopover(activeTrigger);
+      });
+    }
+    window.addEventListener('scroll', function () { scheduleReposition(true); }, { passive: true });
+    window.addEventListener('resize', function () { scheduleReposition(false); }, { passive: true });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { if (activeTrigger && !popover.hidden && window.innerWidth >= 700) positionPopover(activeTrigger); });
+      ro.observe(popover);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (activeTrigger && !popover.hidden) positionPopover(activeTrigger); });
+    }
+  })();
+  </script>
+</body>
+</html>
