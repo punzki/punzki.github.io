@@ -300,6 +300,129 @@
     }
     .sv-ribbon-link:hover { color: var(--navy); text-decoration-color: var(--navy); }
 
+    /* Compact 3-Column Quick-Start Orientation Strip */
+    .quick-start {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-block: 14px 16px;
+    }
+
+    .qs-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .qs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .qs-item + .qs-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 760px) {
+      .qs-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .qs-item {
+        padding-right: 20px;
+      }
+      .qs-item + .qs-item {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+        padding-left: 20px;
+        border-left: 1px solid var(--border);
+      }
+      .qs-item:last-child {
+        padding-right: 0;
+      }
+    }
+
+    .qs-head {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .qs-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      flex-shrink: 0;
+    }
+
+    .qs-sep {
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .qs-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--navy-deep);
+    }
+
+    .qs-desc {
+      margin: 0 0 7px;
+      font-size: 13.75px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .qs-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 5px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .qs-link {
+      font-weight: 600;
+      color: var(--burgundy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(131, 5, 29, 0.42);
+    }
+    .qs-link:hover {
+      color: var(--navy-deep);
+      text-decoration-color: var(--navy-deep);
+    }
+
+    .qs-link--secondary {
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(16, 36, 74, 0.35);
+    }
+    .qs-link--secondary:hover {
+      color: var(--burgundy);
+      text-decoration-color: var(--burgundy);
+    }
+
+    .qs-link-sep {
+      color: var(--muted);
+    }
+
     /* Anchored Sticky Split Sections (Direction C) */
     .story-band {
       padding-block: clamp(44px, 6vw, 76px);
@@ -891,6 +1014,52 @@
         </div>
       </div>
     </aside>
+
+    <!-- COMPACT 3-COLUMN QUICK-START ORIENTATION STRIP -->
+    <section class="quick-start" aria-labelledby="qs-heading">
+      <div class="wrap">
+        <p class="qs-eyebrow" id="qs-heading">Where to Start</p>
+        <div class="qs-grid">
+          <div class="qs-item">
+            <div class="qs-head">
+              <span class="qs-num">01</span>
+              <span class="qs-sep" aria-hidden="true">&middot;</span>
+              <h2 class="qs-title">Learn the Facts</h2>
+            </div>
+            <p class="qs-desc">Get the five core numbers from NSD&rsquo;s own reports in two minutes.</p>
+            <div class="qs-links">
+              <a class="qs-link" href="top-5-facts.html">The 5 Key Facts &rarr;</a>
+            </div>
+          </div>
+
+          <div class="qs-item">
+            <div class="qs-head">
+              <span class="qs-num">02</span>
+              <span class="qs-sep" aria-hidden="true">&middot;</span>
+              <h2 class="qs-title">Write Your Note</h2>
+            </div>
+            <p class="qs-desc">Pick the issues closest to your family and tailor a personal email.</p>
+            <div class="qs-links">
+              <a class="qs-link" href="pick-your-cause.html">All 9 Issues &amp; Email Builder &rarr;</a>
+              <span class="qs-link-sep" aria-hidden="true">&middot;</span>
+              <a class="qs-link--secondary" href="reach-the-board.html">Meet the 5 Directors</a>
+            </div>
+          </div>
+
+          <div class="qs-item">
+            <div class="qs-head">
+              <span class="qs-num">03</span>
+              <span class="qs-sep" aria-hidden="true">&middot;</span>
+              <h2 class="qs-title">Join the Pause</h2>
+            </div>
+            <p class="qs-desc">Ask the Board to finish January&rsquo;s studies before voting.</p>
+            <div class="qs-links">
+              <a class="qs-link" href="stop-the-clock.html">Pause the 90-Day Clock &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- SECTION 1 (MOORLANDS FIRST): THE NUMBERS & STORY -->
     <section class="story-band" id="moorlands-numbers" aria-labelledby="s1-heading">
