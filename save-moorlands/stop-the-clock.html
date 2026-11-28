@@ -936,9 +936,102 @@
       line-height: 1.4;
     }
     .p2-footer a {
-      color: #ffffff;
-      font-weight: 700;
+      color: #dce6f7;
+      font-weight: inherit;
       text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(220, 230, 247, 0.45);
+      text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+    .p2-footer a:hover {
+      color: #ffffff;
+      text-decoration-color: #ffffff;
+    }
+    .doc-link {
+      color: #2c4a7c;
+      font-weight: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(44, 74, 124, 0.38);
+      text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+    .doc-link:hover {
+      color: #83051d;
+      text-decoration-color: rgba(131, 5, 29, 0.75);
+    }
+    .cite-mono .doc-link {
+      color: #35527f;
+      text-decoration-color: rgba(53, 82, 127, 0.38);
+    }
+    .cite-mono .doc-link:hover {
+      color: #83051d;
+      text-decoration-color: rgba(131, 5, 29, 0.75);
+    }
+    .doc-link-light,
+    .p2-sub a {
+      color: #dce6f7;
+      font-weight: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(220, 230, 247, 0.45);
+      text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+    .doc-link-light:hover,
+    .p2-sub a:hover {
+      color: #ffffff;
+      text-decoration-color: #ffffff;
+    }
+
+    @media screen {
+      .doc-link {
+        font-weight: inherit;
+        color: #2c4a7c;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: rgba(44, 74, 124, 0.38);
+        text-underline-offset: 2px;
+      }
+      .cite-mono .doc-link {
+        font-weight: inherit;
+        color: #35527f;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: rgba(53, 82, 127, 0.38);
+        text-underline-offset: 2px;
+      }
+      .doc-link strong,
+      .cite-mono .doc-link strong {
+        color: inherit;
+      }
+      .doc-link:hover,
+      .cite-mono .doc-link:hover {
+        color: #83051d;
+        text-decoration-color: rgba(131, 5, 29, 0.75);
+      }
+      .doc-link-light,
+      .p2-sub a,
+      .p2-footer a {
+        font-weight: inherit;
+        color: #dce6f7;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-decoration-color: rgba(220, 230, 247, 0.45);
+        text-underline-offset: 2px;
+      }
+      .doc-link-light strong,
+      .p2-sub a strong,
+      .p2-footer a strong {
+        color: inherit;
+      }
+      .doc-link-light:hover,
+      .p2-sub a:hover,
+      .p2-footer a:hover {
+        color: #ffffff;
+        text-decoration-color: #ffffff;
+      }
     }
 
     .hidden { display: none !important; }
@@ -974,6 +1067,15 @@
     }
 
     @media print {
+      a::after { content: none !important; }
+      .doc-link,
+      .cite-mono .doc-link,
+      .doc-link-light,
+      .p2-sub a,
+      .p2-footer a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -1137,6 +1239,9 @@
         <a href="#stop-clock-emailer" class="btn-jump">
           Send &ldquo;Stop the Clock&rdquo; Email &darr;
         </a>
+        <a href="#policy-9270-ledger" class="btn-send-outline" style="padding:6.5px 11.5px;font-size:12px;text-decoration:none;">
+          Exact NSD Citations &darr;
+        </a>
         <button type="button" onclick="window.print()" class="btn-print">
           Print 2-Page Handout / Save PDF
         </button>
@@ -1159,7 +1264,7 @@
         </div>
         <h1 class="hero-title serif">Finish the Homework Before Running the 90-Day Clock.</h1>
         <p class="hero-sub">
-          Under Washington law (<strong>RCW 28A.335.020</strong>) and Northshore&rsquo;s own <strong>Board Policy 9270</strong>, the district cannot start a mandatory <strong>90-day closure countdown</strong> in November using placeholder guesses when core enrollment, traffic, Special Education, and swing-site studies <strong>won&rsquo;t even exist until January or February 2027</strong>.
+          Under Washington law (<strong>RCW 28A.335.020</strong>) and Northshore&rsquo;s own <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link-light">Board Policy 9270</a>, the district cannot start a mandatory <strong>90-day closure countdown</strong> in November using placeholder guesses when core enrollment, traffic, Special Education, and swing-site studies <strong>won&rsquo;t even exist until <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link-light">January or February 2027</a></strong>.
         </p>
       </header>
 
@@ -1170,11 +1275,11 @@
           <div class="precedent-main">
             <div class="kicker-row">
               <span class="tag-burgundy">Proven WA Precedent · March 2024</span>
-              <span class="kicker-sub">Same State Model Policy (WSSDA 6883 &rarr; NSD Policy 9270)</span>
+              <span class="kicker-sub">Same State Model Policy (WSSDA 6883 &rarr; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">NSD Policy 9270</a>)</span>
             </div>
             <h2 class="precedent-title serif">A Washington Judge Already Halted School Closures Over This Exact Rule</h2>
             <p class="precedent-copy">
-              In March 2024, parents in <strong>Olympia School District</strong> appealed under <strong>RCW 28A.645.010</strong> when their board opened its 90-day closure clock before completing the required written analysis. Thurston County Superior Court <strong>halted the closure process mid-stream</strong> as <em>&ldquo;arbitrary, capricious, and contrary to law&rdquo;</em>—ruling families cannot meaningfully evaluate or testify on missing data. And unlike website typos, NSD <strong>cannot quick-fix</strong> studies that won&rsquo;t be finished until Jan./Feb. 2027.
+              In March 2024, parents in <strong>Olympia School District</strong> appealed under <strong>RCW 28A.645.010</strong> when their board opened its 90-day closure clock before completing the required written analysis. Thurston County Superior Court <strong>halted the closure process mid-stream</strong> as <em>&ldquo;arbitrary, capricious, and contrary to law&rdquo;</em>—ruling families cannot meaningfully evaluate or testify on missing data. And unlike website typos, NSD <strong>cannot quick-fix</strong> studies that won&rsquo;t be finished until <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Jan./Feb. 2027</a>.
             </p>
           </div>
 
@@ -1207,7 +1312,7 @@
               </div>
             </div>
             <p class="gap-copy">
-              NSD admits its independent demographer&rsquo;s annual forecast doesn&rsquo;t arrive until <strong>January 2027</strong> (<em>Analysis pp. 4, 72</em>). Instead, staff started the clock using an unadopted <strong>Nov. 16 internal draft</strong> with flat districtwide multipliers—and published false headline claims on <strong>pp. 5 &amp; 11</strong> that all four schools are below 400 resident students (Moorlands has <strong>440 resident / 460 attending</strong>).
+              NSD admits its independent demographer&rsquo;s annual forecast doesn&rsquo;t arrive until <strong>January 2027</strong> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><em>Analysis pp. 4, 72</em></a>). Instead, staff started the clock using an unadopted <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Nov. 16 internal draft</a> with flat districtwide multipliers—and published false headline claims on <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">pp. 5 &amp; 11</a> that all four schools are below 400 resident students (Moorlands has <strong>440 resident / 460 attending</strong>).
             </p>
           </div>
 
@@ -1223,7 +1328,7 @@
               </div>
             </div>
             <p class="gap-copy">
-              Just five months earlier (June 22, 2026), this same Board unanimously certified K–5 growth to <strong>10,048 by 2030</strong> (<em>CFP pp. 7–9</em>) to collect <strong>$8,400–$11,395/home</strong> in GMA growth impact fees across Kenmore, Bothell, Woodinville, and King/Snohomish Counties—fees NSD admits it is <strong>ineligible</strong> to collect during declining enrollment (<em>CFP pp. 24–25</em> vs. <strong>8,370</strong> draft).
+              Just five months earlier (June 22, 2026), this same Board unanimously certified K–5 growth to <strong>10,048 by 2030</strong> (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><em>CFP pp. 7–9</em></a>) to collect <strong>$8,400–$11,395/home</strong> in GMA growth impact fees across Kenmore, Bothell, Woodinville, and King/Snohomish Counties—fees NSD admits it is <strong>ineligible</strong> to collect during declining enrollment (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><em>CFP pp. 24–25</em></a> vs. <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">8,370 draft</a>).
             </p>
           </div>
 
@@ -1239,7 +1344,7 @@
               </div>
             </div>
             <p class="gap-copy">
-              NSD&rsquo;s own FAQs admit that <strong>Special Education/ADA inclusion walkthroughs</strong>, <strong>receiving-school traffic &amp; right-of-way studies</strong> (where Arrowhead budgets <strong>$0</strong> despite street backups), <strong>portable plans</strong>, and <strong>site comparisons</strong> (omitting <strong>6 NSD-owned adjacent lots / 2 acres</strong> at Moorlands, <em>CFP p. 15</em>) won&rsquo;t be finished until late winter.
+              NSD&rsquo;s own <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link">FAQs</a> admit that <strong>Special Education/ADA inclusion walkthroughs</strong>, <strong>receiving-school traffic &amp; right-of-way studies</strong> (where Arrowhead budgets <strong>$0</strong> despite street backups), <strong>portable plans</strong>, and <strong>site comparisons</strong> (omitting <strong>6 NSD-owned adjacent lots / 2 acres</strong> at Moorlands, <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><em>CFP p. 15</em></a>) won&rsquo;t be finished until late winter.
             </p>
           </div>
 
@@ -1255,7 +1360,7 @@
               </div>
             </div>
             <p class="gap-copy">
-              The report omits required <strong>Item F</strong> property appraisals/lease rates (<em>pp. 22, 35</em>), budgets <strong>$0</strong> (and zero traffic study) for 2 years of busing/moving <strong>nearly 500 Shelton View students</strong> (<em>pp. 21, 34</em>), leaves <strong>$2.0M–$3.1M</strong> for 5 aging Arrowhead portables <em>&ldquo;not funded&rdquo;</em> (<em>p. 90</em>), and freezes <strong>$33.7M</strong> in Feb. 2026 bond upgrades across all 4 schools.
+              The report omits required <strong>Item F</strong> property appraisals/lease rates (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><em>pp. 22, 35</em></a>), budgets <strong>$0</strong> (and zero traffic study) for 2 years of busing/moving <strong>nearly 500 <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Shelton View</a> students</strong> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><em>pp. 21, 34</em></a>), leaves <strong>$2.0M–$3.1M</strong> for 5 aging Arrowhead portables <em>&ldquo;not funded&rdquo;</em> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><em>p. 90</em></a>), and leans on <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link">the bond&rsquo;s resolution</a> to freeze/divert <strong>$33.7M</strong> in <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link">webpage-pitched 2026 bond work</a>.
             </p>
           </div>
         </section>
@@ -1280,7 +1385,7 @@
               <div class="domino-num">Domino 2 · Swing-Site &amp; Bond Cutoff</div>
               <h3 class="domino-title">Uncouples Shelton View&rsquo;s $100M Rebuild</h3>
               <p class="domino-copy">
-                NSD froze <strong>Summer 2027</strong> bond work waiting for March and needs a firm Summer 2028 relocation plan for Shelton View. NSD can&rsquo;t risk a $100M construction schedule on a delayed closure—removing the #1 hidden push to close Moorlands.
+                NSD froze <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link-light">Summer 2027 bond work</a> waiting for March and needs a firm Summer 2028 relocation plan for <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link-light">Shelton View</a>. NSD can&rsquo;t risk a $100M construction schedule on a delayed closure—removing the #1 hidden push to close Moorlands.
               </p>
             </div>
 
@@ -1298,7 +1403,7 @@
 
       <footer class="sheet-footer">
         <span>Shared procedural action guide for <strong style="color:#10244a;">Moorlands, Sunrise, Cottage Lake &amp; Hollywood Hill</strong> families · <strong style="color:#10244a;">savemoorlands.com</strong></span>
-        <span style="font-weight:700;color:#83051d;">See Page 2 for full Policy 9270 Missing-Data Ledger &amp; exact NSD citations &rarr;</span>
+        <a href="#policy-9270-ledger" class="doc-link" style="font-weight:700;color:#83051d;">See Page 2 for full Policy 9270 Missing-Data Ledger &amp; exact NSD citations &rarr;</a>
       </footer>
     </article>
 
@@ -1468,7 +1573,7 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
     <!-- ===================================================================== -->
     <!-- PAGE 2 (BACK): OFFICIAL POLICY 9270 MISSING-HOMEWORK LEDGER           -->
     <!-- ===================================================================== -->
-    <article class="sheet page-two" aria-label="Page 2: Official Policy 9270 Missing-Data Ledger and Citations">
+    <article id="policy-9270-ledger" class="sheet page-two" style="scroll-margin-top:64px;" aria-label="Page 2: Official Policy 9270 Missing-Data Ledger and Citations">
       <div class="burgundy-ribbon"></div>
 
       <header class="p2-header">
@@ -1478,7 +1583,7 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
         </div>
         <h2 class="p2-title serif">Policy 9270 Missing-Homework Ledger &amp; Exact NSD Citations</h2>
         <p class="p2-sub">
-          Board Policy 9270 (<em>Analysis Appendix B, p. 74</em>) mandates a written analysis of Items A–H <strong>prior to</strong> school closure so the public has a full 90 days to evaluate completed evidence—not post-hearing supplements.
+          Board Policy 9270 (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener"><em>Analysis Appendix B, p. 74</em></a>) mandates a written analysis of Items A–H <strong>prior to</strong> school closure so the public has a full 90 days to evaluate completed evidence—not post-hearing supplements.
         </p>
       </header>
 
@@ -1502,8 +1607,8 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
                   Uses an unadopted internal spreadsheet (<em>draft, 11/16/2026</em>) applying flat districtwide multipliers (<strong>0.946 / 0.923 / 0.901</strong>) to slash 2030 K–5 enrollment from <strong>10,048 &rarr; 8,370</strong> (<strong>1,678-student flip</strong> from June&rsquo;s CFP used to collect <strong>$8,400–$11,395</strong> GMA fees), while admitting the official <strong>Jan. 2027 demographer update</strong> hasn&rsquo;t arrived. Prints false <em>&ldquo;below 400&rdquo;</em> claims on pp. 5 &amp; 11.
                 </td>
                 <td class="cite-mono">
-                  <strong>Analysis:</strong> pp. 4–5, 8, 10–11, 25, 27, 72–73<br />
-                  <strong>June 2026 CFP:</strong> Tables 2.1–2.2 (pp. 7–9) &amp; GMA Impact Fees (pp. 24–25)
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 4–5, 8, 10–11, 25, 27, 72–73</a><br />
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>June 2026 CFP:</strong> pp. 7–9 &amp; GMA Fees (pp. 24–25)</a>
                 </td>
               </tr>
 
@@ -1516,9 +1621,9 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
                   Swaps Board-adopted <em>Instructional Capacity</em> (Arrowhead = <strong>326 perm. / 408 total</strong>, <strong>no cafeteria</strong>; Moorlands = <strong>510 perm. / 694 total</strong>) for raw <em>Design Capacity</em> (518), wiping out NSD&rsquo;s <strong>15% Learning Center/specialist reserve</strong> right as 2028 neighborhood Special Ed expands—while receiving-school SpEd/ADA walkthroughs for Eastside programs remain <em>still underway</em>.
                 </td>
                 <td class="cite-mono">
-                  <strong>CFP:</strong> pp. 13–14, Table 4.2<br />
-                  <strong>Analysis:</strong> pp. 15, 28–29<br />
-                  <strong>NSD FAQs:</strong> Cottage Lake FAQ Q11 &amp; Moorlands FAQ
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>CFP:</strong> pp. 13–14, Table 4.2</a><br />
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 15, 28–29</a><br />
+                  <strong>NSD FAQs:</strong> Cottage Lake Q11 &amp; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link">Moorlands FAQ</a>
                 </td>
               </tr>
 
@@ -1531,9 +1636,9 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
                   Displaces <strong>199 Moorlands walkers</strong> onto 4 routes seating only <strong>148 AM / 159 PM</strong>; budgets <strong>$0</strong> for Arrowhead right-of-way street backups (vs. $2.5M/$2.89M at Hollywood Hill); omits <strong>6 adjacent NSD-owned lots (2 acres)</strong> at Moorlands; and defers promised traffic/portable/site studies until just before First Reading.
                 </td>
                 <td class="cite-mono">
-                  <strong>Analysis:</strong> pp. 15, 29–32, 35, 87, 91<br />
-                  <strong>CFP:</strong> Table 4.3, p. 15 (<em>6 adjacent parcels — 2 acres</em>)<br />
-                  <strong>Moorlands FAQ:</strong> Traffic &amp; land-use responses
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 15, 29–32, 35, 87, 91</a><br />
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>CFP:</strong> Table 4.3, p. 15</a> (<em>6 adjacent parcels — 2 acres</em>)<br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link"><strong>Moorlands FAQ:</strong></a> Traffic &amp; land-use responses
                 </td>
               </tr>
 
@@ -1543,12 +1648,12 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
                   <strong style="color:var(--navy);">Building Condition &amp; Alternative Uses</strong>
                 </td>
                 <td>
-                  Leaves <strong>$2.0M ($3.10M escalated)</strong> for <strong>five of six</strong> poor-condition 1988–1997 Arrowhead portables marked <em>&ldquo;not funded,&rdquo;</em> defers <strong>$2.86M ($4.03M esc.)</strong> in urgent Arrowhead repairs + <strong>$74M–$108M+</strong> rebuild to an unpassed 2030 bond, freezes <strong>$33.7M</strong> in Feb. 2026 bond upgrades across 4 schools, and never models keeping Moorlands open.
+                  Leaves <strong>$2.0M ($3.10M escalated)</strong> for <strong>five of six</strong> poor-condition 1988–1997 Arrowhead portables marked <em>&ldquo;not funded,&rdquo;</em> defers <strong>$2.86M ($4.03M esc.)</strong> in urgent Arrowhead repairs + <strong>$74M–$108M+</strong> rebuild to an unpassed 2030 bond, leans on <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link">the bond&rsquo;s resolution</a> to freeze/divert <strong>$33.7M</strong> in <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link">2026-bond webpage work</a> across 4 schools, and never models keeping Moorlands open.
                 </td>
                 <td class="cite-mono">
-                  <strong>Analysis:</strong> pp. 29, 32, 75, 77–79, 82, 85, 88–90<br />
-                  <strong>CFP:</strong> Table 6.1 (p. 23) &amp; p. 26<br />
-                  <strong>Nov. 17 EDAC Update:</strong> pp. 1–2
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 29, 32, 75, 77–90</a><br />
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>CFP:</strong> Table 6.1 (p. 23) &amp; p. 26</a><br />
+                  <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link"><strong>2026 Bond Webpage</strong></a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Bond Resolution</strong></a>
                 </td>
               </tr>
 
@@ -1561,8 +1666,8 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
                   Contains <strong>zero property appraisals or market lease rates</strong>; budgets <strong>$0</strong> (and zero traffic/routing study) for 2 years (2028–2030) of busing, moving, and operating <strong>nearly 500 Shelton View students</strong>; shifts <strong>$134,832/school</strong> in moving/security to Capital Projects; and models <strong>zero student attrition</strong> (75–85 lost families erase net savings).
                 </td>
                 <td class="cite-mono">
-                  <strong>Analysis:</strong> pp. 21–22, 33–35, 74 (Item F)<br />
-                  <strong>RCW 28A.335.020</strong> &amp; <strong>RCW 28A.645.010</strong> (<em>Olympia SD</em>, Mar. 2024)
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 21–22, 33–35, 74 (Item F)</a><br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link"><strong>Scenario 1–3 Webpage</strong></a> · <strong>RCW 28A.645.010</strong> (<em>Olympia SD</em>)
                 </td>
               </tr>
             </tbody>
@@ -1585,10 +1690,10 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
 
       <footer class="p2-footer">
         <div>
-          <strong style="color:#ffffff;">Primary Sources Verified:</strong> NSD 2026–2032 Capital Facilities Plan (adopted June 22, 2026) · NSD Policy 9270 Closure Analysis (Nov. 20/23, 2026) · RCW 28A.335.020 &amp; RCW 28A.645.010.
+          <strong style="color:#ffffff;">Primary Sources:</strong> <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener">June 2026 CFP (PDF)</a> · <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener">Nov. 2026 Policy 9270 Analysis (PDF)</a> · <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener">2026 Bond Webpage</a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener">Bond Resolution (PDF)</a> · <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener">Scenario 1–3 Webpage</a>.
         </div>
         <div>
-          Email the Board: <a href="mailto:schoolboard@nsd.org?subject=Please%20Pause%20and%20Complete%20Policy%209270%20Analyses">schoolboard@nsd.org</a> · <strong style="color:#f6c4ce;">savemoorlands.com</strong>
+          Email: <a href="mailto:schoolboard@nsd.org?subject=Please%20Pause%20and%20Complete%20Policy%209270%20Analyses">schoolboard@nsd.org</a> · <strong style="color:#f6c4ce;">savemoorlands.com</strong>
         </div>
       </footer>
     </article>
@@ -1602,36 +1707,36 @@ https://punzki.github.io/save-moorlands/stop-the-clock.html</div>
           badge: 'Moorlands Family Draft',
           rolePlaceholder: 'e.g., Kenmore neighbor & Moorlands 2nd grade parent',
           introRole: 'a Moorlands Elementary family member in Kenmore',
-          schoolLine: 'At Moorlands (440 resident / 460 attending students, zero split classes, and 510 permanent indoor seats), voters approved $7.02M in February 2026 bond upgrades just eight months ago, yet the report omits 6 adjacent NSD-owned parcels (2 acres), leaves $2.0M–$3.1M in Arrowhead portables unfunded, and budgets $0—with zero traffic modeling—for two years of busing nearly 500 Shelton View students onto Moorlands’ residential streets.',
-          schoolCite: 'Analysis pp. 11–12, 21, 28–34, 79, 90; CFP Tables 4.2–4.3, pp. 14–15.'
+          schoolLine: 'At Moorlands (440 resident / 460 attending students, zero split classes, and 510 permanent indoor seats), NSD’s February 2026 bond webpage pitched school-specific upgrades ($7.02M allocated in Appendix C) while keeping the bond’s resolution vague—and now NSD proposes evicting Moorlands’ 460 kids to use their building as a swing site while omitting 6 adjacent NSD-owned parcels (2 acres), leaving $2.0M–$3.1M in Arrowhead portables unfunded, and budgeting $0 for two years of busing nearly 500 Shelton View students.',
+          schoolCite: 'NSD 2026 Bond Webpage & Official Bond Resolution; Analysis pp. 11–12, 21, 28–34, 79, 90; CFP Tables 4.2–4.3, pp. 14–15.'
         },
         sunrise: {
           badge: 'Sunrise Family Draft',
           rolePlaceholder: 'e.g., Sunrise Elementary parent & resident',
           introRole: 'a Sunrise Elementary family member',
-          schoolLine: 'Across our four targeted schools—including Sunrise, where voters approved $5.61M in February 2026 bond upgrades ($33.7M total across all four schools)—families are being asked to comment before receiving-school Special Education walkthroughs, traffic/capacity studies, and the January 2027 demographer update are even completed.',
-          schoolCite: 'Analysis pp. 4, 72, 85; CFP p. 22.'
+          schoolLine: 'Across our four targeted schools—including Sunrise, where NSD’s February 2026 bond webpage pitched specific school upgrades ($5.61M allocated at Sunrise; $33.7M across all four schools) before leaning on vague language in the bond’s resolution to propose closure—families are being asked to comment before receiving-school Special Education walkthroughs, traffic/capacity studies, and the January 2027 demographer update are even completed.',
+          schoolCite: 'NSD 2026 Bond Webpage & Official Bond Resolution; Analysis pp. 4, 72, 85; CFP p. 22.'
         },
         cottagelake: {
           badge: 'Cottage Lake Family Draft',
           rolePlaceholder: 'e.g., Cottage Lake Elementary parent & resident',
           introRole: 'a Cottage Lake Elementary family member',
-          schoolLine: 'Across our four targeted schools—including Cottage Lake, where voters approved $6.01M in February 2026 bond upgrades ($33.7M total across all four schools) and where NSD’s own FAQ confirms Special Education/ADA facility evaluations at receiving schools are still underway—families cannot meaningfully evaluate an unfinished report.',
-          schoolCite: 'Analysis pp. 4, 72, 82; Cottage Lake FAQ Q11.'
+          schoolLine: 'Across our four targeted schools—including Cottage Lake, where NSD’s February 2026 bond webpage pitched specific upgrades ($6.01M allocated at Cottage Lake; $33.7M across all four schools) and where NSD’s own FAQ confirms Special Education/ADA facility evaluations at receiving schools are still underway—families cannot meaningfully evaluate an unfinished report.',
+          schoolCite: 'NSD 2026 Bond Webpage & Official Bond Resolution; Analysis pp. 4, 72, 82; Cottage Lake FAQ Q11.'
         },
         hollywoodhill: {
           badge: 'Hollywood Hill Family Draft',
           rolePlaceholder: 'e.g., Woodinville resident & Hollywood Hill parent',
           introRole: 'a Hollywood Hill Elementary family member',
-          schoolLine: 'Across our four targeted schools—including Hollywood Hill, where $15.03M in voter-approved February 2026 bond projects ($33.7M across all four schools) are now held in limbo while site, bus-loop, Special Education, and January 2027 demographer analyses remain unfinished—rushing the 90-day clock undermines voter trust.',
-          schoolCite: 'Analysis pp. 4, 72, 87–88; Hollywood Hill FAQ.'
+          schoolLine: 'Across our four targeted schools—including Hollywood Hill, where NSD’s February 2026 bond webpage pitched specific campus upgrades ($15.03M allocated at Hollywood Hill; $33.7M across all four schools) that are now frozen under vague language in the bond’s resolution while site, bus-loop, Special Education, and January 2027 demographer analyses remain unfinished—rushing the 90-day clock undermines voter trust.',
+          schoolCite: 'NSD 2026 Bond Webpage & Official Bond Resolution; Analysis pp. 4, 72, 87–88; Hollywood Hill FAQ.'
         },
         district: {
           badge: 'Northshore Voter / Shelton View Draft',
           rolePlaceholder: 'e.g., Bothell / Shelton View parent or Northshore taxpayer',
           introRole: 'a Northshore School District parent and taxpayer',
-          schoolLine: 'Across Moorlands, Sunrise, Cottage Lake, and Hollywood Hill ($33.7M in February 2026 bond promises) and Shelton View (where $0 is budgeted and zero traffic or routing study has been published for two years of busing nearly 500 students to Kenmore), core operational and capital impacts remain unmodeled.',
-          schoolCite: 'Analysis pp. 21, 34, 79, 82, 85, 88; CFP p. 22.'
+          schoolLine: 'Across Moorlands, Sunrise, Cottage Lake, and Hollywood Hill ($33.7M in February 2026 bond allocations pitched on NSD’s voter webpage while keeping the bond’s resolution vague) and Shelton View (where $0 is budgeted and zero traffic or routing study has been published for two years of busing nearly 500 students to Kenmore), core operational and capital impacts remain unmodeled.',
+          schoolCite: 'NSD 2026 Bond Webpage & Official Bond Resolution; Analysis pp. 21, 34, 79, 82, 85, 88; CFP p. 22.'
         }
       };
 

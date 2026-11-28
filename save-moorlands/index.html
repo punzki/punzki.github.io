@@ -46,7 +46,65 @@
     .badge-vote { background: var(--burgundy); border-color: rgba(255,255,255,0.25); }
     h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.12; margin: 0 0 10px; }
     .subtitle { font-size: 16.5px; line-height: 1.5; color: #dce4f2; max-width: 960px; margin: 0; }
-    .main { padding: 26px 20px 48px; }
+    .main { padding: 22px 20px 48px; }
+
+    /* Compact Neighbor Callout Strip (Top of Main) */
+    .sv-top-callout {
+      background: #fdf6f7;
+      border: 1px solid var(--blush-border);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(16,36,74,0.035);
+    }
+    .sv-top-badge {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: 1px;
+      background: var(--blush);
+      color: var(--burgundy);
+      border: 1px solid var(--blush-border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      margin-right: 7px;
+    }
+    .sv-top-callout strong {
+      color: var(--navy);
+    }
+    .sv-top-link {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(131, 5, 29, 0.42);
+      text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+    .sv-top-link:hover {
+      color: var(--wine);
+      text-decoration-color: var(--wine);
+    }
+    @media (max-width: 640px) {
+      .sv-top-callout {
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1.48;
+      }
+      .sv-top-badge {
+        display: table;
+        margin-right: 0;
+        margin-bottom: 5px;
+      }
+    }
 
     /* Editorial Intro Section */
     .intro-box {
@@ -154,14 +212,17 @@
       margin: 0;
     }
     .step-desc a {
-      color: var(--burgundy);
-      font-weight: 600;
+      color: #2c4a7c;
+      font-weight: inherit;
       text-decoration: underline;
-      text-decoration-color: rgba(131,5,29,0.35);
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(44, 74, 124, 0.38);
       text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
     }
     .step-desc a:hover {
-      text-decoration-color: var(--burgundy);
+      color: #83051d;
+      text-decoration-color: rgba(131, 5, 29, 0.75);
     }
     .intro-tip {
       background: var(--blush);
@@ -221,8 +282,40 @@
       font-size: 12.5px; font-weight: 600; transition: background 140ms ease;
     }
     .btn-secondary:hover { background: #e5ecf7; }
+    .sv-banner {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ffffff 0%, #fdf6f7 100%);
+      border: 1px solid var(--blush-border);
+      border-left: 5px solid var(--burgundy);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 3px 12px rgba(16,36,74,0.06);
+    }
+    @media (min-width: 820px) {
+      .sv-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+    .sv-banner-copy { flex: 1 1 auto; min-width: 0; }
+    .sv-banner h2 { font-size: 21px; line-height: 1.24; color: var(--navy); margin: 0 0 8px; }
+    .sv-banner p { font-size: 14px; line-height: 1.55; color: var(--ink); margin: 0; }
+    .sv-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 820px) {
+      .sv-actions { width: 262px; }
+    }
     .dates-box {
-      margin-top: 28px;
+      margin-top: 22px;
       background: var(--navy);
       border-top: 4px solid var(--burgundy);
       border-radius: 14px;
@@ -250,12 +343,94 @@
     }
     .date-chip strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #f9eef0; }
     .date-chip span { font-size: 13px; color: #fff; font-weight: 600; }
+    .sources-strip {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 8px rgba(16,36,74,0.04);
+    }
+    .sources-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sources-head h3 {
+      font-size: 17.5px;
+      line-height: 1.25;
+      color: var(--navy);
+      margin: 0;
+    }
+    .sources-note {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .source-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f4f7fc;
+      color: var(--navy);
+      border: 1px solid #cdd8ea;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(16,36,74,0.3);
+      text-underline-offset: 2px;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease, text-decoration-color 140ms ease;
+    }
+    .source-pill:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      text-decoration-color: rgba(255,255,255,0.7);
+    }
+    .source-pill .ext-arrow {
+      font-size: 11px;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+    .source-pill:hover .ext-arrow {
+      color: #f9eef0;
+    }
     footer {
       text-align: center; font-size: 12.5px; color: var(--muted);
-      margin-top: 26px; line-height: 1.6;
+      margin-top: 24px; line-height: 1.6;
     }
-    footer a { color: var(--burgundy); font-weight: 600; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer a {
+      color: #2c4a7c;
+      font-weight: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(44, 74, 124, 0.38);
+      text-underline-offset: 2px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+    footer a:hover {
+      color: #83051d;
+      text-decoration-color: rgba(131, 5, 29, 0.75);
+    }
+    @media print {
+      a::after { content: none !important; }
+      .step-desc a,
+      footer a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -274,6 +449,10 @@
 
   <main class="main">
     <div class="container">
+      <aside class="sv-top-callout" aria-label="Note for Shelton View Elementary families">
+        <span class="sv-top-badge">Bothell Neighbors</span><strong>Shelton View family or neighbor?</strong> You didn&rsquo;t vote to close another community&rsquo;s school&mdash;<a href="shelton-view.html" class="sv-top-link">see what NSD&rsquo;s swing-site &amp; middle-school split plan actually means for Shelton View&nbsp;&rarr;</a>
+      </aside>
+
       <section class="intro-box" aria-labelledby="how-to-use-heading">
         <div class="intro-head">
           <div class="kicker">Start Here · Make Your Voice Count in 3 Minutes</div>
@@ -376,6 +555,19 @@
         </article>
       </div>
 
+      <!-- For Shelton View & Bothell Families · Neighbor Guide -->
+      <section id="shelton-view-guide" class="sv-banner" aria-labelledby="sv-guide-heading">
+        <div class="sv-banner-copy">
+          <div class="kicker">Resource 5 · Shelton View Rebuild &amp; Feeder Protection</div>
+          <h2 id="sv-guide-heading" class="serif">Shelton View &amp; Bothell Neighbor Guide</h2>
+          <p>Get the verified facts and 60-second email builder for Bothell families: see how EDAC&rsquo;s plan rezones 5 Shelton View neighborhoods (~88 students) out of Canyon Park MS, defers a written single-site relocation guarantee until after March ($0 bus budget &amp; a 2029 seismic conflict), and skips Bothell-area options in NSD&rsquo;s own Capital Plan.</p>
+        </div>
+        <div class="sv-actions">
+          <a href="shelton-view.html" class="btn-primary">Open Shelton View Family Guide&nbsp;&rarr;</a>
+          <a href="pdfs/Handout_5_Shelton_View_Families_Guide.pdf" target="_blank" rel="noopener" class="btn-secondary" style="background:#fff;">Download 2-Page Print PDF</a>
+        </div>
+      </section>
+
       <section class="dates-box">
         <div class="dates-head">
           <div>
@@ -392,6 +584,33 @@
           <div class="date-chip"><strong>Jan. 14, 2027</strong><span>Conversations with the Board</span></div>
           <div class="date-chip"><strong>Jan. 26/28 &amp; Mar. 1/2</strong><span>Official Public Hearings</span></div>
           <div class="date-chip vote"><strong>Mar. 22, 2027</strong><span>Scheduled Board Vote</span></div>
+        </div>
+      </section>
+
+      <section class="sources-strip" aria-labelledby="official-sources-heading">
+        <div class="sources-head">
+          <div>
+            <div class="kicker" style="margin-bottom:3px;">Primary NSD Public Records · Click Any Document to Verify</div>
+            <h3 id="official-sources-heading" class="serif">Verify Every Fact in NSD&rsquo;s Official Documents</h3>
+          </div>
+          <span class="sources-note">Opens official nsd.org &amp; Finalsite PDFs</span>
+        </div>
+        <div class="source-pills">
+          <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="source-pill">
+            <span>June 2026 Capital Facilities Plan (PDF)</span><span class="ext-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="source-pill">
+            <span>Nov. 2026 Policy 9270 Closure Analysis (PDF)</span><span class="ext-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="source-pill">
+            <span>Feb. 2026 Bond Voter Promises Webpage</span><span class="ext-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="source-pill">
+            <span>Feb. 2026 Official Bond Resolution (PDF)</span><span class="ext-arrow" aria-hidden="true">&nearr;</span>
+          </a>
+          <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="source-pill">
+            <span>EDAC Scenario 1–3 &amp; Middle School Split Webpage</span><span class="ext-arrow" aria-hidden="true">&nearr;</span>
+          </a>
         </div>
       </section>
 
