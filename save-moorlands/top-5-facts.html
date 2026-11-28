@@ -19,11 +19,15 @@
       --muted-slate: #58677c;
       --warm-hairline: #dedbd5;
       --cool-hairline: #dce3ed;
+      --link-navy: #1e3a5f;
+      --backdrop: rgba(10, 23, 48, 0.38);
     }
 
     * {
       box-sizing: border-box;
     }
+
+    [hidden] { display: none !important; }
 
     html, body {
       margin: 0;
@@ -244,108 +248,236 @@
       background-color: var(--mustang-burgundy);
     }
 
-    /* Official Source & Citation Links */
-    .doc-link {
-      color: #2c4a7c;
+    /* Official Source & Citation Links + Concept 1 Popover */
+    .doc-link,
+    .doc-link-burgundy,
+    .source-trigger {
+      color: var(--link-navy);
       font-weight: inherit;
-      text-decoration: underline;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
       text-decoration-thickness: 1px;
-      text-decoration-color: rgba(44, 74, 124, 0.38);
-      text-underline-offset: 2px;
-      transition: color 140ms ease, text-decoration-color 140ms ease;
+      text-decoration-color: rgba(30, 58, 95, 0.55);
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, text-decoration-color 0.14s ease;
     }
-    .doc-link:hover {
+    .doc-link:hover,
+    .doc-link-burgundy:hover,
+    .source-trigger:hover,
+    .source-trigger[aria-expanded="true"] {
       color: #83051d;
-      text-decoration-color: rgba(131, 5, 29, 0.75);
+      background-color: var(--blush-bg);
+      text-decoration-style: solid;
+      text-decoration-color: #83051d;
     }
-    .cite-ref .doc-link {
-      color: #35527f;
-      text-decoration-color: rgba(53, 82, 127, 0.38);
-    }
-    .cite-ref .doc-link:hover {
-      color: #83051d;
-      text-decoration-color: rgba(131, 5, 29, 0.75);
-    }
-    .doc-link-burgundy {
-      color: #2c4a7c;
-      font-weight: inherit;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-decoration-color: rgba(44, 74, 124, 0.38);
-      text-underline-offset: 2px;
-      transition: color 140ms ease, text-decoration-color 140ms ease;
-    }
-    .doc-link-burgundy:hover {
-      color: #83051d;
-      text-decoration-color: rgba(131, 5, 29, 0.75);
-    }
-    .footer-doc-link {
+    .footer-doc-link,
+    .source-trigger.footer-doc-link {
       color: #dce6f7;
       font-weight: inherit;
-      text-decoration: underline;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
       text-decoration-thickness: 1px;
-      text-decoration-color: rgba(220, 230, 247, 0.45);
-      text-underline-offset: 2px;
-      transition: color 140ms ease, text-decoration-color 140ms ease;
+      text-decoration-color: rgba(220, 230, 247, 0.65);
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, text-decoration-color 0.14s ease;
     }
-    .footer-doc-link:hover {
+    .footer-doc-link:hover,
+    .source-trigger.footer-doc-link:hover,
+    .source-trigger.footer-doc-link[aria-expanded="true"] {
       color: #ffffff;
+      background-color: rgba(131, 5, 29, 0.55);
+      text-decoration-style: solid;
       text-decoration-color: #ffffff;
     }
 
     @media screen {
       .doc-link,
-      .doc-link-burgundy {
+      .doc-link-burgundy,
+      .source-trigger {
         font-weight: inherit !important;
-        color: #2c4a7c !important;
-        text-decoration: underline !important;
+        color: #1e3a5f !important;
+        text-decoration-line: underline !important;
+        text-decoration-style: dotted !important;
         text-decoration-thickness: 1px;
-        text-decoration-color: rgba(44, 74, 124, 0.38) !important;
-        text-underline-offset: 2px;
-      }
-      .cite-ref .doc-link {
-        font-weight: inherit !important;
-        color: #35527f !important;
-        text-decoration: underline !important;
-        text-decoration-thickness: 1px;
-        text-decoration-color: rgba(53, 82, 127, 0.38) !important;
-        text-underline-offset: 2px;
+        text-decoration-color: rgba(30, 58, 95, 0.55) !important;
+        text-underline-offset: 3px;
       }
       .doc-link strong,
-      .cite-ref .doc-link strong {
+      .cite-ref .doc-link strong,
+      .source-trigger strong {
         color: inherit !important;
       }
       .doc-link:hover,
-      .cite-ref .doc-link:hover,
-      .doc-link-burgundy:hover {
+      .doc-link-burgundy:hover,
+      .source-trigger:hover,
+      .source-trigger[aria-expanded="true"] {
         color: #83051d !important;
-        text-decoration-color: rgba(131, 5, 29, 0.75) !important;
+        background-color: var(--blush-bg) !important;
+        text-decoration-style: solid !important;
+        text-decoration-color: #83051d !important;
       }
-      .footer-doc-link {
+      .footer-doc-link,
+      .source-trigger.footer-doc-link {
         font-weight: inherit !important;
         color: #dce6f7 !important;
-        text-decoration: underline !important;
+        text-decoration-line: underline !important;
+        text-decoration-style: dotted !important;
         text-decoration-thickness: 1px;
-        text-decoration-color: rgba(220, 230, 247, 0.45) !important;
-        text-underline-offset: 2px;
+        text-decoration-color: rgba(220, 230, 247, 0.65) !important;
+        text-underline-offset: 3px;
       }
-      .footer-doc-link:hover {
+      .footer-doc-link:hover,
+      .source-trigger.footer-doc-link:hover,
+      .source-trigger.footer-doc-link[aria-expanded="true"] {
         color: #ffffff !important;
+        background-color: rgba(131, 5, 29, 0.55) !important;
+        text-decoration-style: solid !important;
         text-decoration-color: #ffffff !important;
+      }
+    }
+
+    .source-popover-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      background: var(--backdrop);
+    }
+    .source-popover {
+      position: fixed;
+      z-index: 1000;
+      width: min(420px, calc(100vw - 24px));
+      max-height: min(470px, calc(100vh - 24px));
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      color: var(--navy-ink);
+      border: 1px solid var(--cool-hairline);
+      border-top: 3px solid var(--mustang-burgundy);
+      border-radius: 6px;
+      box-shadow: 0 18px 42px rgba(10, 23, 48, 0.16);
+      outline: none;
+    }
+    .sp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid var(--cool-hairline);
+      flex-shrink: 0;
+    }
+    .sp-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted-slate);
+      line-height: 1.4;
+    }
+    .sp-title {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--mustang-navy-deep);
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+    .sp-close {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--muted-slate);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sp-close:hover { background: var(--cream-paper); border-color: var(--cool-hairline); color: var(--navy-ink); }
+    .sp-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 16px;
+    }
+    .sp-quote {
+      margin: 0;
+      padding: 2px 0 2px 14px;
+      border-left: 2px solid var(--mustang-burgundy);
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--navy-ink);
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+    .sp-context {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--cool-hairline);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-slate);
+    }
+    .sp-footer {
+      padding: 11px 16px 13px;
+      border-top: 1px solid var(--cool-hairline);
+      background: var(--cream-paper);
+      border-radius: 0 0 6px 6px;
+      flex-shrink: 0;
+    }
+    .sp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mustang-navy);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(16, 36, 74, 0.4);
+    }
+    .sp-link:hover { color: var(--mustang-burgundy); text-decoration-color: var(--mustang-burgundy); }
+    @media (max-width: 699px) {
+      .source-popover {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        top: auto;
+        width: auto;
+        max-height: 76vh;
       }
     }
 
     /* Print Perfection: Exactly 2 Balanced US Letter Pages (Front & Back) */
     @media print {
       a::after { content: none !important; }
+      .source-popover,
+      .source-popover-backdrop {
+        display: none !important;
+      }
       .doc-link,
       .cite-ref .doc-link,
       .doc-link-burgundy,
       .footer-doc-link,
+      .source-trigger,
       .email-card a,
       .p2-footer-contact a {
         color: inherit !important;
         text-decoration: none !important;
+        background: transparent !important;
       }
     body { zoom: 0.97; }
       @page {
@@ -674,7 +806,7 @@
   <nav class="no-print" style="background:#0b1a36;border-bottom:2px solid #83051d;padding:7px 14px;font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:12px;">
     <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">
-        <a href="index.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">Toolkit Home</a><a href="top-5-facts.html" style="background:#83051d;color:#fff;padding:5px 10px;border-radius:6px;font-weight:700;text-decoration:none;white-space:nowrap;">1. Top 5 Reasons</a><a href="pick-your-cause.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">2. Pick Your Cause &amp; Email</a><a href="reach-the-board.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">3. Reach the 5 Directors</a><a href="stop-the-clock.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">4. Stop the 90-Day Clock</a>
+        <a href="index.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">Toolkit Home</a><a href="top-5-facts.html" style="background:#83051d;color:#fff;padding:5px 10px;border-radius:6px;font-weight:700;text-decoration:none;white-space:nowrap;">The 5 Key Facts</a><a href="pick-your-cause.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">All 9 Issues &amp; Email</a><a href="reach-the-board.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">Meet the 5 Directors</a><a href="stop-the-clock.html" style="color:#dce4f2;padding:5px 10px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">Pause the Clock</a>
       </div>
       <a href="pdfs/Handout_1_Save_Moorlands_Top_5_Facts.pdf" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#ffffff;padding:5px 11px;border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap;">
         Download Print PDF &darr;
@@ -733,11 +865,11 @@
         </div>
 
         <h1 class="hero-title font-editorial text-3xl sm:text-[36px] font-bold text-white tracking-tight leading-[1.08]">
-          Keep Moorlands Together.
+          Five Reasons to Keep Moorlands Open.
         </h1>
 
         <p class="hero-sub mt-2 text-[13.5px] sm:text-[14px] leading-snug max-w-[680px]" style="color: #dce4f2;">
-          <em>Five plain-English reasons why Northshore's proposal to close our thriving neighborhood school breaks trust and doesn't make sense.</em>
+          <em>Plain-English facts from Northshore School District&rsquo;s adopted Capital Facilities Plan, Policy 9270 Closure Analysis, and February 2026 bond materials.</em>
         </p>
       </div>
     </header>
@@ -746,7 +878,7 @@
     <div class="flyer-body px-5 sm:px-7 py-4 sm:py-5">
       <div class="section-stack space-y-3.5">
 
-        <!-- 2. FEATURED #1 HERO CALLOUT CARD (BOND BAIT-AND-SWITCH) -->
+        <!-- 2. FEATURED #1 HERO CALLOUT CARD (BOND PROMISES) -->
         <section aria-label="Reason 1: Community Trust" class="featured-card avoid-break px-4 sm:px-5 py-3.5 sm:py-4">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3.5">
             <div class="flex-1 min-w-0">
@@ -758,16 +890,16 @@
                   Reason #1 · Community Trust
                 </span>
                 <span class="text-[11px] font-semibold" style="color: var(--mustang-wine);">
-                  Just 8 months after voters said YES
+                  Just months after voters said YES
                 </span>
               </div>
 
               <h2 class="featured-title font-editorial text-[17px] sm:text-[18px] font-bold leading-snug" style="color: var(--mustang-wine);">
-                The Feb. 2026 Bond Bait-and-Switch Breaks Community Trust
+                Voters Just Approved $33.7M in Upgrades for These Four Schools
               </h2>
 
               <p class="featured-copy mt-1.5 text-[12.2px] leading-[1.46]" style="color: var(--navy-ink);">
-                To pass the <strong style="color: var(--mustang-navy);">$698M Feb. 2026 bond</strong> (which barely cleared 60% at <strong>61.2%</strong>), NSD&rsquo;s <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener" class="doc-link-burgundy">voter webpage</a> pitched school-by-school upgrades across Moorlands, Cottage Lake, Sunrise, and Hollywood Hill—<strong style="color: var(--mustang-navy);">$33.7M in 2026-bond allocations</strong>—while keeping <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link">the bond&rsquo;s resolution</a> vague enough to change plans later. Freezing Eastside work and spending Moorlands&rsquo; <strong style="color: var(--mustang-burgundy);">$7.02M</strong> <em>only after evicting our 460 kids for a swing site</em> shatters trust ahead of the <strong>2030 bond</strong>.
+                Voters passed <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=22" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link-burgundy" data-source-id="cfp-bond-pass">the $698M Feb. 2026 bond at 61.2%</a> after NSD&rsquo;s voter page detailed <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link-burgundy" data-source-id="bond-web-moorlands">$7.02M in Moorlands upgrades</a> alongside <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181806" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link-burgundy" data-source-id="bond-web-eastside">Cottage Lake, Sunrise, and Hollywood Hill</a> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=79" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-bond-totals">$33.7M total</a>)—while <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="bond-res-scope">the bond&rsquo;s resolution</a> omitted those schools and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195335" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="hhefaq-bond-freeze">Eastside bond work was placed on hold</a>. Closing Moorlands months later asks neighbors to trust a <strong>2030 bond</strong> after 2026 projects were set aside.
               </p>
             </div>
 
@@ -784,7 +916,7 @@
               </div>
               <div class="featured-stat-num font-editorial text-[21px] font-bold leading-none" style="color: var(--mustang-burgundy);">$7.02M</div>
               <div class="mt-1 text-[9.8px] font-semibold leading-tight" style="color: var(--navy-ink);">
-                Pitched for Moorlands
+                Shared for Moorlands
               </div>
               <div class="mt-0.5 text-[9px] leading-tight" style="color: var(--muted-slate);">
                 ($33.7M across 4 schools)
@@ -813,12 +945,12 @@
                   Reason #2
                 </div>
                 <h3 class="reason-title font-editorial text-[14.2px] font-bold leading-snug mt-0.5" style="color: var(--mustang-navy);">
-                  Cramming 463 Kids Into 326 Permanent Seats (Portables &amp; No Cafeteria)
+                  Arrowhead Doesn&rsquo;t Have Enough Permanent Seats for 463 Kids
                 </h3>
               </div>
             </div>
             <p class="reason-copy mt-2 text-[11.7px] leading-[1.44]" style="color: var(--navy-ink);">
-              NSD's plan crams <strong>463 students</strong> into Arrowhead's <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">326 permanent seats</a> (only <strong>408 total</strong> even with portables)—wiping out Learning Center &amp; specialist support rooms, relying on five 1988–1997 portables with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$2.0M–$3.1M in unfunded repairs</a>, and offering <strong>no cafeteria</strong>. Moorlands fits every child indoors inside <strong>510 permanent seats</strong> with zero portables.
+              NSD&rsquo;s adopted plan lists Arrowhead at <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=14" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-table42-capacity">326 permanent seats (408 total with portables)</a> for <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=29" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-463-nocaf">463 consolidated kids</a>—substituting a <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20district%20has%20shared%20different%20capacity%20numbers%20for%20Arrowhead,408%20with%20portables." target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="mofaq-capacity-swap">518 design-capacity figure</a> that strips the <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=13" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-15pct-reserve">15% Learning Center &amp; planning reserve</a>, relies on 1988–1997 portables with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-portables-unfunded">$2.0M–$3.10M unfunded</a>, and has <strong>no cafeteria</strong>. Moorlands fits everyone indoors in <strong>510 permanent seats</strong>.
             </p>
           </div>
 
@@ -839,12 +971,12 @@
                   Reason #3
                 </div>
                 <h3 class="reason-title font-editorial text-[14.2px] font-bold leading-snug mt-0.5" style="color: var(--mustang-navy);">
-                  Losing Walkability &amp; Worsening Kenmore Traffic
+                  Losing Walkability, Street Traffic &amp; 1,678 Forecast Flip
                 </h3>
               </div>
             </div>
             <p class="reason-copy mt-2 text-[11.7px] leading-[1.44]" style="color: var(--navy-ink);">
-              All <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">199 Moorlands walkers</a> lose their walk to school, yet planned bus routes are sized for only <strong>148 morning / 159 afternoon riders</strong>—leaving <strong>40–51 kids</strong> unseated. Doubling Arrowhead's bus routes (<strong>2 → 4</strong>) where drop-off already backs into Kenmore streets at ~280 kids comes with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$0 budgeted</a> for traffic fixes.
+              <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=31" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-walkers-bus-seats">All 199 Moorlands walkers</a> shift to buses (4 routes seat just <strong>148 AM / 159 PM</strong>) where Arrowhead drop-off <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=91" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-traffic-zero">already backs into streets with $0 budgeted</a>. Meanwhile, NSD collects growth fees on a <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=9" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-10048-growth">10,048 June 2026 forecast</a> while using an <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=8" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-8370-multipliers">8,370 Nov. draft</a> before January&rsquo;s report.
             </p>
           </div>
 
@@ -865,12 +997,12 @@
                   Reason #4
                 </div>
                 <h3 class="reason-title font-editorial text-[14.2px] font-bold leading-snug mt-0.5" style="color: var(--mustang-navy);">
-                  Unrealistic Savings &amp; Unpriced Shelton View Busing
+                  Fragile Savings &amp; $0 Budgeted for Shelton View Busing
                 </h3>
               </div>
             </div>
             <p class="reason-copy mt-2 text-[11.7px] leading-[1.44]" style="color: var(--navy-ink);">
-              Projected net General Fund savings are just <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$1.16M–$1.21M/yr</a>—with <strong>zero attrition</strong> modeled, so if only <strong>75–85 families</strong> leave NSD, every dollar of savings vanishes. Meanwhile, <strong>$134,832</strong> in moving costs is shifted to Capital Projects, and <strong>$0 is budgeted</strong>—with <strong>zero traffic or safety study</strong>—for two years of busing and driving <strong>nearly 500 Bothell (<a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Shelton View</a>) students</strong> (zero walkers!) onto Moorlands' tight, church-staged streets.
+              Projected net savings are just <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=33" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-savings">$1.16M–$1.21M/yr</a>—<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=22" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-zero-attrition">assuming zero families leave NSD</a>, so 75–85 lost families erase the savings. Meanwhile, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moving-costs">$134,832 in moving costs</a> is shifted out, and <strong>$0 is budgeted</strong> (with no traffic study) to bus ~500 Shelton View kids onto <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-swing-constraints">Moorlands&rsquo; church-staged streets</a>.
             </p>
           </div>
 
@@ -895,7 +1027,7 @@
               </div>
             </div>
             <p class="reason-copy mt-2 text-[11.7px] leading-[1.44]" style="color: var(--navy-ink);">
-              Staff set aside community plans because <strong>a 2030 bond isn&rsquo;t guaranteed</strong>—yet after Shelton View&rsquo;s 2030 rebuild, NSD has <strong>no funded elementary rebuild pipeline</strong> for a <em>&ldquo;permanent swing site&rdquo;</em> unless a 2030 bond passes. And NSD&rsquo;s plan relies on a 2030 bond too (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">$74M–$108M+ rebuild</a> + <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$2.86M / $4.03M</a> repairs at Arrowhead)—both Kenmore schools deserve investment rather than being pitted against each other, and keeping Moorlands open (2024 roof, <strong>$5.63M</strong> seismic, <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">6 unstudied NSD lots / 2 acres</a>) was never modeled.
+              Staff set aside community plans because <strong>a 2030 bond isn&rsquo;t guaranteed</strong>—yet after <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-sv-sept2030">Shelton View&rsquo;s 2030 rebuild</a>, NSD has <strong>no funded rebuild pipeline</strong> needing a <em>&ldquo;permanent swing site&rdquo;</em> without a 2030 bond. NSD&rsquo;s plan relies on a 2030 bond too (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=23" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-rebuild-costs">$74M–$108M+</a> + <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=29" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-2030-bond">$2.86M / $4.03M</a> repairs at Arrowhead)—both Kenmore schools deserve investment rather than being pitted against each other, and keeping Moorlands open (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=77" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-roof-2024">2024 roof</a>, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-seismic-2029">$5.63M seismic</a>, <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-moorlands-lots">6 NSD lots / 2 acres</a>) was never modeled.
             </p>
           </div>
 
@@ -945,7 +1077,7 @@
                 <div class="mobile-only-label sm:hidden text-[10px] font-bold uppercase mb-0.5" style="color: var(--mustang-burgundy);">What NSD Proposes</div>
                 <div class="flex items-start gap-1.5">
                   <span class="font-bold shrink-0" style="color: var(--mustang-burgundy);" aria-hidden="true">✕</span>
-                  <span>Crams ~460 kids into <strong>326 permanent seats</strong> (408 w/ portables), needing <strong>$2.0M–$3.1M</strong> in unfunded repairs.</span>
+                  <span>Fits ~460 kids into <strong>326 permanent seats</strong> (408 w/ portables), needing <strong>$2.0M–$3.10M</strong> in unfunded repairs.</span>
                 </div>
               </div>
               <div class="compare-cell px-3.5 py-2 text-[11.5px] leading-snug compare-col-keep sm:border-l" style="border-color: var(--cool-hairline); color: var(--navy-ink);">
@@ -966,14 +1098,14 @@
                 <div class="mobile-only-label sm:hidden text-[10px] font-bold uppercase mb-0.5" style="color: var(--mustang-burgundy);">What NSD Proposes</div>
                 <div class="flex items-start gap-1.5">
                   <span class="font-bold shrink-0" style="color: var(--mustang-burgundy);" aria-hidden="true">✕</span>
-                  <span>Displaces <strong>199 walkers</strong> onto undersized routes (40–51 short) and doubles Arrowhead buses (<strong>$0</strong> traffic fix).</span>
+                  <span>Shifts <strong>199 walkers</strong> onto undersized routes (40–51 short) and doubles Arrowhead buses (<strong>$0</strong> traffic fix).</span>
                 </div>
               </div>
               <div class="compare-cell px-3.5 py-2 text-[11.5px] leading-snug compare-col-keep sm:border-l" style="border-color: var(--cool-hairline); color: var(--navy-ink);">
                 <div class="mobile-only-label sm:hidden text-[10px] font-bold uppercase mb-0.5" style="color: var(--mustang-navy);">A Smarter Path: Keep Moorlands Open</div>
                 <div class="flex items-start gap-1.5">
                   <span class="font-bold shrink-0" style="color: var(--mustang-navy);" aria-hidden="true">✓</span>
-                  <span>Preserves neighborhood walkability beside Moorlands Park without worsening Kenmore street backups.</span>
+                  <span>Preserves neighborhood walkability beside Moorlands Park without adding Kenmore street backups.</span>
                 </div>
               </div>
             </div>
@@ -987,14 +1119,14 @@
                 <div class="mobile-only-label sm:hidden text-[10px] font-bold uppercase mb-0.5" style="color: var(--mustang-burgundy);">What NSD Proposes</div>
                 <div class="flex items-start gap-1.5">
                   <span class="font-bold shrink-0" style="color: var(--mustang-burgundy);" aria-hidden="true">✕</span>
-                  <span>Diverts Moorlands&rsquo; <strong>$7.02M bond allocation</strong> to a swing site while needing a 2030 bond for a <strong>$74M–$108M+</strong> Arrowhead rebuild.</span>
+                  <span>Redirects Moorlands&rsquo; <strong>$7.02M bond work</strong> to a swing site while relying on a 2030 bond for a <strong>$74M–$108M+</strong> rebuild.</span>
                 </div>
               </div>
               <div class="compare-cell px-3.5 py-2 text-[11.5px] leading-snug compare-col-keep sm:border-l" style="border-color: var(--cool-hairline); color: var(--navy-ink);">
                 <div class="mobile-only-label sm:hidden text-[10px] font-bold uppercase mb-0.5" style="color: var(--mustang-navy);">A Smarter Path: Keep Moorlands Open</div>
                 <div class="flex items-start gap-1.5">
                   <span class="font-bold shrink-0" style="color: var(--mustang-navy);" aria-hidden="true">✓</span>
-                  <span>Uses Moorlands&rsquo; funded <strong>$5.63M</strong> seismic upgrade for Moorlands kids, plus new 2024 roof &amp; <strong>6 unstudied NSD lots (2 acres)</strong>.</span>
+                  <span>Uses Moorlands&rsquo; funded <strong>$5.63M</strong> seismic upgrade for Moorlands kids, plus new 2024 roof &amp; <strong>6 NSD lots (2 acres)</strong>.</span>
                 </div>
               </div>
             </div>
@@ -1009,7 +1141,7 @@
             <div>
               <div class="action-title-row flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
                 <h2 class="font-editorial text-[15.5px] font-bold text-white leading-tight">
-                  How You Can Help in 3 Minutes
+                  Write a Short Note to the Board
                 </h2>
                 <span class="text-[10px] font-medium" style="color: #c7d5ec;">
                   · Show up, speak up, and stay informed
@@ -1069,7 +1201,7 @@
                 </button>
               </div>
               <p class="mt-1.5 text-[11px] leading-snug" style="color: #dce4f2;">
-                Send a short note sharing what Moorlands means to your family—and ask the Board to honor the Feb. 2026 bond and study keeping Moorlands open.
+                Even two or three sentences in your own words helps Northshore&rsquo;s five volunteer Directors see the full picture before March 22.
               </p>
             </div>
 
@@ -1115,7 +1247,7 @@
           The Numbers &amp; Official Sources — Verify Every Fact
         </h1>
         <p class="p2-subtitle mt-1 text-[11.5px] leading-snug" style="color: #d2ddef;">
-          Every figure on Page 1 comes directly from Northshore School District&rsquo;s adopted <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="footer-doc-link">June 2026 Capital Facilities Plan (<em>CFP</em>)</a>, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="footer-doc-link">Nov. 2026 Closure Analysis (<em>Analysis</em>)</a>, and official bond filings.
+          Every figure on Page 1 comes directly from Northshore School District&rsquo;s adopted <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=14" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="cfp-table42-capacity">June 2026 Capital Facilities Plan (<em>CFP</em>)</a>, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=75" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="ca-scorecard-compare">Nov. 2026 Closure Analysis (<em>Analysis</em>)</a>, and official bond filings.
         </p>
       </div>
     </header>
@@ -1158,13 +1290,13 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     Current Enrollment
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref">Oct. 2026 · <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 11–12, 27–28</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref">Oct. 2026 · <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=11" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-below400-contradiction">Analysis pp. 11–12, 27–28</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>440 resident / 460 attending</strong> (<strong>0 split classes</strong>)
+                    <strong>440 resident / 460 attending</strong>; 73 per grade; <strong>0 split classes</strong>
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>280 enrolled (Oct. 2026)</strong> · drops to 184 by 2030 without closure
+                    <strong>280 enrolled (Oct. 2026)</strong> · drops to 184 by 2030 without consolidation
                   </td>
                 </tr>
 
@@ -1172,13 +1304,13 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     2030 Consolidated Projection
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 7, 27</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=27" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-drops-395">Analysis pp. 7, 27</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
                     <strong>Never modeled to remain open</strong> (despite 460 attending today)
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    Arrowhead <strong>drops to 395</strong> even after closing Moorlands
+                    Arrowhead <strong>drops to 395</strong> by 2030 even after consolidation
                   </td>
                 </tr>
 
@@ -1186,13 +1318,13 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     Adopted Instructional Capacity
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP Table 4.2, p. 14</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=14" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-table42-capacity">CFP Table 4.2, p. 14</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>510 permanent / 694 total</strong>
+                    <strong>510 permanent / 694 total</strong>; 0 portables needed
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>326 permanent / 408 total</strong> <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Closure Analysis</a> swaps in 518 Design Capacity, pp. 15, 28)</span>
+                    <strong>326 permanent / 408 total</strong> <span class="cite-ref">(<a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20district%20has%20shared%20different%20capacity%20numbers%20for%20Arrowhead,408%20with%20portables." target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="mofaq-capacity-swap">Closure Analysis</a> substitutes 518 Design Capacity, pp. 15, 28)</span>
                   </td>
                 </tr>
 
@@ -1200,10 +1332,10 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     Building Age, Size &amp; Condition
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 32, 75, 77, 89</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=75" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-scorecard-compare">Analysis pp. 32, 75, 77, 89</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>1963 · 56,279 sq ft · 0.46 FCI · 2024 new roof</strong>
+                    <strong>1963 · 56,279 sq ft · 0.46 FCI</strong> · <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=77" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-roof-2024">2024 new roof</a>
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
                     <strong>1957 · 40,949 sq ft · 0.49 Poor FCI · No cafeteria</strong>
@@ -1214,10 +1346,10 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     District-Owned Land
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP Table 4.3, p. 15</a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 35, 79</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-moorlands-lots">CFP Table 4.3, p. 15</a>; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194564" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="scen1-moorlands-acreage">Scenario 1</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>~7 acres total (incl. 6 unstudied adjacent NSD lots / 2 acres)</strong> + adjacent Moorlands Park
+                    <strong>~7 acres total</strong> (~5 original + <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-moorlands-lots">6 NSD parcels / 2 acres</a>) + Moorlands Park
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
                     <strong>12 acres</strong>
@@ -1228,13 +1360,13 @@
                 <tr>
                   <td class="scorecard-col-metric px-3 py-2 text-[10.5px] font-bold leading-snug" style="color: var(--mustang-navy);">
                     Mandatory Unfunded / Deferred Costs
-                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 29, 79, 89–91</a>; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 23, 26</a></div>
+                    <div class="text-[9.2px] font-normal mt-0.5 cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-portables-unfunded">Analysis pp. 29, 79, 89–91</a>; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=23" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-rebuild-costs">CFP pp. 23, 26</a></div>
                   </td>
                   <td class="scorecard-col-moorlands px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>$0 portables needed</strong> at 463 students; <strong>$5.63M seismic funded</strong> in 2026 bond <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis p. 79</a>)</span>
+                    <strong>$0 portables needed</strong> at 463 students; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-seismic-2029"><strong>$5.63M seismic funded</strong></a> in 2026 bond
                   </td>
                   <td class="scorecard-col-arrowhead px-3 py-2 text-[10.5px] leading-snug" style="color: var(--navy-ink);">
-                    <strong>$2.0M ($3.10M escalated) portables NOT FUNDED</strong>; <strong>$2.86M ($4.03M esc.) 2030-bond repairs</strong> (<strong>$4.86M / $7.13M</strong> total) &amp; <strong>$74M–$108M+ rebuild</strong> need 2030 bond; <strong>$0 traffic fix</strong> <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 29, 89–91</a>; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 23, 26</a>)</span>
+                    <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-portables-unfunded"><strong>$2.0M ($3.10M esc.) portables NOT FUNDED</strong></a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-sprinkler-heater"><strong>$2.86M ($4.03M esc.) 2030 repairs</strong></a> &amp; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=23" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-rebuild-costs"><strong>$74M–$108M+ rebuild</strong></a> need 2030 bond; <strong>$0 traffic fix</strong>
                   </td>
                 </tr>
               </tbody>
@@ -1252,24 +1384,24 @@
               </h2>
             </div>
             <span class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--muted-slate);">
-              Exact NSD Page Receipts
+              Click Any Highlighted Citation for Verbatim Quote
             </span>
           </div>
 
           <div class="cite-grid grid grid-cols-1 sm:grid-cols-2 gap-2.5">
 
-            <!-- Citation 1: Feb. 2026 Bond Bait-and-Switch -->
+            <!-- Citation 1: Feb. 2026 Bond Promises -->
             <div class="cite-card avoid-break p-3">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="cite-title font-editorial text-[12px] font-bold" style="color: var(--mustang-navy);">
-                  Feb. 2026 Bond Bait-and-Switch ($33.7M Across 4 Schools)
+                  Feb. 2026 Bond Promises ($33.7M Across 4 Schools)
                 </h3>
                 <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shrink-0" style="background-color: var(--blush-bg); color: var(--mustang-burgundy);">
                   Reason #1
                 </span>
               </div>
               <p class="cite-copy mt-1 text-[10.5px] leading-[1.42]" style="color: var(--navy-ink);">
-                Voters passed the <strong>$698M</strong> bond at <strong>61.2%</strong> <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP p. 22</a>)</span> after NSD&rsquo;s <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener" class="doc-link">Bond Promises Webpage</a> pitched upgrades at all 4 targeted schools—<strong>$7,015,850</strong> Moorlands, <strong>$6.01M</strong> Cottage Lake, <strong>$5.61M</strong> Sunrise, <strong>$15.03M</strong> Hollywood Hill <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis Appendix C, pp. 79, 82, 85, 88</a>)</span>—while <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link">the bond&rsquo;s resolution</a> stayed vague enough to freeze Eastside work and use Moorlands as a swing site.
+                Voters passed the <strong>$698M</strong> bond at <strong>61.2%</strong> <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=22" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-bond-pass">CFP p. 22</a>)</span> after NSD&rsquo;s <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="bond-web-moorlands">Bond Webpage</a> detailed upgrades at all 4 targeted schools—<strong>$7,015,850</strong> Moorlands, <strong>$6.01M</strong> Cottage Lake, <strong>$5.61M</strong> Sunrise, <strong>$15.03M</strong> Hollywood Hill <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=79" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-bond-totals">Analysis Appendix C, pp. 79, 82, 85, 88</a>)</span>—while <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=6" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="bond-res-discretion">the bond&rsquo;s resolution</a> omitted those names and allowed projects to be deferred.
               </p>
             </div>
 
@@ -1284,7 +1416,7 @@
                 </span>
               </div>
               <p class="cite-copy mt-1 text-[10.5px] leading-[1.42]" style="color: var(--navy-ink);">
-                June 22, 2026 CFP projects K–5 growing to <strong>10,048</strong> by 2030 <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 7–9</a>)</span> to justify <strong>$8,400–$11,395</strong> GMA growth impact fees <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 24–25</a>)</span>; Nov. 16 internal draft drops 2030 to <strong>8,370</strong> (<strong>1,678-student flip</strong>, <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 10–11, 73</a></span>) before the Jan. 2027 demographer update <span class="cite-ref">(pp. 4, 8, 27, 72)</span>.
+                June 22, 2026 CFP projects K–5 growing to <strong>10,048</strong> by 2030 <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=9" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-10048-growth">CFP pp. 7–9</a>)</span> to support <strong>$8,400–$11,395</strong> GMA growth impact fees <span class="cite-ref">(<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=24" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-gma-fees">CFP pp. 24–25</a>)</span>; Nov. 16 internal draft drops 2030 to <strong>8,370</strong> (<strong>1,678-student flip</strong>, <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=8" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-8370-multipliers">Analysis pp. 8, 10, 73</a></span>) before the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=4" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-unfinished-jan2027">Jan. 2027 demographer update (pp. 4, 72)</a>.
               </p>
             </div>
 
@@ -1299,7 +1431,7 @@
                 </span>
               </div>
               <p class="cite-copy mt-1 text-[10.5px] leading-[1.42]" style="color: var(--navy-ink);">
-                Projects <strong>$1,210,767</strong> net General Fund savings (<strong>$1,157,775</strong> across all funds after <strong>$130,968</strong> carrying cost, <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis p. 33</a></span>); <strong>$134,832</strong> moving/packing charged to Capital Projects <span class="cite-ref">(p. 34)</span>; zero student attrition modeled <span class="cite-ref">(p. 22)</span>; Shelton View swing-site operations, busing &amp; Moorlands neighborhood traffic/safety (nearly 500 zero-walker commuters onto church-staged streets) unpriced &amp; unmodeled <span class="cite-ref">(pp. 21, 32, 34, 79)</span>.
+                Projects <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=33" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-savings"><strong>$1,210,767</strong> net General Fund savings (<strong>$1,157,775</strong> across all funds, Analysis p. 33)</a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moving-costs"><strong>$134,832</strong> moving charged to Capital Projects (p. 34)</a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=22" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-zero-attrition">zero attrition modeled (p. 22)</a>; Shelton View swing-site busing onto <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-swing-constraints">church-staged streets (p. 36)</a> unpriced.
               </p>
             </div>
 
@@ -1314,7 +1446,7 @@
                 </span>
               </div>
               <p class="cite-copy mt-1 text-[10.5px] leading-[1.42]" style="color: var(--navy-ink);">
-                <strong>199</strong> displaced walkers vs. <strong>148 AM / 159 PM</strong> bus capacity on 4 routes (doubling Arrowhead from 2 → 4, <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis p. 31</a></span>); Arrowhead drop-off already backs into public right-of-way <span class="cite-ref">(pp. 15, 29, 91 — compare $2.5M/$2.89M traffic fix budgeted at Hollywood Hill, p. 87)</span>.
+                <strong>199</strong> displaced walkers vs. <strong>148 AM / 159 PM</strong> bus seats on 4 routes (doubling Arrowhead from 2 → 4, <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=31" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-walkers-bus-seats">Analysis pp. 30–31</a></span>); Arrowhead drop-off <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=91" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-traffic-zero">already backs into public streets with $0 budgeted (pp. 29, 91 — compare $2.5M/$2.89M at Hollywood Hill, p. 87)</a>.
               </p>
             </div>
 
@@ -1329,7 +1461,7 @@
                 </span>
               </div>
               <p class="cite-copy mt-1 text-[10.5px] leading-[1.43]" style="color: var(--navy-ink);">
-                Staff set aside community alternatives because a <strong>2030 bond</strong> isn&rsquo;t guaranteed—yet after <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">Shelton View&rsquo;s 2030 rebuild (CFP p. 17)</a>, NSD has no funded rebuild pipeline requiring a permanent swing site without a 2030 bond, and NSD&rsquo;s own plan relies on a 2030 bond for Arrowhead too (<strong>$74M–$108M+</strong> rebuild <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 23, 26</a></span> + <strong>$2.86M / $4.03M esc.</strong> repairs <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 29, 89–90</a></span>). Both Kenmore schools deserve investment rather than being pitted against each other—and keeping Moorlands open (new 2024 roof <span class="cite-ref">pp. 32, 77</span>; funded <strong>$5.63M</strong> seismic <span class="cite-ref">p. 79</span>; <strong>~5 ac + 2 ac = ~7 ac</strong> incl. <strong>6 unstudied NSD lots</strong> <span class="cite-ref"><a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP p. 15</a></span>) was never modeled.
+                Staff set aside community alternatives because a <strong>2030 bond</strong> isn&rsquo;t guaranteed—yet after <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-sv-sept2030">Shelton View&rsquo;s 2030 rebuild (CFP p. 17)</a>, NSD has no funded rebuild pipeline requiring a permanent swing site without a 2030 bond, and NSD&rsquo;s own plan relies on a 2030 bond for Arrowhead too (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=23" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="cfp-rebuild-costs"><strong>$74M–$108M+</strong> rebuild, CFP pp. 23, 26</a> + <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=29" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-arrowhead-2030-bond"><strong>$2.86M / $4.03M esc.</strong> repairs, Analysis pp. 29, 89–90</a>). Both Kenmore schools deserve investment rather than being pitted against each other—and keeping Moorlands open (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=77" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-roof-2024">new 2024 roof, p. 77</a>; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="ca-moorlands-seismic-2029">funded <strong>$5.63M</strong> seismic, pp. 78–79</a>; <strong>~5 ac + 2 ac = ~7 ac</strong> incl. <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20district%20is%20in%20the%20process%20of%20removing%20the%20vacant%20homes,residential%20zones." target="_blank" rel="noopener noreferrer" class="source-trigger doc-link" data-source-id="mofaq-vacant-homes"><strong>6 NSD lots</strong> where vacant homes are being cleared</a>) was never modeled.
               </p>
             </div>
 
@@ -1344,11 +1476,11 @@
       <div class="p2-footer-inner px-5 sm:px-7 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="p2-footer-docs text-[9.5px] leading-[1.4]" style="color: #d2ddef;">
           <strong class="text-white">Primary NSD Sources:</strong>
-          <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="footer-doc-link"><em>CFP</em> = June 2026 Capital Facilities Plan (PDF)</a> ·
-          <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="footer-doc-link"><em>Analysis</em> = Nov. 2026 Policy 9270 Closure Analysis (PDF)</a> ·
-          <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener" class="footer-doc-link">Feb. 2026 Bond Promises Webpage</a> &amp;
-          <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="footer-doc-link">Official Bond Resolution (PDF)</a> ·
-          <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="footer-doc-link">EDAC Scenario 1–3 Webpage</a>.
+          <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=14" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="cfp-table42-capacity"><em>CFP</em> = June 2026 Capital Facilities Plan (PDF)</a> ·
+          <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=75" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="ca-scorecard-compare"><em>Analysis</em> = Nov. 2026 Policy 9270 Closure Analysis (PDF)</a> ·
+          <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="bond-web-moorlands">Feb. 2026 Bond Webpage</a> &amp;
+          <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="bond-res-scope">Official Bond Resolution (PDF)</a> ·
+          <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194564" target="_blank" rel="noopener noreferrer" class="source-trigger footer-doc-link" data-source-id="scen1-moorlands-acreage">EDAC Scenario 1 Webpage</a>.
         </div>
         <div class="p2-footer-contact shrink-0 flex sm:flex-col items-baseline sm:items-end justify-between gap-1 text-[10.5px] font-semibold text-white">
           <a href="mailto:schoolboard@nsd.org?subject=Keep%20Moorlands%20Elementary%20Open" class="underline decoration-white/40 hover:decoration-white text-white">
@@ -1361,7 +1493,30 @@
 
   </article>
 
+  <div id="source-popover-backdrop" class="source-popover-backdrop" aria-hidden="true" hidden></div>
+  <div id="source-popover" class="source-popover" role="dialog" aria-modal="false" aria-labelledby="sp-title" tabindex="-1" hidden>
+    <div class="sp-header">
+      <div>
+        <div id="sp-meta" class="sp-meta"></div>
+        <div id="sp-title" class="sp-title"></div>
+      </div>
+      <button type="button" class="sp-close" aria-label="Close source quote">&times;</button>
+    </div>
+    <div class="sp-body">
+      <blockquote id="sp-quote" class="sp-quote"></blockquote>
+      <div id="sp-context" class="sp-context" hidden></div>
+    </div>
+    <div class="sp-footer">
+      <a id="sp-link" class="sp-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="sp-link-label">Open exact source</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+
   <script>
+    window.SAVE_MOORLANDS_SOURCES = {"cfp-sv-sept2030":{"catalogId":"Q-CFP-SV-SEPT2030","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 5 · Page 17","quote":"Shelton View Elementary School Replacement Project scope includes the demolition and full replacement of the existing elementary school. [...] The new elementary school will be designed to accommodate a capacity of 530 students. Construction will begin in the summer of 2028, with occupancy scheduled for September 2030. The capacity of the site will increase by approximately 163 students.","context":"Confirms Shelton View's replacement project is scheduled to begin construction in Summer 2028 and open for 530 students in September 2030.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17","linkLabel":"Read Shelton View replacement plan (p. 17) in NSD CFP PDF","sourceType":"pdf"},"cfp-bond-pass":{"catalogId":"Q-CFP-BOND-PASS","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 6 · Page 22","quote":"The District’s Board of Directors, upon the recommendation of the Capital Bond Planning Task Force, sent a $698 million bond measure to the voters in February 2026 to provide funding for growth-related projects included in this Capital Facilities Plan and other District-wide building improvement or capital infrastructure needs. The voters approved the bond measure by 61.2%.","context":"Confirms the $698M February 2026 bond passed with 61.2% of the vote, just 1.2 points above Washington's 60% supermajority threshold.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=22","linkLabel":"Read Section 6 (p. 22) in NSD CFP PDF","sourceType":"pdf"},"bond-web-moorlands":{"catalogId":"Q-BOND-MOORLANDS","docTitle":"NSD Capital Projects Bond Webpage","docDate":"February 2026","locationLabel":"Moorlands Tab","quote":"The February 10, 2026 bond would benefit Moorlands by: Updating the fire alarms, Seismic retrofitting our older buildings to increase safety, Replacing inefficient windows, and Modernizing some of our kitchen equipment. Moorlands will also benefit from the districtwide safety and security improvements (like access controls, intrusion alarms, office locks, and visual indicators) and technology infrastructure improvements (like updated wireless networks and fiber replacement that will support our network stability).","context":"Shows the specific upgrades NSD shared with voters for Moorlands on the February 2026 bond webpage.","url":"https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181818","linkLabel":"View Moorlands tab on NSD Bond Webpage","sourceType":"webpage"},"bond-web-eastside":{"catalogId":"Q-BOND-EASTSIDE","docTitle":"NSD Capital Projects Bond Webpage","docDate":"February 2026","locationLabel":"Hollywood Hill, Cottage Lake & Sunrise Tabs","quote":"Cottage Lake: \"The February 10, 2026 bond would benefit Cottage Lake by: Replacing HVAC equipment to increase energy efficiency and increase comfort for students and staff, Updating building controls, Updating fire alarms, Modernizing some kitchen equipment, and Replacing inefficient windows.\"\nSunrise: \"The February 10, 2026 bond would benefit Sunrise by: Installing an inclusive playground, Updating building electrical, Replacing or overlaying roofing in areas of need, Seismic retrofitting of our older buildings to increase safety, Replacing inefficient windows, and Modernizing some kitchen equipment.\"\nHollywood Hill: \"The February 10, 2026 bond would benefit Hollywood Hill by: Installing a turf field, Replacing or overlaying roofing in areas of need, Seismic retrofitting of our buildings to increase safety, Updating building controls, and Modernizing some of our kitchen equipment.\"","context":"Shows the February 2026 bond upgrades NSD shared with voters for all three eastside study schools, in addition to Moorlands.","url":"https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181806","linkLabel":"View Hollywood Hill tab on NSD Bond Webpage","sourceType":"webpage"},"bond-res-scope":{"catalogId":"Q-BONDRES-SCOPE","docTitle":"Official Bond Resolution (Feb. 2026 Bond)","docDate":"October 27, 2025","locationLabel":"Section 2 · Printed pp. 2–3 (PDF p. 4)","quote":"Section 2. Capital Improvements. If voters approve the Bond Proposition as provided for herein, the District shall use proceeds of the Bonds, together with other funds lawfully available for such purposes, to renovate, upgrade and construct the following capital improvements to District facilities (collectively, the “Improvements”):\n• Add capacity by reducing portable classrooms;\n• Improve seismic safety of school buildings in the District;\n• Planning and construction of an addition and renovation at Kokanee Elementary School;\n• Planning and construction of a complete replacement of Shelton View Elementary;\n• Planning the second phase of replacement and construction at Leota Middle School and at Inglemoor High School;\n• Make capital building improvements throughout the District;\n• Make safety upgrades throughout the District;\n• Make improvements to District playfields, tracks, tennis courts and athletic fields; and\n• Installation of inclusive playgrounds at various elementary schools.","context":"Shows the bond's resolution named four major capital projects and described all other school upgrades generically across the district, without listing Moorlands, Cottage Lake, Sunrise, or Hollywood Hill by name.","url":"https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4","linkLabel":"Read Section 2 (PDF p. 4) in the bond's resolution PDF","sourceType":"pdf"},"bond-res-discretion":{"catalogId":"Q-BONDRES-DISCRETION","docTitle":"Official Bond Resolution (Feb. 2026 Bond)","docDate":"October 27, 2025","locationLabel":"Section 2 · Printed p. 4 (PDF p. 6)","quote":"If the Board shall determine that it has become impractical to accomplish any of such Improvements or portions thereof by reason of State or local circumstances, including changed conditions, incompatible development, costs substantially in excess of those estimated or insufficiency of funds, the District shall not be required to accomplish such Improvements and may apply the Bond proceeds or any portion thereof to other portions of the Improvements, to other capital improvements, or to payment of principal of or interest on the Bonds, as the Board may determine after holding a public hearing thereon pursuant to RCW 28A.530.020.","context":"Shows the reallocation clause in the bond's resolution allowing the Board to defer or redirect bond projects after a public hearing if it finds them impractical.","url":"https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=6","linkLabel":"Read Section 2 (PDF p. 6) in the bond's resolution PDF","sourceType":"pdf"},"ca-bond-totals":{"catalogId":"Q-CA-BOND-TOTALS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Pages 79, 82, 85, 88","quote":"Moorlands (p. 79): \"Total, 2026 bond at this site: $7,015,850\"\nCottage Lake (p. 82): \"Total, 2026 bond at this site: $6,006,457\"\nSunrise (p. 85): \"Total, 2026 bond at this site: $5,608,627\"\nHollywood Hill (p. 88): \"Total, 2026 bond at this site: $15,026,669\"","context":"Documents the $33,657,603 ($33.7M) in 2026 bond allocations across the four study schools, including $7,015,850 ($7.02M) at Moorlands.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=79","linkLabel":"Read Appendix C (p. 79) in Policy 9270 Analysis PDF","sourceType":"pdf"},"hhefaq-bond-freeze":{"catalogId":"Q-HHE-BOND-FREEZE","docTitle":"NSD Hollywood Hill FAQ","docDate":"November 2026","locationLabel":"Q5 · Capital Projects","quote":"The 2026 bond includes projects at Hollywood Hill (field, HVAC, electrical, fire alarm, roofing, windows and siding) planned for summer 2027 or 2028. Those projects are on hold until the Board decides in March how to address student enrollment imbalance in the east area of the district, so bond dollars are not spent on a building that may close.","context":"Confirms NSD placed Summer 2027 and 2028 bond projects at Hollywood Hill on hold until the Board makes its March enrollment decision.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195335","linkLabel":"Read Q5 on NSD Hollywood Hill FAQ","sourceType":"webpage"},"cfp-15pct-reserve":{"catalogId":"Q-CFP-15PCT-RESERVE","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Sections 3–4 · Pages 12–13","quote":"p. 12: \"Planned utilization reserves classrooms for self-contained special education programs and 15 percent of instructional capacity for education support programs and teacher planning use.\"\np. 13: \"Instructional Classrooms are total classrooms less self-contained special education programs and 15% of classrooms reserved for education support programs and teacher preparation. [...] Instructional Capacity is the number of Instructional Classrooms multiplied by Average Class Size and represents enrollment the District can serve. [...] Design Capacity is the building design educational specification.\"","context":"Explains NSD's adopted Standard of Service reserving 15% of classrooms for learning support and teacher planning, plus self-contained special education rooms, which Design Capacity omits.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=13","linkLabel":"Read Capacity Definitions (p. 13) in NSD CFP PDF","sourceType":"pdf"},"cfp-table42-capacity":{"catalogId":"Q-CFP-TABLE42-CAPACITY","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Table 4.2 · Page 14","quote":"Arrowhead | Permanent: 326 | Portable: 82 | Portable %: 20% | Total: 408\nMoorlands | Permanent: 510 | Portable: 184 | Portable %: 27% | Total: 694\nRuby Bridges | Permanent: 612 | Portable: 0 | Portable %: 0% | Total: 612\nShelton View | Permanent: 367 | Portable: 122 | Portable %: 25% | Total: 489","context":"Lists Arrowhead's instructional capacity at 326 permanent seats (408 with portables), compared with 510 permanent seats (694 total) at Moorlands and 612 permanent seats at Ruby Bridges.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=14","linkLabel":"Read Table 4.2 (p. 14) in NSD CFP PDF","sourceType":"pdf"},"mofaq-capacity-swap":{"catalogId":"Q-MOFAQ-CAP-SWAP","docTitle":"NSD Moorlands FAQ","docDate":"November 2026","locationLabel":"Arrowhead Capacity Response","quote":"The district has shared different capacity numbers for Arrowhead: the EDAC presentation lists a design capacity of 518, and the June 2026 Capital Facilities Plan lists 326 permanent seats and 408 with portables. The elementary design capacity at each school equals the number of total classrooms including portables multiplied by 22.5 students per classroom. [...] For example, if there is a program housed at a school, like the Mid-Level Blended special education program at Arrowhead, capacity is counted differently, therefore reducing the available capacity at the school. This is the number reflected in the Capital Facilities Plan.","context":"Reflects NSD's explanation that the Closure Analysis uses 518 Design Capacity while the adopted CFP lists 326 permanent and 408 total instructional seats for Arrowhead.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20district%20has%20shared%20different%20capacity%20numbers%20for%20Arrowhead,408%20with%20portables.","linkLabel":"Read Arrowhead capacity response on NSD Moorlands FAQ","sourceType":"webpage"},"ca-arrowhead-463-nocaf":{"catalogId":"Q-CA-AH-463-NOCAF","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item C · Pages 15 & 28–29","quote":"p. 15: \"Arrowhead would be at 463 of 518 (89 percent).\" / Table: \"Arrowhead | All scenarios | 1957 (69) | 0.49 Poor | Recommended near term replacement. No cafeteria. Drop-off queue backs into the public right-of-way. Fire sprinklers in poor condition.\"\np. 29: \"Arrowhead’s portables were purchased and installed over various years to meet the needs of the school. The installation dates for the 6 portables were 1988 (2), 1989 (1), 1994 (1), 1997 (1), and 2016 (1). The condition of the portables ranges from poor to excellent.\"","context":"Shows Arrowhead is projected to serve 463 students without a cafeteria while relying on six portables installed between 1988 and 2016, rated from poor to excellent.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=29","linkLabel":"Read Item C (p. 29) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-arrowhead-portables-unfunded":{"catalogId":"Q-CA-AH-PORTABLES-UNFUNDED","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Item #7 · Page 90","quote":"7 | Repair or replace portables (poor condition) | $2,000,000 | Proposed by: 2034 | Escalated cost: $3,102,656 | If closed or repurposed: Would not proceed | Funding: To be determined (not funded) | Portables are outside the scope; permanent buildings only. However, if existing capacity is required, this cost would be required.","context":"Documents that repairing or replacing Arrowhead's poor-condition portables is estimated at $2.0M ($3.10M escalated) and is listed as not funded.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90","linkLabel":"Read Appendix C Item #7 (p. 90) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-walkers-bus-seats":{"catalogId":"Q-CA-WALKERS-BUSSEATS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Moorlands Item D · Pages 30–31","quote":"p. 30: \"The Moorlands move lowers annual bus cost by $13,502 and shortens typical rides, while 199 students who walk to Moorlands today would ride a bus to Arrowhead.\"\np. 31: \"Arrowhead | Longest ride, morning (min): 26 → 30 | Longest ride, afternoon (min): 32 → 38 | Routes (AM / PM): 2 → 4 / 2 → 4\"\np. 31: \"The new Arrowhead routes carry 148 students in the morning and 159 in the afternoon, not all 199 walkers. If more walkers ride, a fifth Arrowhead route would add about $4,000–$6,000 a year.\"","context":"Shows 199 Moorlands walkers would shift to buses while Arrowhead's routes double from 2 to 4 and seat 148 morning and 159 afternoon riders, leaving 40 to 51 walkers beyond initial bus capacity.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=31","linkLabel":"Read Item D transportation (p. 31) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-arrowhead-traffic-zero":{"catalogId":"Q-CA-AH-TRAFFIC-ZERO","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Pages 29, 87 & 91","quote":"Arrowhead (p. 29): \"No cafeteria; the drop-off and pick-up queue frequently backs up into the public right-of-way.\"\nArrowhead (p. 91): \"The drop-off and pick-up queue frequently backs up into the public right-of-way.\"\nHollywood Hill comparison (p. 87, Item #16): \"Site circulation improvements (bus and parent pick-up/drop-off) | $2,500,000 | Proposed by: 2028 | Escalated cost: $2,894,063 | Funding: 2026 bond (funded) | Drop-off and pick-up queue backs up into the public right-of-way; dedicated bus loop and longer queue needed.\"","context":"Shows Arrowhead's drop-off queue already backs into public streets with $0 budgeted for circulation fixes across its $2.78M in 2026 bond items, whereas NSD budgeted $2.5M ($2.89M escalated) for the same issue at Hollywood Hill.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=91","linkLabel":"Read Arrowhead site notes (p. 91) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-arrowhead-sprinkler-heater":{"catalogId":"Q-CA-AH-SPRINKLER-HEATER","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Items #3–5 · Pages 89–90","quote":"p. 89, Item #3: \"Replace fire sprinkler systems (poor condition) | $668,654 | Proposed by: 2032 | Escalated cost: $940,863 | Funding: 2030 bond (anticipated) | Full campus sprinkler replacement. Leak repair also needed in Building 400.\"\np. 89, Item #4: \"Urgent fire sprinkler repairs only (interim, pending full replacement - item 3) | $100,000 | Proposed by: 2028 | Funding: 2026 bond (funded)\"\np. 90, Item #5: \"Replace plumbing equipment and fixtures (poor condition) | $1,060,434 | Proposed by: 2032 | Escalated cost: $1,492,137 | Funding: 2030 bond (anticipated) | Includes the actively leaking water heater in Building 500. All buildings rated Poor.\"","context":"Documents Arrowhead's leaking Building 400 fire sprinklers and actively leaking Building 500 water heater, with full replacements deferred to an anticipated 2030 bond.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=90","linkLabel":"Read Arrowhead repairs (p. 90) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-savings":{"catalogId":"Q-CA-MO-SAVINGS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Moorlands Item F · Page 33","quote":"Net annual savings, General Fund: $1,210,767\nSchool technology specialist, Capital Projects Fund: $77,976\nNet annual savings, all funds: $1,288,743\nLess carrying cost while closed (estimate): ($130,968)\nNet annual savings after carrying cost: $1,157,775","context":"Shows Moorlands' projected net annual savings are $1,210,767 in the General Fund and $1,157,775 across all funds after an estimated $130,968 annual carrying cost.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=33","linkLabel":"Read Item F net savings (p. 33) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-zero-attrition":{"catalogId":"Q-CA-ZERO-ATTRITION","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"District Summary Item F · Page 22","quote":"State and levy revenue. State and local levy revenue follows students, not buildings. If students stay in NSD, revenue does not change.","context":"Confirms NSD's financial model assumes all displaced students stay in the district, even though state and local levy funding follows individual students.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=22","linkLabel":"Read Item F revenue model (p. 22) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moving-costs":{"catalogId":"Q-CA-MOVING-COSTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item F · Pages 21 & 34","quote":"p. 21: \"These one-time costs are paid from the Capital Projects Fund and do not reduce the General Fund savings. [...] Reopening or conversion cost for a future use of a closed building is not part of the closure cost.\"\np. 34: \"Total (Capital Projects Fund) | Staff: 50 | Cost: $134,832\"\np. 34: \"Operating costs during repurposing would be estimated with the construction schedule.\"","context":"Shows $134,832 in Moorlands moving costs is charged to Capital Projects rather than General Fund savings, while swing-site operating and busing costs are not yet estimated.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34","linkLabel":"Read Item F moving costs (p. 34) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-swing-constraints":{"catalogId":"Q-CA-MO-SWING-CONSTRAINTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E & H · Pages 31–32 & 35–36","quote":"p. 31: \"Traffic flow: Poor | Cafeteria: No\"\np. 36: \"Site constraints. The 7-acre campus has limited parking and relies on a neighboring church for parent drop-off. The playground and athletic field are not owned by the district, which would affect any use that needs outdoor space.\"\np. 35 (Capital costs avoided): \"Closing or repurposing Moorlands avoids about $18.9 million (escalated) in capital work that would otherwise be needed to keep it in service as a school (Item E).\"","context":"Documents that Moorlands has poor traffic flow, no cafeteria, and no district-owned playground, relies on a neighboring church lot for drop-off, and avoids $18.9M in upgrades (HVAC, lighting, water heaters, security) even if repurposed.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36","linkLabel":"Read Item H site constraints (p. 36) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-scorecard-compare":{"catalogId":"Q-CA-SCORECARD-COMPARE","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Site Comparison · Page 75","quote":"Moorlands | Built (age in 2026): 1963 (63) | Acres: 7 | Building area (sq ft): 56,279 | FCI (2025): 0.46 Poor | Traffic flow: Poor | Cafeteria: No | Recommendation if kept open: Replacement\nArrowhead | Built (age in 2026): 1957 (69) | Acres: 12 | Building area (sq ft): 40,949 | FCI (2025): 0.49 Poor | Traffic flow: Poor | Cafeteria: No | Recommendation if kept open: Replacement","context":"Shows Arrowhead is older (1957 vs. 1963), smaller (40,949 vs. 56,279 sq ft), and in worse facility condition (0.49 vs. 0.46 FCI) than Moorlands, with both buildings recommended for replacement.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=75","linkLabel":"Read Appendix C comparison (p. 75) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-roof-2024":{"catalogId":"Q-CA-MO-ROOF-2024","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix C · Moorlands Upgrades · Page 77","quote":"2012 | Mechanical and electrical systems received significant improvements, including new boilers and mechanical and electrical equipment.\nIn progress | Fire alarm system is being replaced.\n2024 | Roof replaced.\nRecent | New carpet in several areas.","context":"Documents recent investments at Moorlands, including a 2024 roof replacement, 2012 boiler and mechanical upgrades, new carpet, and an active fire alarm replacement.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=77","linkLabel":"Read Moorlands upgrades (p. 77) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-arrowhead-2030-bond":{"catalogId":"Q-CA-AH-2030-BOND","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item C & Appendix C · Pages 29 & 89–90","quote":"Arrowhead’s condition index (0.49) is slightly worse than Moorlands’ (0.46). Arrowhead would likely be part of a 2030 capital bond vote for full replacement.","context":"Shows keeping consolidated students at Arrowhead depends on an anticipated 2030 bond for both full replacement and $2.86M ($4.03M escalated) across eight deferred repair items on pages 89–90.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=29","linkLabel":"Read Item C 2030 bond note (p. 29) in Policy 9270 Analysis PDF","sourceType":"pdf"},"cfp-rebuild-costs":{"catalogId":"Q-CFP-REBUILD-COSTS","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Table 6.1 & Section 7 · Pages 23 & 26","quote":"p. 23 (Table 6.1): \"Shelton View Elem Replacement | 25-26: 5 | 26-27: 20 | 27-28: 65 | 28-29: 18 | Total: 108 [$ millions]\"\np. 26: \"Capacity/Construction Costs (in millions) | Elementary: 74 | Middle: 170 | High: 330\"","context":"Documents NSD's elementary construction benchmarks ranging from $74M in base construction costs (p. 26) to $108M in Table 6.1 for Shelton View's replacement ($114.74M on the 2026 Bond Webpage).","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=23","linkLabel":"Read Table 6.1 (p. 23) in NSD CFP PDF","sourceType":"pdf"},"ca-below400-contradiction":{"catalogId":"Q-CA-BELOW400-CONTRADICTION","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Executive Summary & Item A · Pages 5, 11–12 & 27–28","quote":"p. 5: \"All four schools under consideration are below 400 resident students and fill less than two-thirds of their design capacity with resident students.\"\np. 11: \"All four schools are below the 400–700 planning range for resident students, and all four fill less than two-thirds of their design capacity with resident students.\"\np. 11 (Table immediately below): \"Resident students | Moorlands | 2026: 440 | 2030, resident projection: 440 | October 2026 headcount: 460\"\np. 12 & p. 28: \"Average resident students per grade (2028): 73 | Split classes, 2024-25 / 2025-26 / 2026-27: 2/0/0\"\np. 27: \"Moorlands is within the 400–700 planning range, so the case for closing it is not about its own size.\"","context":"Notes that pages 5 and 11 describe all four study schools as below 400 resident students, while page 11's own table and page 27 show Moorlands has 440 resident and 460 attending students (73 per grade, zero split classes in 2025–26 and 2026–27).","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=11","linkLabel":"Read Item A enrollment table (p. 11) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-arrowhead-drops-395":{"catalogId":"Q-CA-AH-DROPS-395","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Moorlands Item A · Pages 7 & 27","quote":"p. 27 Table: \"Arrowhead | Design capacity: 518 | 2028 resident projection: 463 | 2028 updated: 438 | 2029 resident projection: 456 | 2029 updated: 421 | 2030 resident projection: 438 | 2030 updated: 395\"\np. 27 Text: \"Arrowhead drops from 438 in 2028 to 395 by 2030, just under 400.\"","context":"Shows that even after closing Moorlands and reassigning students to Arrowhead, Arrowhead's updated enrollment projection declines from 438 in 2028 to 395 by 2030.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=27","linkLabel":"Read receiving school projections (p. 27) in Policy 9270 Analysis PDF","sourceType":"pdf"},"cfp-moorlands-lots":{"catalogId":"Q-CFP-TABLE43-LAND","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Table 4.3 · Page 15","quote":"2 undeveloped parcels adjacent to Westhill Elementary | 10 [acres]\n4 undeveloped parcels adjacent to Bothell High | 6 [acres]\n1 undeveloped parcel adjacent to Ruby Bridges Elementary | 7 [acres]\n6 undeveloped parcels adjacent to Moorlands Elementary | 2 [acres]","context":"Lists 6 undeveloped district-owned parcels totaling 2 acres adjacent to Moorlands (~7 acres total with the ~5-acre original campus), plus 23 acres adjacent to Bothell-area schools.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15","linkLabel":"Read Table 4.3 (p. 15) in NSD CFP PDF","sourceType":"pdf"},"scen1-moorlands-acreage":{"catalogId":"Q-SCEN1-MO-ACREAGE","docTitle":"NSD Scenario 1 & K–12 Boundaries Webpage","docDate":"Fall 2026","locationLabel":"South: Moorlands Closes Tab","quote":"Moorlands' original campus is approximately 5 acres, compared to Arrowhead's 12 acres, which is more typical of Northshore elementary schools. Although the district has purchased an additional 2 acres at Moorlands, those parcels are not positioned in ways that would support rebuilding the school. Other site constraints include reliance on a neighboring city park for recess and a nearby church parking lot for student drop-off and pick-up.","context":"Confirms Moorlands' footprint is ~5 original acres plus 2 adjacent acres (~7 acres total), and notes those 6 adjacent parcels were set aside in one sentence online while omitted from the 91-page Closure Analysis.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194564","linkLabel":"View Moorlands tab on NSD Scenario 1 Webpage","sourceType":"webpage"},"mofaq-vacant-homes":{"catalogId":"Q-MOFAQ-VACANT-HOMES","docTitle":"NSD Moorlands FAQ","docDate":"November 2026","locationLabel":"Adjacent Purchased Properties Response","quote":"Response: The district is in the process of removing the vacant homes on those parcels to increase safety and decrease the adjacency between the school and residential zones.","context":"Confirms NSD is clearing the vacant homes on the 6 adjacent Moorlands parcels (2 acres of the ~7-acre total footprint), which are not evaluated for circulation in the 91-page Closure Analysis.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20district%20is%20in%20the%20process%20of%20removing%20the%20vacant%20homes,residential%20zones.","linkLabel":"Read adjacent properties response on NSD Moorlands FAQ","sourceType":"webpage"},"cfp-10048-growth":{"catalogId":"Q-CFP-10048-GROWTH","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 2 & Table 2.1 · Pages 7 & 9","quote":"p. 7: \"Enrollment is stabilizing, with smaller kindergarten cohorts. Growth due to development and an improving housing market is anticipated to occur over the next several years, particularly in the Snohomish County portion of the district. The southern portion of the district is expected to remain relatively stable due to demographic and housing constraints in King County. Overall, enrollment is projected to trend upward throughout the decade.\"\np. 9 (Table 2.1): \"Elementary | Actual 25/26: 9,518 | 26/27: 9,607 | 27/28: 9,585 | 28/29: 9,700 | 29/30: 9,874 | 30/31: 10,048 | 31/32: 10,271\"","context":"Shows the June 22, 2026 Board-approved Capital Facilities Plan projected districtwide elementary enrollment growing from 9,518 in 2025–26 to 10,048 by 2030–31.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=9","linkLabel":"Read Table 2.1 (p. 9) in NSD CFP PDF","sourceType":"pdf"},"cfp-gma-fees":{"catalogId":"Q-CFP-GMA-FEES","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 7 · Pages 24–25","quote":"p. 24: \"The Growth Management Act (GMA) allows jurisdictions to collect impact fees to help fund new public facilities needed for growth. These fees cannot be used for operations, maintenance, or replacing existing facilities. Due to enrollment declines starting in 2002 and available capacity in certain areas, NSD did not meet eligibility criteria to collect impact fees until 2016.\"\np. 25 (Proposed School Impact Fees — Snohomish County, King County, City of Bothell, City of Kenmore & City of Woodinville): \"Single Family 2 Bedrooms or Less: $8,400 | Single Family 3 Bedrooms or More: $11,395\"","context":"Confirms NSD collects $8,400–$11,395 per new single-family home in GMA growth impact fees across five jurisdictions and notes that past enrollment declines previously made NSD ineligible.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=24","linkLabel":"Read Section 7 impact fees (p. 24) in NSD CFP PDF","sourceType":"pdf"},"ca-8370-multipliers":{"catalogId":"Q-CA-8370-MULTIPLIERS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item A & Appendix A · Pages 8, 10 & 73","quote":"p. 10: \"The resident projection holds the district roughly flat through 2030 (9,336). The updated projection, which adjusts for the lower October 2026 count and the regional outlook, continues the decline to about 8,370 by 2030, 969 fewer students.\"\np. 8: \"Updated projection: the resident projection adjusted for the lower October 2026 count and the regional outlook (Item A). The updated figures apply the district adjustment for each year (0.946 in 2028, 0.923 in 2029, 0.901 in 2030), not a pocket-by-pocket rerun. All figures will be updated in January 2027.\"\np. 73 (Appendix A): \"Updated projection: NSD Adjusted Elementary Projections 2030 (draft, 11/16/2026). Each school keeps its share of district resident students from the resident projection; the district total is reset to the K-5 path in the 27-28 enrollment model (11/2/2026)...\"","context":"Shows NSD lowered its 2030 K–5 projection by 1,678 students in five months (10,048 to 8,370) using a Nov. 16 internal draft with flat districtwide multipliers (0.946 / 0.923 / 0.901) rather than a pocket-by-pocket rerun.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=8","linkLabel":"Read forecast methodology note (p. 8) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-unfinished-jan2027":{"catalogId":"Q-CA-UNFINISHED-JAN2027","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Introduction, Item F & Next Steps · Pages 4, 22, 35 & 72","quote":"p. 4: \"Enrollment figures for 2027 through 2030 are projections. They will be updated in January 2027, when the district receives the demographer’s annual update.\"\np. 72: \"Other Next Steps: The demographer’s annual update arrives in January 2027. Enrollment figures in this report will be updated then.\"\np. 22: \"Value estimate | Sale: None. The district has not commissioned appraisals. | Lease: None. No market lease rate has been set.\"\np. 35: \"the Board has not decided its future use, and the district has not commissioned an appraisal.\"","context":"Notes from NSD's report that the demographer's annual enrollment update arrives in January 2027 and that required Item F property appraisals and market lease rates have not yet been completed.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=4","linkLabel":"Read Introduction (p. 4) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-seismic-2029":{"catalogId":"Q-CA-MO-SEISMIC-2029","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E, G & Appendix C · Pages 32, 35 & 78–79","quote":"p. 32: \"Seismic upgrades | Est. cost (2025 $): $5,634,161 | Proposed by: 2029 | If closed or repurposed: Proceeds | Funding: 2026 bond\"\np. 35: \"Seismic: upgrades estimated at $5.6 million, proposed by 2029.\"\np. 78 (Item #5): \"Seismic upgrades | $5,634,161 | Proposed by: 2029 | Escalated cost: $5,634,161 | Proceeds | 2026 bond (funded) | Proceeds if closed or repurposed within four years because of higher need and potential use as a swing site.\"\np. 79 (2026 bond projects, Item #2): \"Seismic, High | Seismic retrofits to existing buildings to increase life safety | $5,634,161 | Seismic upgrades\"","context":"Documents that Moorlands is the only study school rated Seismic, High, with its $5.63M life-safety retrofit listed across pages 32, 35, and 78 as proposed by 2029—after Fall 2028.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78","linkLabel":"Read Moorlands seismic schedule (p. 78) in Policy 9270 Analysis PDF","sourceType":"pdf"}};
+
     function copyBoardEmail() {
       var btn = document.getElementById('copyEmailBtn');
       var email = 'schoolboard@nsd.org';
@@ -1394,6 +1549,190 @@
       }
       document.body.removeChild(el);
     }
+
+    (function () {
+      'use strict';
+      var SOURCES = window.SAVE_MOORLANDS_SOURCES || {};
+      var popover = document.getElementById('source-popover');
+      var backdrop = document.getElementById('source-popover-backdrop');
+      if (!popover || !backdrop) return;
+
+      var titleEl = document.getElementById('sp-title');
+      var metaEl = document.getElementById('sp-meta');
+      var quoteEl = document.getElementById('sp-quote');
+      var contextEl = document.getElementById('sp-context');
+      var linkEl = document.getElementById('sp-link');
+      var linkLabelEl = document.getElementById('sp-link-label');
+      var bodyEl = popover.querySelector('.sp-body');
+      var closeBtn = popover.querySelector('.sp-close');
+      var activeTrigger = null;
+      var rafId = null;
+
+      function positionPopover(trigger) {
+        if (!trigger) return;
+        if (window.innerWidth < 700) {
+          popover.style.top = '';
+          popover.style.left = '';
+          popover.style.right = '';
+          popover.style.bottom = '';
+          popover.setAttribute('aria-modal', 'true');
+          backdrop.hidden = false;
+          popover.hidden = false;
+          popover.style.visibility = '';
+          return;
+        }
+        backdrop.hidden = true;
+        popover.setAttribute('aria-modal', 'false');
+        popover.style.right = '';
+        popover.style.bottom = '';
+        popover.style.top = '0px';
+        popover.style.left = '0px';
+        popover.hidden = false;
+        popover.style.visibility = 'hidden';
+
+        var popRect = popover.getBoundingClientRect();
+        var trigRect = trigger.getBoundingClientRect();
+        var vw = document.documentElement.clientWidth || window.innerWidth;
+        var vh = window.innerHeight;
+        var GAP = 10;
+        var MARGIN = 12;
+
+        var maxLeft = Math.max(MARGIN, vw - popRect.width - MARGIN);
+        var left = trigRect.left + (trigRect.width / 2) - (popRect.width / 2);
+        left = Math.max(MARGIN, Math.min(left, maxLeft));
+        popover.style.left = Math.round(left) + 'px';
+
+        popRect = popover.getBoundingClientRect();
+        var maxTop = Math.max(MARGIN, vh - popRect.height - MARGIN);
+
+        var top;
+        if (trigRect.bottom >= MARGIN && vh - trigRect.bottom >= popRect.height + GAP + MARGIN) {
+          top = trigRect.bottom + GAP;
+        } else if (trigRect.top <= vh - MARGIN && trigRect.top >= popRect.height + GAP + MARGIN) {
+          top = trigRect.top - popRect.height - GAP;
+        } else {
+          top = (vh - trigRect.bottom >= trigRect.top)
+            ? trigRect.bottom + GAP
+            : trigRect.top - popRect.height - GAP;
+        }
+        top = Math.max(MARGIN, Math.min(top, maxTop));
+
+        popover.style.top = Math.round(top) + 'px';
+        popover.style.visibility = '';
+      }
+
+      function closePopover(restoreFocus) {
+        if (popover.hidden) return;
+        popover.hidden = true;
+        popover.style.visibility = '';
+        backdrop.hidden = true;
+        var prev = activeTrigger;
+        activeTrigger = null;
+        if (prev) prev.setAttribute('aria-expanded', 'false');
+        if (restoreFocus && prev) prev.focus({ preventScroll: true });
+      }
+
+      function openPopover(trigger) {
+        var id = trigger.getAttribute('data-source-id');
+        if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+        var src = SOURCES[id];
+
+        if (activeTrigger && activeTrigger !== trigger) {
+          activeTrigger.setAttribute('aria-expanded', 'false');
+        }
+
+        titleEl.textContent = src.docTitle || '';
+        metaEl.textContent = [src.docDate, src.locationLabel].filter(Boolean).join(' · ');
+        quoteEl.textContent = src.quote || '';
+
+        if (src.context && src.context.trim()) {
+          contextEl.textContent = src.context.trim();
+          contextEl.hidden = false;
+        } else {
+          contextEl.textContent = '';
+          contextEl.hidden = true;
+        }
+
+        linkEl.href = src.url || '#';
+        linkLabelEl.textContent = 'Open exact source';
+
+        activeTrigger = trigger;
+        trigger.setAttribute('aria-expanded', 'true');
+        positionPopover(trigger);
+        if (bodyEl) bodyEl.scrollTop = 0;
+        popover.scrollTop = 0;
+        popover.focus({ preventScroll: true });
+      }
+
+      var triggers = document.querySelectorAll('.source-trigger[data-source-id]');
+      for (var j = 0; j < triggers.length; j++) {
+        (function (trigger) {
+          var id = trigger.getAttribute('data-source-id');
+          if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+          trigger.setAttribute('role', 'button');
+          trigger.setAttribute('aria-haspopup', 'dialog');
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.setAttribute('aria-controls', 'source-popover');
+
+          trigger.addEventListener('click', function (e) {
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (activeTrigger === trigger && !popover.hidden) closePopover(true);
+            else openPopover(trigger);
+          });
+        })(triggers[j]);
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', function () { closePopover(true); });
+      backdrop.addEventListener('click', function () { closePopover(true); });
+
+      document.addEventListener('click', function (e) {
+        if (popover.hidden) return;
+        if (popover.contains(e.target)) return;
+        if (activeTrigger && activeTrigger.contains(e.target)) return;
+        closePopover(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!popover.hidden && e.key === 'Escape') {
+          e.preventDefault();
+          closePopover(true);
+        }
+      });
+
+      function scheduleReposition(fromScroll) {
+        if (!activeTrigger || popover.hidden || rafId !== null) return;
+        rafId = window.requestAnimationFrame(function () {
+          rafId = null;
+          if (!activeTrigger || popover.hidden) return;
+          if (fromScroll && window.innerWidth >= 700) {
+            var r = activeTrigger.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) {
+              closePopover(false);
+              return;
+            }
+          }
+          positionPopover(activeTrigger);
+        });
+      }
+
+      window.addEventListener('scroll', function () { scheduleReposition(true); }, { passive: true });
+      window.addEventListener('resize', function () { scheduleReposition(false); }, { passive: true });
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () {
+          if (activeTrigger && !popover.hidden && window.innerWidth >= 700) {
+            positionPopover(activeTrigger);
+          }
+        });
+        ro.observe(popover);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (activeTrigger && !popover.hidden) positionPopover(activeTrigger);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

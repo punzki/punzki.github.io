@@ -1060,6 +1060,200 @@
 
     .hidden { display: none !important; }
 
+
+    /* Concept 1 Source-Quote Dotted Underline Triggers & Popover */
+    .source-trigger {
+      font-weight: inherit;
+      color: #1e3a5f;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(30, 58, 95, 0.55);
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: color 0.14s ease, background-color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .source-trigger:hover,
+    .source-trigger[aria-expanded="true"] {
+      color: #83051d;
+      background-color: #fdf5f6;
+      text-decoration-style: solid;
+      text-decoration-color: #83051d;
+    }
+    .gap-kicker .source-trigger {
+      color: inherit;
+      text-decoration-color: rgba(131, 5, 29, 0.36);
+    }
+    .gap-kicker .source-trigger:hover,
+    .gap-kicker .source-trigger[aria-expanded="true"] {
+      color: #83051d;
+      background-color: #fdf5f6;
+      text-decoration-color: #83051d;
+    }
+    .cite-mono .source-trigger {
+      color: #1e3a5f;
+      text-decoration-color: rgba(30, 58, 95, 0.52);
+    }
+    .cite-mono .source-trigger:hover,
+    .cite-mono .source-trigger[aria-expanded="true"] {
+      color: #83051d;
+      background-color: #fdf5f6;
+      text-decoration-color: #83051d;
+    }
+    .source-trigger .inline-code {
+      color: inherit;
+      background: rgba(30, 58, 95, 0.08);
+    }
+    .hero-banner .source-trigger,
+    .winwin-box .source-trigger,
+    .p2-header .source-trigger,
+    .p2-footer .source-trigger {
+      color: #dce6f7;
+      text-decoration-color: rgba(220, 230, 247, 0.55);
+    }
+    .hero-banner .source-trigger:hover,
+    .hero-banner .source-trigger[aria-expanded="true"],
+    .winwin-box .source-trigger:hover,
+    .winwin-box .source-trigger[aria-expanded="true"],
+    .p2-header .source-trigger:hover,
+    .p2-header .source-trigger[aria-expanded="true"],
+    .p2-footer .source-trigger:hover,
+    .p2-footer .source-trigger[aria-expanded="true"] {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      text-decoration-color: #ffffff;
+    }
+
+    [hidden],
+    .source-popover[hidden],
+    .source-popover-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .source-popover-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      background: rgba(10, 23, 48, 0.38);
+    }
+    .source-popover {
+      position: fixed;
+      z-index: 1000;
+      width: min(420px, calc(100vw - 24px));
+      max-height: min(470px, calc(100vh - 24px));
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      color: #1a2433;
+      border: 1px solid #e3e6ec;
+      border-top: 3px solid #83051d;
+      border-radius: 6px;
+      box-shadow: 0 18px 42px rgba(10, 23, 48, 0.16);
+      outline: none;
+    }
+    .sp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid #e3e6ec;
+      flex-shrink: 0;
+    }
+    .sp-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #526075;
+      line-height: 1.4;
+    }
+    .sp-title {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #0a1730;
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+    .sp-close {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #526075;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sp-close:hover { background: #faf9f7; border-color: #e3e6ec; color: #1a2433; }
+    .sp-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 16px;
+    }
+    .sp-quote {
+      margin: 0;
+      padding: 2px 0 2px 14px;
+      border-left: 2px solid #83051d;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.56;
+      color: #1a2433;
+      white-space: pre-line;
+      overflow-wrap: break-word;
+    }
+    .sp-context {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e3e6ec;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #526075;
+    }
+    .sp-footer {
+      padding: 11px 16px 13px;
+      border-top: 1px solid #e3e6ec;
+      background: #faf9f7;
+      border-radius: 0 0 6px 6px;
+      flex-shrink: 0;
+    }
+    .sp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #10244a;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(16, 36, 74, 0.4);
+    }
+    .sp-link:hover { color: #83051d; text-decoration-color: #83051d; }
+
+    @media (max-width: 699px) {
+      .source-popover {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        top: auto;
+        width: auto;
+        max-height: 76vh;
+      }
+    }
+
     /* Responsive Mobile */
     @media (max-width: 780px) {
       .gaps-grid,
@@ -1095,9 +1289,25 @@
       .gap-kicker .doc-link,
       .cite-mono .doc-link,
       .doc-link-light,
-      .p2-footer a {
+      .p2-footer a,
+      .source-trigger,
+      .gap-kicker .source-trigger,
+      .cite-mono .source-trigger,
+      .hero-banner .source-trigger,
+      .winwin-box .source-trigger,
+      .p2-header .source-trigger,
+      .p2-footer .source-trigger {
         color: inherit !important;
         text-decoration: none !important;
+        background: transparent !important;
+      }
+      .source-trigger .inline-code {
+        color: var(--navy) !important;
+        background: rgba(16, 36, 74, 0.07) !important;
+      }
+      #source-popover,
+      #source-popover-backdrop {
+        display: none !important;
       }
       .doc-link .inline-code {
         color: var(--navy) !important;
@@ -1291,7 +1501,7 @@
         </div>
         <h1 class="hero-title serif">Keep Shelton View Together&mdash;Without Splitting Our Feeder Pattern or Commuting to Kenmore.</h1>
         <p class="hero-sub">
-          Shelton View families voted yes on the <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link-light">February 2026 bond</a> (<a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link-light">the bond&rsquo;s resolution</a>) for a safe new school by <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link-light">September 2030</a>. <strong>You didn&rsquo;t vote for this&mdash;and you didn&rsquo;t ask for this:</strong> you never voted to close another community&rsquo;s elementary school, <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link-light">split Shelton View classmates in 6th grade</a>, or bus <strong>~500 Bothell kids</strong> to Kenmore with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link-light">$0 budgeted</a> and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link-light">zero written plan</a>.
+          Shelton View families voted yes on the <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer">February 2026 bond</a> (<a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4" class="source-trigger" data-source-id="bond-res-scope" target="_blank" rel="noopener noreferrer">the bond&rsquo;s resolution</a>) for a safe new school by <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">September 2030</a>. <strong>You voted for a safe rebuild&mdash;you never voted to close another community&rsquo;s school,</strong> and you never asked for a plan that <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">splits Shelton View classmates in 6th grade</a> or buses <strong>~500 Bothell kids</strong> to Kenmore with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer">$0 budgeted</a> and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">zero written plan</a>.
         </p>
       </header>
 
@@ -1301,12 +1511,12 @@
         <section class="precedent-card" aria-label="Reason 1: Permanent Canyon Park Middle School Feeder Split">
           <div class="precedent-main">
             <div class="kicker-row">
-              <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="tag-burgundy" style="text-decoration:none;">Reason #1 &middot; Buried on NSD&rsquo;s Scenario Webpage &nearr;</a>
-              <span class="kicker-sub">Left Out of the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">91-Page Closure Analysis (p. 3)</a></span>
+              <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="tag-burgundy source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">Reason #1 &middot; Buried on NSD&rsquo;s Scenario Webpage &nearr;</a>
+              <span class="kicker-sub">Left Out of the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">91-Page Closure Analysis (p. 3)</a></span>
             </div>
             <h2 class="precedent-title serif">EDAC&rsquo;s Closure Package Permanently Splits Shelton View&rsquo;s Canyon Park Middle School Feeder</h2>
             <p class="precedent-copy">
-              In NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Spring 2026 survey (150 Shelton View parents, 23 staff)</a>, families emphasized keeping classmates and feeder patterns together. Yet buried in the <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link"><em>&ldquo;Middle schools (every scenario)&rdquo;</em> table on NSD&rsquo;s Scenario 1&ndash;3 webpage</a> <a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" target="_blank" rel="noopener" class="doc-link" style="white-space:nowrap;">[View NSD MS Map &nearr;]</a>&mdash;and left out of the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">91-page Closure Analysis (<span class="inline-code">p. 3</span>)</a>&mdash;all three EDAC scenarios permanently rezone <strong>five Shelton View neighborhoods (SV 0N, 0S, 1, 2, and 5 &mdash; ~88 students)</strong> out of <strong>Canyon Park Middle School</strong> into <strong>Kenmore Middle School</strong> in Fall 2028&mdash;breaking up Shelton View classmates for grades 6&ndash;8 (moving them out of a 100%-Bothell-High cohort into a split-feeder middle school before routing them back to Bothell High in 9th grade)&mdash;and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link">NSD&rsquo;s FAQ</a> (<a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq" target="_blank" rel="noopener" class="doc-link">Hollywood Hill FAQ Q26</a>) admits those K&ndash;12 shifts only happen if a southern school closes.
+              In NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer">Spring 2026 survey (150 Shelton View parents, 23 staff)</a>, families emphasized keeping classmates and feeder patterns together. Yet buried in the <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer"><em>&ldquo;Middle schools (every scenario)&rdquo;</em> table on NSD&rsquo;s Scenario 1&ndash;3 webpage</a> <a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" class="source-trigger" data-source-id="ms-map-oct26" target="_blank" rel="noopener noreferrer">[View NSD MS Map &nearr;]</a> &mdash;and left out of the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">91-page Closure Analysis (<span class="inline-code">p. 3</span>)</a>&mdash;all three EDAC scenarios permanently rezone <strong>five Shelton View neighborhoods (SV 0N, 0S, 1, 2, and 5 &mdash; ~88 students)</strong> out of <strong>Canyon Park Middle School</strong> into <strong>Kenmore Middle School</strong> in Fall 2028&mdash;breaking up Shelton View classmates for grades 6&ndash;8 (moving them out of a 100%-Bothell-High cohort into a split-feeder middle school before routing them back to Bothell High in 9th grade)&mdash;and <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20EDAC%20proposals%20depend%20on%20each%20other,unless%20a%20southern%20site%20closes." class="source-trigger" data-source-id="mofaq-codependent" target="_blank" rel="noopener noreferrer">NSD&rsquo;s FAQ</a> (<a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377" class="source-trigger" data-source-id="hhefaq-q26-ms" target="_blank" rel="noopener noreferrer">Hollywood Hill FAQ Q26</a>) admits those K&ndash;12 shifts only happen if a southern school closes.
             </p>
           </div>
 
@@ -1336,12 +1546,12 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M3 11h18"></path><circle cx="7.5" cy="17.5" r="1.5"></circle><circle cx="16.5" cy="17.5" r="1.5"></circle></svg>
               </div>
               <div>
-                <div class="gap-kicker">Reason #2 &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 21, 30&ndash;32, 34, 36, 78&ndash;79</a></div>
+                <div class="gap-kicker">Reason #2 &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer">Analysis pp. 21, 30&ndash;32, 34, 36, 78&ndash;79</a></div>
                 <h3 class="gap-title serif">Commuter Gridlock, No Cafeteria &amp; $0 Bus Plan</h3>
               </div>
             </div>
             <p class="gap-copy">
-              Moorlands works today only because <strong>199 neighborhood kids walk</strong> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis p. 31</a>). Even with 199 walkers, NSD rates Moorlands&rsquo; traffic <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">Poor</span> (p. 32)</a>, notes <strong>no cafeteria</strong> and <strong>no NSD-owned or inclusive playground</strong> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">p. 36</span></a>), and relies on an <strong>unguaranteed neighboring church lot</strong> for drop-off. Sending <strong>~500 zero-walker Bothell kids</strong> across SR-522 rush hour comes with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$0 budgeted</a>, <strong>zero bus routes/ride times modeled</strong> (<a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">pp. 21, 34</a>), and <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">$18.9M in cancelled HVAC, lighting, water-heater &amp; security fixes</a>.
+              Moorlands works today only because <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=31" class="source-trigger" data-source-id="ca-walkers-bus-seats" target="_blank" rel="noopener noreferrer"><strong>199 neighborhood kids walk</strong> (p. 31)</a>. Even with 199 walkers, NSD rates Moorlands&rsquo; traffic <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" class="source-trigger" data-source-id="ca-moorlands-swing-constraints" target="_blank" rel="noopener noreferrer"><span class="inline-code">Poor</span> (p. 32), notes <strong>no cafeteria</strong> and <strong>no NSD-owned or inclusive playground</strong> (<span class="inline-code">p. 36</span>)</a>, and relies on an <strong>unguaranteed neighboring church lot</strong> for drop-off. Sending <strong>~500 zero-walker Bothell kids</strong> across SR-522 rush hour comes with <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer">$0 budgeted, zero bus routes/ride times modeled (pp. 21, 34)</a>, and <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" class="source-trigger" data-source-id="ca-moorlands-swing-constraints" target="_blank" rel="noopener noreferrer">$18.9M in cancelled HVAC, lighting, water-heater &amp; security fixes</a>.
             </p>
           </div>
 
@@ -1352,12 +1562,12 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V9l7-5 7 5v12"></path><path d="M9 21v-6h6v6"></path></svg>
               </div>
               <div>
-                <div class="gap-kicker">Reason #3 &middot; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP Tables 4.2 &amp; 4.3 (pp. 14&ndash;15)</a></div>
+                <div class="gap-kicker">Reason #3 &middot; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer">CFP Tables 4.2 &amp; 4.3 (pp. 14&ndash;15)</a></div>
                 <h3 class="gap-title serif">Unexplored Bothell Options Prove NSD Skipped Its Homework</h3>
               </div>
             </div>
             <p class="gap-copy">
-              NSD claimed the only choices were splitting Shelton View or closing Moorlands&mdash;yet never evaluated a single local alternative in its own <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">June 2026 CFP</a>, including <strong>217&ndash;280 empty indoor seats</strong> at 2020-built Ruby Bridges (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">Table 4.2, p. 14</span></a>), <strong>23 unrestricted acres beside Bothell schools</strong> (<strong>10 ac</strong> Westhill, <strong>7 ac</strong> Ruby Bridges, <strong>6 ac</strong> Bothell High, <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">Table 4.3, p. 15</span></a>), and <strong>26 unscheduled district portables</strong> (<a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">p. 15</span></a>). Skipping every Bothell option shows NSD started from a pre-chosen closure.
+              NSD framed a choice between splitting Shelton View or closing Moorlands&mdash;yet never evaluated local options already listed in its own <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer">June 2026 CFP</a>: <strong>217&ndash;280 empty indoor seats</strong> at 2020-built Ruby Bridges (<span class="inline-code">Table 4.2, p. 14</span>), <strong>23 unrestricted acres beside Bothell schools</strong> (<strong>10 ac</strong> Westhill, <strong>7 ac</strong> Ruby Bridges, <strong>6 ac</strong> Bothell High, <span class="inline-code">Table 4.3, p. 15</span>), and <strong>26 unscheduled district portables</strong>. Skipping every local option shows NSD never tested alternatives before proposing closure.
             </p>
           </div>
 
@@ -1368,12 +1578,12 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
               </div>
               <div>
-                <div class="gap-kicker">Reason #4 &middot; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">CFP pp. 17, 23</a> &amp; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Shelton View Webpage</a></div>
+                <div class="gap-kicker">Reason #4 &middot; <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">CFP pp. 17, 23</a> &amp; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">Shelton View Webpage</a></div>
                 <h3 class="gap-title serif">Zero Written Guarantee + Risk to September 2030 Opening</h3>
               </div>
             </div>
             <p class="gap-copy">
-              <strong>&ldquo;Shelton View&rdquo; appears zero times in the entire <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">91-page Closure Analysis</a></strong>, and <strong>&ldquo;Moorlands&rdquo; appears zero times on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">NSD&rsquo;s Shelton View Relocation webpage</a></strong>&mdash;which states the Board won&rsquo;t even decide Shelton View&rsquo;s relocation until <em>after</em> the March closure vote. Hitching Shelton View&rsquo;s <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">$108M Summer 2028</a> construction start to a contested, legally vulnerable closure (<span class="inline-code">Olympia SD</span> <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Policy 9270</a> court precedent) risks delaying Shelton View&rsquo;s <strong>September 2030</strong> opening.
+              <strong>&ldquo;Shelton View&rdquo; appears zero times in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">91-page Closure Analysis</a></strong>, and <strong>&ldquo;Moorlands&rdquo; appears zero times on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">NSD&rsquo;s Shelton View Relocation webpage</a></strong>&mdash;which states the Board won&rsquo;t even decide Shelton View&rsquo;s relocation until <em>after</em> the March closure vote. Tying Shelton View&rsquo;s <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">$108M ($114.74M bond web) Summer 2028 rebuild</a> to a legally vulnerable closure (<span class="inline-code">Olympia SD</span> <a href="https://www.thejoltnews.com/stories/court-ruling-today-halts-olympia-school-closure-process,14844#:~:text=arbitrary%2C%20capricious%20and%20contrary%20to%20law,was%20enacted." class="source-trigger" data-source-id="ruling-olympia-2024" target="_blank" rel="noopener noreferrer">Policy 9270 court precedent</a>) risks delaying Shelton View&rsquo;s <strong>September 2030</strong> opening.
             </p>
           </div>
 
@@ -1384,12 +1594,12 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
               </div>
               <div>
-                <div class="gap-kicker">Reason #5 &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Analysis pp. 32, 35, 78&ndash;79</a></div>
+                <div class="gap-kicker">Reason #5 &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer">Analysis pp. 32, 35, 78&ndash;79</a></div>
                 <h3 class="gap-title serif">The <span class="inline-code" style="background:rgba(131,5,29,0.1);color:#83051d;">2029</span> Seismic Retrofit Timing Conflict</h3>
               </div>
             </div>
             <p class="gap-copy">
-              Moorlands is the <strong>only</strong> school in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">closure report</a> rated <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">Seismic, High</span></a>, and its <strong>$5.63M</strong> structural retrofit is listed three times as <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><span class="inline-code">Proposed by: 2029</span></a>&mdash;<em>after</em> Shelton View&rsquo;s scheduled <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Fall 2028 move-in</a>, risking either Year 1 inside an un-retrofitted building or active structural construction around displaced students.
+              Moorlands is the <strong>only</strong> school in the closure report rated <span class="inline-code">Seismic, High</span>, and its <strong>$5.63M</strong> structural retrofit is listed three times as <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer"><span class="inline-code">Proposed by: 2029</span></a>&mdash;<em>after</em> Shelton View&rsquo;s scheduled <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">Fall 2028 move-in</a>, risking either Year 1 inside an un-retrofitted building or active structural construction around displaced students.
             </p>
           </div>
 
@@ -1401,7 +1611,7 @@
             <div class="winwin-kicker">Neighbors &amp; Allies Across Bothell &amp; Kenmore &middot; You Didn&rsquo;t Ask for This</div>
             <h2 class="winwin-title serif">A Principled Win-Win: Put Shelton View&rsquo;s Single-Site Plan in Writing &amp; Close Zero Schools</h2>
             <p class="winwin-copy">
-              <strong>You never voted to close another community&rsquo;s school, and you never asked NSD to use Shelton View as an excuse to shut down Moorlands or pit Bothell against Kenmore.</strong> Just as <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link-light">150 parents and 23 staff made clear in NSD&rsquo;s Spring 2026 survey</a>, Shelton View deserves a guaranteed single-site plan in writing, an intact <strong>Canyon Park MS &rarr; Bothell HS</strong> feeder, and <strong>zero schools closed</strong>.
+              <strong>You voted for a safe rebuild&mdash;you never voted to close another community&rsquo;s school, and you never asked NSD to pit Bothell against Kenmore.</strong> Just as <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer">150 parents and 23 staff made clear in NSD&rsquo;s Spring 2026 survey</a>, Shelton View deserves a guaranteed single-site plan in writing, an intact <strong>Canyon Park MS &rarr; Bothell HS</strong> feeder, and <strong>zero schools closed</strong>.
             </p>
           </div>
           <div class="winwin-pill-col">
@@ -1572,7 +1782,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
               <button type="button" class="btn-mini-copy" data-copy-q="sv-q1">Copy Q1</button>
             </div>
             <p id="sv-q1" class="zoom-q-text">
-              In NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Spring 2026 survey (150 Shelton View parents, 23 staff)</a>, families prioritized keeping classmates and feeder patterns together. Why do all three scenarios on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link">NSD&rsquo;s webpage</a> permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, and 5 &mdash; ~88 students) out of Canyon Park MS into Kenmore MS while keeping Bothell High, why was this omitted from <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Closure Analysis p. 3</a>, and will the Board keep Shelton View&rsquo;s Canyon Park MS &rarr; Bothell HS feeder 100% intact?
+              In NSD&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer">Spring 2026 survey (150 Shelton View parents, 23 staff)</a>, families prioritized keeping classmates and feeder patterns together. Why do all three scenarios on <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">NSD&rsquo;s webpage</a> permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, and 5 &mdash; ~88 students) out of Canyon Park MS into Kenmore MS for grades 6&ndash;8 while keeping Bothell High, why was this omitted from <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">Closure Analysis p. 3</a>, and will the Board keep Shelton View&rsquo;s Canyon Park MS &rarr; Bothell HS feeder 100% intact?
             </p>
           </div>
 
@@ -1582,7 +1792,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
               <button type="button" class="btn-mini-copy" data-copy-q="sv-q2">Copy Q2</button>
             </div>
             <p id="sv-q2" class="zoom-q-text">
-              NSD claimed the only choices were splitting Shelton View or closing Moorlands, yet never evaluated a single local option in its own <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">June 2026 CFP</a> (including 217&ndash;280 empty indoor seats at 2020-built Ruby Bridges on <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">Table 4.2, p. 14</a>, 23 unrestricted acres beside Bothell schools on <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">Table 4.3, p. 15</a>, and 26 unscheduled district portables)&mdash;while naming &ldquo;Shelton View&rdquo; zero times in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">91-page Closure Analysis</a>. Will the Board publish Shelton View&rsquo;s funded single-site relocation plan and a transparent evaluation of all Bothell options BEFORE running any closure vote?
+              NSD framed a choice between splitting Shelton View or closing Moorlands without evaluating local options in its own <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer">June 2026 CFP</a> (217&ndash;280 empty indoor seats at 2020-built Ruby Bridges on Table 4.2, p. 14, 23 unrestricted acres beside Bothell schools on Table 4.3, p. 15, and 26 unscheduled district portables)&mdash;while naming &ldquo;Shelton View&rdquo; zero times in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">91-page Closure Analysis</a>. Will the Board publish Shelton View&rsquo;s funded single-site relocation plan and review all Bothell options BEFORE any closure vote?
             </p>
           </div>
 
@@ -1592,7 +1802,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
               <button type="button" class="btn-mini-copy" data-copy-q="sv-q3">Copy Q3</button>
             </div>
             <p id="sv-q3" class="zoom-q-text">
-              &ldquo;Shelton View&rdquo; appears zero times in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">91-page Closure Analysis</a>, while Moorlands is the sole study school rated &ldquo;Seismic, High&rdquo; with its $5.63M retrofit listed three times as <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">&ldquo;Proposed by: 2029&rdquo;</a>&mdash;after Shelton View&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link">Fall 2028 move-in</a>. Will the Board decouple Shelton View&rsquo;s <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link">$108M Summer 2028</a> rebuild from closing any school so a <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link">Policy 9270</a> legal challenge cannot delay our September 2030 opening and students aren&rsquo;t placed into a 2029 seismic conflict?
+              &ldquo;Shelton View&rdquo; appears zero times in the <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">91-page Closure Analysis</a>, while Moorlands is the sole study school rated &ldquo;Seismic, High&rdquo; with its $5.63M retrofit listed three times as <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer">&ldquo;Proposed by: 2029&rdquo;</a>&mdash;after Shelton View&rsquo;s <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">Fall 2028 move-in</a>. Will the Board decouple Shelton View&rsquo;s <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">$108M Summer 2028</a> rebuild from closing any school so a <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=74" class="source-trigger" data-source-id="ca-policy9270-text" target="_blank" rel="noopener noreferrer">Policy 9270</a> legal challenge cannot delay our September 2030 opening and students aren&rsquo;t placed into a 2029 seismic conflict?
             </p>
           </div>
         </div>
@@ -1612,7 +1822,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
         </div>
         <h2 class="p2-title serif">Verify Every Fact &mdash; Exact NSD Citations for Shelton View Families</h2>
         <p class="p2-sub">
-          Every figure in this guide is sourced directly from Northshore&rsquo;s adopted <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link-light">June 2026 Capital Facilities Plan (CFP)</a>, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link-light">November 2026 Policy 9270 Closure Analysis</a>, and official NSD <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link-light">scenario</a> and <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link-light">bond webpages</a>.
+          Every figure in this guide is sourced directly from Northshore&rsquo;s adopted <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">June 2026 Capital Facilities Plan (CFP)</a>, <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">November 2026 Policy 9270 Closure Analysis</a>, and official NSD <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">scenario</a> and <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer">bond webpages</a>.
         </p>
       </header>
 
@@ -1636,9 +1846,9 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
                   Permanently rezones <strong>5 Shelton View pockets</strong> (<strong><span class="inline-code">Shelton View 0N, 0S, 1, 2, 5</span></strong>, <strong>~88 students</strong>) from <strong><span class="inline-code">Canyon Park MS &rarr; Kenmore MS</span></strong> in Fall 2028&mdash;identical in <strong>Scenarios 1, 2 &amp; 3</strong>. Breaks up classmates for grades 6&ndash;8 (moving out of 100%-Bothell-HS Canyon Park MS into split-feeder Kenmore MS before returning to Bothell HS in 9th grade), was omitted from Closure Analysis p. 3, and only occurs if a southern school closes.
                 </td>
                 <td class="cite-mono">
-                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link"><strong>Scenario 1&ndash;3 Webpage:</strong> Middle schools (every scenario)</a> &middot; <a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" target="_blank" rel="noopener" class="doc-link">Oct. 26 Board MS Map</a><br />
-                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq" target="_blank" rel="noopener" class="doc-link"><strong>Hollywood Hill FAQ Q26</strong></a> &amp; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq" target="_blank" rel="noopener" class="doc-link"><strong>Moorlands FAQ</strong></a> (K&ndash;12 codependency)<br />
-                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> p. 3</a>
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer"><strong>Scenario 1&ndash;3 Webpage:</strong> Middle schools (every scenario)</a> &middot; <a href="https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png" class="source-trigger" data-source-id="ms-map-oct26" target="_blank" rel="noopener noreferrer">Oct. 26 Board MS Map</a><br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377" class="source-trigger" data-source-id="hhefaq-q26-ms" target="_blank" rel="noopener noreferrer"><strong>Hollywood Hill FAQ Q26</strong></a> &amp; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20EDAC%20proposals%20depend%20on%20each%20other,unless%20a%20southern%20site%20closes." class="source-trigger" data-source-id="mofaq-codependent" target="_blank" rel="noopener noreferrer"><strong>Moorlands FAQ</strong></a> (K&ndash;12 codependency)<br />
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer"><strong>Analysis:</strong> p. 3</a>
                 </td>
               </tr>
 
@@ -1651,8 +1861,8 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
                   Budgets <strong><span class="inline-code">$0</span></strong> in conversion, operating, or busing funds (with zero route or ride-time modeling) for <strong>~500 zero-walker Bothell students</strong>. Without Moorlands&rsquo; <strong>199 walkers</strong>, families face <strong><span class="inline-code">Poor</span></strong> traffic, an <strong>unguaranteed church drop-off lot</strong>, <strong>no cafeteria</strong>, <strong>no NSD or inclusive playground</strong>, and <strong><span class="inline-code">$18.9M</span></strong> (<span class="inline-code">$13.9M</span> 2025$) in cancelled Moorlands HVAC, lighting, water-heater &amp; security work.
                 </td>
                 <td class="cite-mono">
-                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 21, 30&ndash;32, 34, 36, 77&ndash;79</a><br />
-                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link"><strong>Shelton View Webpage:</strong> Spring 2026 survey (150 parents, 23 staff)</a>
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34" class="source-trigger" data-source-id="ca-moving-costs" target="_blank" rel="noopener noreferrer"><strong>Analysis:</strong> pp. 21, 34</a> &amp; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36" class="source-trigger" data-source-id="ca-moorlands-swing-constraints" target="_blank" rel="noopener noreferrer"><strong>pp. 30&ndash;32, 36, 77&ndash;79</strong></a><br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together." class="source-trigger" data-source-id="sv-web-survey-150" target="_blank" rel="noopener noreferrer"><strong>Shelton View Webpage:</strong> Spring 2026 survey (150 parents, 23 staff)</a>
                 </td>
               </tr>
 
@@ -1665,8 +1875,8 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
                   NSD framed a false binary (<em>split Shelton View or close Moorlands</em>) while evaluating <strong>zero</strong> local alternatives in its own June 2026 CFP&mdash;including <strong><span class="inline-code">217&ndash;280</span> empty indoor seats</strong> at 2020-built Ruby Bridges (<strong><span class="inline-code">395</span></strong> projected vs. <strong><span class="inline-code">612</span></strong> perm. / <strong><span class="inline-code">675</span></strong> design seats), <strong><span class="inline-code">23 unrestricted acres</span></strong> beside Bothell schools (<strong><span class="inline-code">Westhill 10 ac</span></strong>, <strong><span class="inline-code">Ruby Bridges 7 ac</span></strong>, <strong><span class="inline-code">Bothell High 6 ac</span></strong>), and <strong><span class="inline-code">26</span></strong> unscheduled district portables (<strong><span class="inline-code">132</span></strong> owned vs. <strong><span class="inline-code">106</span></strong> scheduled).
                 </td>
                 <td class="cite-mono">
-                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>June 2026 CFP:</strong> Table 4.2 (p. 14) &amp; Table 4.3 (p. 15)</a><br />
-                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener" class="doc-link"><strong>Scenario 1 Webpage:</strong></a> <span class="inline-code">RB4W</span> &amp; Kokanee notes
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15" class="source-trigger" data-source-id="cfp-bothell-options" target="_blank" rel="noopener noreferrer"><strong>June 2026 CFP:</strong> Table 4.2 (p. 14) &amp; Table 4.3 (p. 15)</a><br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer"><strong>Scenario 1 Webpage:</strong></a> <span class="inline-code">RB4W</span> &amp; Kokanee notes
                 </td>
               </tr>
 
@@ -1676,12 +1886,12 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
                   <strong style="color:var(--navy);">Missing Guarantees &amp; 2028&ndash;2030 Rebuild Schedule</strong>
                 </td>
                 <td>
-                  <strong><span class="inline-code">&ldquo;Shelton View&rdquo;</span></strong> is named <strong><span class="inline-code">0</span></strong> times in the 91-page Closure Analysis; <strong><span class="inline-code">&ldquo;Moorlands&rdquo;</span></strong> is named <strong><span class="inline-code">0</span></strong> times on the Shelton View Relocation webpage (relocation deferred until <em>after</em> the March vote). Tying the <strong><span class="inline-code">$108M</span></strong> (CFP) / <strong><span class="inline-code">$100M</span></strong> (web) rebuild (<strong><span class="inline-code">Summer 2028 &ndash; Sept. 2030</span></strong>, <strong><span class="inline-code">530&ndash;550</span></strong> seats) to a premature closure vote exposes Shelton View to Policy 9270 / <strong><span class="inline-code">RCW 28A.645.010</span></strong> court delay risk.
+                  <strong><span class="inline-code">&ldquo;Shelton View&rdquo;</span></strong> is named <strong><span class="inline-code">0</span></strong> times in the 91-page Closure Analysis; <strong><span class="inline-code">&ldquo;Moorlands&rdquo;</span></strong> is named <strong><span class="inline-code">0</span></strong> times on the Shelton View Relocation webpage (relocation deferred until <em>after</em> the March vote). Tying the <strong><span class="inline-code">$108M</span></strong> (CFP) / <strong><span class="inline-code">$114.74M</span></strong> (bond web) rebuild (<strong><span class="inline-code">Summer 2028 &ndash; Sept. 2030</span></strong>, <strong><span class="inline-code">530&ndash;550</span></strong> seats) to a premature closure vote exposes Shelton View to Policy 9270 / <strong><span class="inline-code">RCW 28A.645.010</span></strong> court delay risk.
                 </td>
                 <td class="cite-mono">
-                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener" class="doc-link"><strong>June 2026 CFP:</strong> pp. 17, 19, 23</a><br />
-                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener" class="doc-link"><strong>Shelton View Webpage</strong></a>, <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener" class="doc-link"><strong>2026 Bond Webpage</strong></a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Bond Resolution</strong></a><br />
-                  <strong>RCW 28A.645.010:</strong> <em>Olympia SD</em> ruling (Mar. 8, 2024)
+                  <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer"><strong>June 2026 CFP:</strong> pp. 17, 19, 23</a><br />
+                  <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer"><strong>Shelton View Webpage</strong></a>, <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer"><strong>2026 Bond Webpage</strong></a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4" class="source-trigger" data-source-id="bond-res-scope" target="_blank" rel="noopener noreferrer"><strong>Bond Resolution</strong></a><br />
+                  <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=28A.645.010#:~:text=Any%20person%2C%20or%20persons,is%20situated" class="source-trigger" data-source-id="rcw-28a-645-010" target="_blank" rel="noopener noreferrer"><strong>RCW 28A.645.010:</strong></a> <a href="https://www.thejoltnews.com/stories/court-ruling-today-halts-olympia-school-closure-process,14844#:~:text=arbitrary%2C%20capricious%20and%20contrary%20to%20law,was%20enacted." class="source-trigger" data-source-id="ruling-olympia-2024" target="_blank" rel="noopener noreferrer"><em>Olympia SD</em> ruling (Mar. 8, 2024)</a>
                 </td>
               </tr>
 
@@ -1694,7 +1904,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
                   Moorlands is the <strong>sole study site</strong> rated <strong><span class="inline-code">Seismic, High</span></strong> (<strong><span class="inline-code">$5,634,161</span></strong> 2026-bond structural retrofit), listed <strong>three times</strong> in the report as <strong><span class="inline-code">Proposed by: 2029</span></strong> despite Shelton View&rsquo;s scheduled <strong><span class="inline-code">Fall 2028</span></strong> relocation start&mdash;risking un-retrofitted Year 1 occupancy or active structural construction around students.
                 </td>
                 <td class="cite-mono">
-                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener" class="doc-link"><strong>Analysis:</strong> pp. 32, 35, 78&ndash;79</a>
+                  <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78" class="source-trigger" data-source-id="ca-moorlands-seismic-2029" target="_blank" rel="noopener noreferrer"><strong>Analysis:</strong> pp. 32, 35, 78&ndash;79</a>
                 </td>
               </tr>
             </tbody>
@@ -1720,7 +1930,7 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
 
       <footer class="p2-footer">
         <div>
-          <strong style="color:#ffffff;">Primary Sources:</strong> <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf" target="_blank" rel="noopener">June 2026 CFP (PDF)</a> &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf" target="_blank" rel="noopener">Nov. 2026 Policy 9270 Analysis (PDF)</a> &middot; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" target="_blank" rel="noopener">Scenario 1&ndash;3 Webpage</a> &middot; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view" target="_blank" rel="noopener">Shelton View Webpage</a> &middot; <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond" target="_blank" rel="noopener">2026 Bond Webpage</a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf" target="_blank" rel="noopener">Bond Resolution (PDF)</a>.
+          <strong style="color:#ffffff;">Primary Sources:</strong> <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17" class="source-trigger" data-source-id="cfp-sv-sept2030" target="_blank" rel="noopener noreferrer">June 2026 CFP (PDF)</a> &middot; <a href="https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3" class="source-trigger" data-source-id="ca-p3-omits-ms" target="_blank" rel="noopener noreferrer">Nov. 2026 Policy 9270 Analysis (PDF)</a> &middot; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568" class="source-trigger" data-source-id="scen1-ms-split" target="_blank" rel="noopener noreferrer">Scenario 1&ndash;3 Webpage</a> &middot; <a href="https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028." class="source-trigger" data-source-id="sv-web-no-plan-march" target="_blank" rel="noopener noreferrer">Shelton View Webpage</a> &middot; <a href="https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822" class="source-trigger" data-source-id="bond-web-shelton-view" target="_blank" rel="noopener noreferrer">2026 Bond Webpage</a> &amp; <a href="https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4" class="source-trigger" data-source-id="bond-res-scope" target="_blank" rel="noopener noreferrer">Bond Resolution (PDF)</a>.
         </div>
         <div>
           Email: <a href="mailto:schoolboard@nsd.org?subject=Keep%20Canyon%20Park%20MS%20Intact%20%26%20Publish%20Shelton%20View%E2%80%99s%20Written%20Relocation%20Plan%20Before%20Any%20Vote">schoolboard@nsd.org</a> &middot; <strong style="color:#f6c4ce;">punzki.github.io/save-moorlands/shelton-view.html</strong>
@@ -1800,26 +2010,29 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
       var resetBtn = document.getElementById('sv-reset-btn');
 
       function copySafe(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          return navigator.clipboard.writeText(text);
+        function fallbackCopy() {
+          return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              resolve();
+            } catch (e) {
+              document.body.removeChild(ta);
+              reject(e);
+            }
+          });
         }
-        return new Promise(function (resolve, reject) {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          try {
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            resolve();
-          } catch (e) {
-            document.body.removeChild(ta);
-            reject(e);
-          }
-        });
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(fallbackCopy);
+        }
+        return fallbackCopy();
       }
 
       function syncLinks() {
@@ -1997,6 +2210,162 @@ https://punzki.github.io/save-moorlands/shelton-view.html</div>
 
       buildDraft();
     })();
+  </script>
+
+  <!-- Concept 1 Archival Source-Quote Popover -->
+  <div id="source-popover-backdrop" class="source-popover-backdrop no-print" aria-hidden="true" hidden></div>
+  <div id="source-popover" class="source-popover no-print" role="dialog" aria-modal="false" aria-labelledby="sp-title" tabindex="-1" hidden>
+    <div class="sp-header">
+      <div>
+        <div id="sp-meta" class="sp-meta"></div>
+        <div id="sp-title" class="sp-title"></div>
+      </div>
+      <button type="button" class="sp-close" aria-label="Close source quote">&times;</button>
+    </div>
+    <div class="sp-body">
+      <blockquote id="sp-quote" class="sp-quote"></blockquote>
+      <div id="sp-context" class="sp-context" hidden></div>
+    </div>
+    <div class="sp-footer">
+      <a id="sp-link" class="sp-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="sp-link-label">Open exact source</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+  window.SAVE_MOORLANDS_SOURCES = {"scen1-ms-split":{"catalogId":"Q-SCEN1-MS-SPLIT","docTitle":"NSD Scenario 1 & K–12 Boundaries Webpage","docDate":"Fall 2026","locationLabel":"Middle Schools (Every Scenario) Tab","quote":"Elementary boundaries inform middle and high school student assignments. As a result EDAC reviewed secondary school data and made recommendations to balance student enrollment. A few neighborhoods would move into new schools. About 88 students will move from Canyon Park to Kenmore Middle, and about 82 students will move from Skyview to Canyon Park. About 170 middle school students would change schools.\nTable: \"Shelton View 0N | Canyon Park → Kenmore | 20; Shelton View 0S | Canyon Park → Kenmore | 23; Shelton View 1 | Canyon Park → Kenmore | 0; Shelton View 2 | Canyon Park → Kenmore | 15; Shelton View 5 | Canyon Park → Kenmore | 30; Crystal Springs 3 | Skyview → Canyon Park | 82; Total | 170\"","context":"Shows all three EDAC scenarios permanently rezone five Shelton View pockets (SV 0N, 0S, 1, 2, 5 — ~88 projected 2028 students) from Canyon Park MS to Kenmore MS for grades 6–8, while all 10 Shelton View pockets remain at Bothell High School.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/scenario-1#fs-panel-194568","linkLabel":"View Middle Schools tab on NSD Scenario 1 Webpage","sourceType":"webpage"},"ms-map-oct26":{"catalogId":"Q-MS-MAP-PNG","docTitle":"Board Presentation: Middle School Rebalancing Map","docDate":"October 26, 2026","locationLabel":"Middle School Rebalancing Map","quote":"Table: SV0N: Canyon Park → Kenmore MS (20) | SV0S: Canyon Park → Kenmore MS (23) | SV1: Canyon Park → Kenmore MS (0) | SV2: Canyon Park → Kenmore MS (15) | SV5: Canyon Park → Kenmore MS (30) | CS3: Skyview → Canyon Park (82)\nCapacity Table: Canyon Park: Design Capacity 1,118 | 2028: 885 | 2029: 888 | 2030: 856 · Kenmore: Design Capacity 965 | 2028: 826 | 2029: 810 | 2030: 812","context":"Shows the official Board map shifting the 5 Shelton View pockets (~88 students) from Canyon Park MS to Kenmore MS for grades 6–8 while all 10 Shelton View pockets remain in Bothell High School's attendance area.","url":"https://resources.finalsite.net/images/v1793163256/nsdorg/dzttptevhkp2rp0ekzg2/Boardppt26Oct2026_vFinal_presentation-MS-rebalancing.png","linkLabel":"View Oct. 26 Board middle school rebalancing map (PNG)","sourceType":"image"},"ca-p3-omits-ms":{"catalogId":"Q-CA-P3-OMITS-MS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Introduction · Page 3","quote":"This report covers elementary schools only. The district is also reviewing middle and high school boundaries, but no middle or high school would close. Board Policy 9270 governs school closures, so those boundary changes are not part of this analysis.","context":"Confirms the 91-page Policy 9270 Closure Analysis covers elementary schools only, excludes middle and high school boundary changes, and contains zero mentions of Shelton View.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=3","linkLabel":"Read Introduction (p. 3) in Policy 9270 Analysis PDF","sourceType":"pdf"},"mofaq-codependent":{"catalogId":"Q-MOFAQ-CODEPENDENT","docTitle":"NSD Moorlands FAQ","docDate":"November 2026","locationLabel":"Boundary Codependency Response","quote":"Splitting Shelton View for two years is a valid alternative to evaluate, however the entire rest of the boundary adjustments would no longer be able to happen. The boundary adjustments are codependent on Shelton View not using seats at other schools.\nThe EDAC proposals depend on each other, and the other K-12 boundary changes do not work unless a southern site closes. Using Moorlands as an interim site is part of the plan.","context":"Shows NSD's Moorlands FAQ states that the broader K–12 boundary shifts depend on closing a southern elementary school.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/mo-faq#:~:text=The%20EDAC%20proposals%20depend%20on%20each%20other,unless%20a%20southern%20site%20closes.","linkLabel":"Read boundary codependency response on NSD Moorlands FAQ","sourceType":"webpage"},"hhefaq-q26-ms":{"catalogId":"Q-HHEFAQ-Q26-MS","docTitle":"NSD Hollywood Hill FAQ","docDate":"November 2026","locationLabel":"Q26 · Middle School Boundaries","quote":"Response : The east-side elementary scenarios do not change middle school boundaries. Middle school assignment is based on a student's home address, not on the elementary school attended. The only proposed middle school changes move some Shelton View-area pockets to Kenmore Middle School and a Crystal Springs pocket to Canyon Park), and they are the same in all three scenarios.","context":"Confirms that eastside elementary scenarios do not change middle school boundaries and the Shelton View to Kenmore MS shift is identical across all three scenarios.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/hhe-faq#fs-panel-195377","linkLabel":"Read Q26 on NSD Hollywood Hill FAQ","sourceType":"webpage"},"sv-web-survey-150":{"catalogId":"Q-SV-SURVEY-150","docTitle":"NSD Shelton View Temporary Relocation Plan","docDate":"Fall 2026","locationLabel":"Spring 2026 Survey Summary","quote":"Northshore’s Communications and Engagement Department distributed a survey to families and staff to gather community voice about this process in Spring 2026. The survey was completed by 150 parents or guardians and 23 staff members. [...] On average, both groups reported opposition to a multi-site model with staff reporting stronger opposition than families. [...] However, a rank-ordering exercise showed how strongly families wanted their students to be kept with classmates. Families and staff supported keeping travel time to the new school reasonable. Written comments from families indicated the importance of keeping student groups together. Some responses indicated a desire to keep grade levels or students in the same feeder patterns together.","context":"Summarizes the Spring 2026 survey of 150 Shelton View parents and 23 staff, highlighting priorities to keep classmates and feeder patterns together and keep travel time reasonable.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=The%20survey%20was%20completed%20by%20150%20parents,feeder%20patterns%20together.","linkLabel":"Read Spring 2026 survey summary on NSD Shelton View Webpage","sourceType":"webpage"},"sv-web-no-plan-march":{"catalogId":"Q-SV-NO-PLAN-MARCH","docTitle":"NSD Shelton View Temporary Relocation Plan","docDate":"Fall 2026","locationLabel":"Relocation Overview & Timeline","quote":"Overview: \"Once decisions have been made by the Board to address imbalanced enrollment districtwide, guidance will be provided by the Board on the relocation of Shelton View. Any approved changes will take place Fall 2028.\"\nMarch 2027: \"School Board votes on potential school changes to address imbalanced enrollment districtwide. After making these decisions, guidance will be provided by the Board on the relocation of Shelton View.\"\nFall 2028 – Spring 2030: \"Shelton View students and staff temporarily relocated for 2 years.\"","context":"Shows Shelton View has no written relocation guarantee yet (with Moorlands mentioned 0 times on the page) because the Board plans to issue relocation guidance only after the March vote.","url":"https://www.nsd.org/our-district/who-we-are/enrollment-boundaries/shelton-view#:~:text=Once%20decisions%20have%20been%20made%20by%20the%20Board,take%20place%20Fall%202028.","linkLabel":"Read relocation overview on NSD Shelton View Webpage","sourceType":"webpage"},"cfp-sv-sept2030":{"catalogId":"Q-CFP-SV-SEPT2030","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Section 5 · Page 17","quote":"Shelton View Elementary School Replacement Project scope includes the demolition and full replacement of the existing elementary school. [...] The new elementary school will be designed to accommodate a capacity of 530 students. Construction will begin in the summer of 2028, with occupancy scheduled for September 2030. The capacity of the site will increase by approximately 163 students.","context":"Confirms Shelton View's replacement project is scheduled to begin construction in Summer 2028 and open for 530 students in September 2030.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=17","linkLabel":"Read Shelton View replacement plan (p. 17) in NSD CFP PDF","sourceType":"pdf"},"bond-web-shelton-view":{"catalogId":"Q-BOND-SV-114M","docTitle":"NSD Capital Projects Bond Webpage","docDate":"February 2026","locationLabel":"Shelton View Tab","quote":"The February 10, 2026 bond would benefit Shelton View by funding a $114.74 million project that would replace our school buildings. Since space is limited on our campus, the site will not accommodate constructing new facilities while students are on site. [...] During construction, all students and staff would move to other Northshore elementary schools.","context":"Shows NSD's February 2026 bond overview for Shelton View's $114.74M rebuild never stated that another neighborhood school would need to close.","url":"https://www.nsd.org/our-district/overview/bond-levies/capital-projects-bond#fs-panel-181822","linkLabel":"View Shelton View tab on NSD Bond Webpage","sourceType":"webpage"},"cfp-bothell-options":{"catalogId":"Q-CFP-BOTHELL-OPTIONS","docTitle":"2026–2032 Capital Facilities Plan","docDate":"June 22, 2026","locationLabel":"Tables 4.2–4.3 & Portables · Pages 14–15","quote":"CFP p. 14 (Table 4.2): \"Ruby Bridges | Permanent: 612 | Portable: 0 | Portable %: 0% | Total: 612\"\nScenario 1: \"Ruby Bridges | Design capacity: 675 | 2028: 395 | 2029: 417 | 2030: 410\"\nCFP p. 15 (Portable Classrooms): \"Of the 132 portable classrooms the District owns, 106 are currently scheduled for classroom instruction and education support programs.\"\nCFP p. 15 (Table 4.3): \"2 undeveloped parcels adjacent to Westhill Elementary: 10 [acres] | 4 undeveloped parcels adjacent to Bothell High: 6 [acres] | 1 undeveloped parcel adjacent to Ruby Bridges Elementary: 7 [acres]\"","context":"Shows NSD's June 2026 CFP lists 217–280 open seats at Ruby Bridges, 23 unrestricted Bothell-area acres, and 26 unscheduled district portables that have not yet been evaluated as local alternatives.","url":"https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=15","linkLabel":"Read Table 4.3 & portables (p. 15) in NSD CFP PDF","sourceType":"pdf"},"ca-moorlands-seismic-2029":{"catalogId":"Q-CA-MO-SEISMIC-2029","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E, G & Appendix C · Pages 32, 35 & 78–79","quote":"p. 32: \"Seismic upgrades | Est. cost (2025 $): $5,634,161 | Proposed by: 2029 | If closed or repurposed: Proceeds | Funding: 2026 bond\"\np. 35: \"Seismic: upgrades estimated at $5.6 million, proposed by 2029.\"\np. 78 (Item #5): \"Seismic upgrades | $5,634,161 | Proposed by: 2029 | Escalated cost: $5,634,161 | Proceeds | 2026 bond (funded) | Proceeds if closed or repurposed within four years because of higher need and potential use as a swing site.\"\np. 79 (2026 bond projects, Item #2): \"Seismic, High | Seismic retrofits to existing buildings to increase life safety | $5,634,161 | Seismic upgrades\"","context":"Documents that Moorlands is the only study school rated Seismic, High, with its $5.63M life-safety retrofit listed across pages 32, 35, and 78 as proposed by 2029—after Fall 2028.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=78","linkLabel":"Read Moorlands seismic schedule (p. 78) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moving-costs":{"catalogId":"Q-CA-MOVING-COSTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Item F · Pages 21 & 34","quote":"p. 21: \"These one-time costs are paid from the Capital Projects Fund and do not reduce the General Fund savings. [...] Reopening or conversion cost for a future use of a closed building is not part of the closure cost.\"\np. 34: \"Total (Capital Projects Fund) | Staff: 50 | Cost: $134,832\"\np. 34: \"Operating costs during repurposing would be estimated with the construction schedule.\"","context":"Shows $134,832 in Moorlands moving costs is charged to Capital Projects rather than General Fund savings, while swing-site operating and busing costs are not yet estimated.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=34","linkLabel":"Read Item F moving costs (p. 34) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ca-moorlands-swing-constraints":{"catalogId":"Q-CA-MO-SWING-CONSTRAINTS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Items E & H · Pages 31–32 & 35–36","quote":"p. 31: \"Traffic flow: Poor | Cafeteria: No\"\np. 36: \"Site constraints. The 7-acre campus has limited parking and relies on a neighboring church for parent drop-off. The playground and athletic field are not owned by the district, which would affect any use that needs outdoor space.\"\np. 35 (Capital costs avoided): \"Closing or repurposing Moorlands avoids about $18.9 million (escalated) in capital work that would otherwise be needed to keep it in service as a school (Item E).\"","context":"Documents that Moorlands has poor traffic flow, no cafeteria, and no district-owned playground, relies on a neighboring church lot for drop-off, and avoids $18.9M in upgrades (HVAC, lighting, water heaters, security) even if repurposed.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=36","linkLabel":"Read Item H site constraints (p. 36) in Policy 9270 Analysis PDF","sourceType":"pdf"},"ruling-olympia-2024":{"catalogId":"Q-OLY-RULING-2024","docTitle":"Thurston County Superior Court Ruling (Olympia SD)","docDate":"March 8, 2024","locationLabel":"Judge Anne Egeler Oral Ruling","quote":"“The board's December 14, 2023 decision to open a 90-day public comment period for closing Madison and/or McKenny was arbitrary, capricious and contrary to law,” [...] “The injury at issue is the lack of notice and lack of a meaningful opportunity for citizen involvement before the school board makes the final decision,” [...] “In the absence of a written analysis. The public cannot understand or evaluate the proposal or provide meaningful comment at the hearings because the December 14, 2023 vote did not comply with the policy or the statute under which it was enacted.”","context":"Documents the March 8, 2024 Thurston County Superior Court ruling halting a 90-day closure period under WSSDA Policy 6883 and RCW 28A.335.020 when the written analysis was incomplete.","url":"https://www.thejoltnews.com/stories/court-ruling-today-halts-olympia-school-closure-process,14844#:~:text=arbitrary%2C%20capricious%20and%20contrary%20to%20law,was%20enacted.","linkLabel":"Read March 8, 2024 Olympia ruling report in The JOLT News","sourceType":"ruling"},"bond-res-scope":{"catalogId":"Q-BONDRES-SCOPE","docTitle":"Official Bond Resolution (Feb. 2026 Bond)","docDate":"October 27, 2025","locationLabel":"Section 2 · Printed pp. 2–3 (PDF p. 4)","quote":"Section 2. Capital Improvements. If voters approve the Bond Proposition as provided for herein, the District shall use proceeds of the Bonds, together with other funds lawfully available for such purposes, to renovate, upgrade and construct the following capital improvements to District facilities (collectively, the “Improvements”):\n• Add capacity by reducing portable classrooms;\n• Improve seismic safety of school buildings in the District;\n• Planning and construction of an addition and renovation at Kokanee Elementary School;\n• Planning and construction of a complete replacement of Shelton View Elementary;\n• Planning the second phase of replacement and construction at Leota Middle School and at Inglemoor High School;\n• Make capital building improvements throughout the District;\n• Make safety upgrades throughout the District;\n• Make improvements to District playfields, tracks, tennis courts and athletic fields; and\n• Installation of inclusive playgrounds at various elementary schools.","context":"Shows the bond's resolution named four major capital projects and described all other school upgrades generically across the district, without listing Moorlands, Cottage Lake, Sunrise, or Hollywood Hill by name.","url":"https://resources.finalsite.net/images/v1762280084/nsdorg/s68nwywjrkfybh1hnolu/Resolution-No-912-General-Obligations-Bonds.pdf#page=4","linkLabel":"Read Section 2 (PDF p. 4) in the bond's resolution PDF","sourceType":"pdf"},"ca-policy9270-text":{"catalogId":"Q-CA-POLICY9270-TEXT","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Appendix B · Board Policy 9270 · Page 74","quote":"Except for the aforementioned circumstances giving rise to an emergency, prior to the closure of a school facility, the board shall have prepared a written summary and analysis that considers the following issues: A. Projected or actual enrollment declines over an extended period of time; B. How changing educational needs have affected the proposed closure; C. The effect that the disposition or retirement shall have on other facilities and on the district’s educational program offering; D. Student and staff displacement, including transportation costs to new facilities and staff reassignment; E. Building condition; F. Financial considerations in terms of such factors as staff costs, operating and maintenance cost, the potential revenue from sale or lease of property, the cost of closure and transferring operations elsewhere; G. Safety, health and fire regulations; and H. Whether or not the facility may effectively be used for other purposes. During a ninety-day period following the development of a written analysis, the board shall conduct one or more hearings to receive testimony on any issues related to the closure of the school facility in question. [...] The final determination of whether a school facility shall be closed or remain open shall be made by the board, which decision shall be made not sooner than 90 days after the written summary and analysis has been prepared and made available to the public at the district’s Support Services office and at the affected school. Cross reference: WSSDA Policy No. 6883, Closure of Facilities. Legal references: RCW 28A.150.290(2), RCW 28A.320.010, RCW 28A.335.020.","context":"Sets out Board Policy 9270 (cross-referenced to WSSDA Policy 6883 and RCW 28A.335.020), requiring a completed written analysis of Items A–H before the 90-day public hearing period runs.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=74","linkLabel":"Read Board Policy 9270 (p. 74) in Policy 9270 Analysis PDF","sourceType":"pdf"},"rcw-28a-645-010":{"catalogId":"Q-RCW-645-010","docTitle":"Washington State Law — RCW 28A.645.010","docDate":"Current WA Statute","locationLabel":"RCW 28A.645.010(1) · Board Appeals","quote":"(1) Any person, or persons, either severally or collectively, aggrieved by any decision or order of any school official or board, within thirty days after the rendition of such decision or order, or of the failure to act upon the same when properly presented, may appeal the same to the superior court of the county in which the school district or part thereof is situated...","context":"Sets out Washington's 30-day Superior Court appeal process allowing aggrieved families or residents to seek judicial review of a school board closure decision.","url":"https://app.leg.wa.gov/RCW/default.aspx?cite=28A.645.010#:~:text=Any%20person%2C%20or%20persons,is%20situated","linkLabel":"Read RCW 28A.645.010 on WA Legislature site","sourceType":"statute"},"ca-walkers-bus-seats":{"catalogId":"Q-CA-WALKERS-BUSSEATS","docTitle":"Policy 9270 Elementary School Closure Analysis","docDate":"November 20, 2026","locationLabel":"Moorlands Item D · Pages 30–31","quote":"p. 30: \"The Moorlands move lowers annual bus cost by $13,502 and shortens typical rides, while 199 students who walk to Moorlands today would ride a bus to Arrowhead.\"\np. 31: \"Arrowhead | Longest ride, morning (min): 26 → 30 | Longest ride, afternoon (min): 32 → 38 | Routes (AM / PM): 2 → 4 / 2 → 4\"\np. 31: \"The new Arrowhead routes carry 148 students in the morning and 159 in the afternoon, not all 199 walkers. If more walkers ride, a fifth Arrowhead route would add about $4,000–$6,000 a year.\"","context":"Shows 199 Moorlands walkers would shift to buses while Arrowhead's routes double from 2 to 4 and seat 148 morning and 159 afternoon riders, leaving 40 to 51 walkers beyond initial bus capacity.","url":"https://resources.finalsite.net/images/v1795481209/nsdorg/wawdz3hv22dfh3y2ivxb/NSD_Policy_9270_Closure_Analysis_v3_1.pdf#page=31","linkLabel":"Read Item D transportation (p. 31) in Policy 9270 Analysis PDF","sourceType":"pdf"}};
+  (function () {
+    'use strict';
+    /* Concept 1 Archival Source-Quote Popover */
+    var SOURCES = window.SAVE_MOORLANDS_SOURCES || {};
+    var popover = document.getElementById('source-popover');
+    var backdrop = document.getElementById('source-popover-backdrop');
+    if (!popover || !backdrop) return;
+
+    var titleEl = document.getElementById('sp-title');
+    var metaEl = document.getElementById('sp-meta');
+    var quoteEl = document.getElementById('sp-quote');
+    var contextEl = document.getElementById('sp-context');
+    var linkEl = document.getElementById('sp-link');
+    var linkLabelEl = document.getElementById('sp-link-label');
+    var spBodyEl = popover.querySelector('.sp-body');
+    var closeBtn = popover.querySelector('.sp-close');
+    var activeTrigger = null;
+    var rafId = null;
+
+    function positionPopover(trigger) {
+      if (!trigger) return;
+      if (window.innerWidth < 700) {
+        popover.style.top = ''; popover.style.left = ''; popover.style.right = ''; popover.style.bottom = '';
+        popover.setAttribute('aria-modal', 'true');
+        backdrop.hidden = false; popover.hidden = false; popover.style.visibility = '';
+        return;
+      }
+      backdrop.hidden = true;
+      popover.setAttribute('aria-modal', 'false');
+      popover.style.right = ''; popover.style.bottom = ''; popover.style.top = '0px'; popover.style.left = '0px';
+      popover.hidden = false; popover.style.visibility = 'hidden';
+
+      var popRect = popover.getBoundingClientRect();
+      var trigRect = trigger.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      var vh = window.innerHeight;
+      var GAP = 10, MARGIN = 12;
+
+      var maxLeft = Math.max(MARGIN, vw - popRect.width - MARGIN);
+      var left = trigRect.left + (trigRect.width / 2) - (popRect.width / 2);
+      popover.style.left = Math.round(Math.max(MARGIN, Math.min(left, maxLeft))) + 'px';
+
+      popRect = popover.getBoundingClientRect();
+      var maxTop = Math.max(MARGIN, vh - popRect.height - MARGIN);
+      var top;
+      if (trigRect.bottom >= MARGIN && vh - trigRect.bottom >= popRect.height + GAP + MARGIN) top = trigRect.bottom + GAP;
+      else if (trigRect.top <= vh - MARGIN && trigRect.top >= popRect.height + GAP + MARGIN) top = trigRect.top - popRect.height - GAP;
+      else top = (vh - trigRect.bottom >= trigRect.top) ? trigRect.bottom + GAP : trigRect.top - popRect.height - GAP;
+      popover.style.top = Math.round(Math.max(MARGIN, Math.min(top, maxTop))) + 'px';
+      popover.style.visibility = '';
+    }
+
+    function closePopover(restoreFocus) {
+      if (popover.hidden) return;
+      popover.hidden = true; popover.style.visibility = ''; backdrop.hidden = true;
+      var prev = activeTrigger; activeTrigger = null;
+      if (prev) prev.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && prev) prev.focus({ preventScroll: true });
+    }
+
+    function openPopover(trigger) {
+      var id = trigger.getAttribute('data-source-id');
+      if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+      var src = SOURCES[id];
+      if (activeTrigger && activeTrigger !== trigger) activeTrigger.setAttribute('aria-expanded', 'false');
+      titleEl.textContent = src.docTitle || '';
+      metaEl.textContent = [src.docDate, src.locationLabel].filter(Boolean).join(' · ');
+      quoteEl.textContent = src.quote || '';
+      if (src.context && src.context.trim()) { contextEl.textContent = src.context.trim(); contextEl.hidden = false; }
+      else { contextEl.textContent = ''; contextEl.hidden = true; }
+      linkEl.href = src.url || '#';
+      linkLabelEl.textContent = src.linkLabel || 'Open exact source';
+      activeTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      positionPopover(trigger);
+      if (spBodyEl) spBodyEl.scrollTop = 0;
+      popover.scrollTop = 0;
+      popover.focus({ preventScroll: true });
+    }
+
+    var triggers = document.querySelectorAll('.source-trigger[data-source-id]');
+    for (var j = 0; j < triggers.length; j++) {
+      (function (trigger) {
+        var id = trigger.getAttribute('data-source-id');
+        if (!id || !Object.prototype.hasOwnProperty.call(SOURCES, id)) return;
+        trigger.setAttribute('role', 'button');
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-controls', 'source-popover');
+        trigger.addEventListener('click', function (e) {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault(); e.stopPropagation();
+          if (activeTrigger === trigger && !popover.hidden) closePopover(true);
+          else openPopover(trigger);
+        });
+      })(triggers[j]);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { closePopover(true); });
+    backdrop.addEventListener('click', function () { closePopover(true); });
+    document.addEventListener('click', function (e) {
+      if (popover.hidden) return;
+      if (popover.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+      closePopover(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!popover.hidden && e.key === 'Escape') { e.preventDefault(); closePopover(true); }
+    });
+    function scheduleReposition(fromScroll) {
+      if (!activeTrigger || popover.hidden || rafId !== null) return;
+      rafId = window.requestAnimationFrame(function () {
+        rafId = null;
+        if (!activeTrigger || popover.hidden) return;
+        if (fromScroll && window.innerWidth >= 700) {
+          var r = activeTrigger.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) { closePopover(false); return; }
+        }
+        positionPopover(activeTrigger);
+      });
+    }
+    window.addEventListener('scroll', function () { scheduleReposition(true); }, { passive: true });
+    window.addEventListener('resize', function () { scheduleReposition(false); }, { passive: true });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { if (activeTrigger && !popover.hidden && window.innerWidth >= 700) positionPopover(activeTrigger); });
+      ro.observe(popover);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (activeTrigger && !popover.hidden) positionPopover(activeTrigger); });
+    }
+  })();
   </script>
 </body>
 </html>
