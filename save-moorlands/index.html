@@ -48,8 +48,13 @@
     .main { padding: 32px 20px 48px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: 1fr;
       gap: 20px;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     .card {
       background: #fff;
@@ -145,7 +150,7 @@
         <article class="card">
           <div class="kicker">Tool 1 · 2-Page Overview &amp; Scorecard</div>
           <h2 class="serif">5 Reasons to Keep Moorlands Open</h2>
-          <p>Start here for a quick, plain-English summary of the Feb. 2026 bond bait-and-switch, Arrowhead capacity math, walkability, and a full Moorlands vs. Arrowhead scorecard.</p>
+          <p>Start here for a quick, plain-English summary of the Feb. 2026 bond bait-and-switch, Arrowhead capacity math, walkability, fragile savings &amp; unpriced Shelton View busing, and a full Moorlands vs. Arrowhead scorecard.</p>
           <ul class="bullets">
             <li>Plain-English front page + verified NSD page citations on Page 2</li>
             <li>Ready to share with neighbors or print front-and-back</li>
@@ -160,7 +165,7 @@
         <article class="card featured">
           <div class="kicker">Tool 2 · 9 Causes + Live Email Builder</div>
           <h2 class="serif">Pick Your Cause &amp; Draft Your Email</h2>
-          <p>Browse all 9 issues—from Special Ed rooms and Kenmore traffic to Shelton View busing and Policy 9270—check 1–2 points you care about, and generate a personal email in 60 seconds.</p>
+          <p>Browse all 9 issues—from Arrowhead overcrowding &amp; aging portables, Kenmore traffic, and fragile Shelton View busing math to the 2030 bond double standard—check 1–2 points you care about, and generate a personal email in 60 seconds.</p>
           <ul class="bullets">
             <li>1-click <strong>Copy Starter</strong> quotes &amp; category filters</li>
             <li>Built-in <strong>Email Draft Builder</strong> (Email App, Gmail, or Copy)</li>
@@ -183,6 +188,21 @@
           <div class="actions">
             <a href="reach-the-board.html" class="btn-primary btn-navy">Open Director Guide &amp; Emailer &rarr;</a>
             <a href="pdfs/Handout_3_How_to_Appeal_to_the_Board.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 3-Page Print PDF</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card featured">
+          <div class="kicker">Track 4 · Cross-School Tactical Track · All 4 Schools</div>
+          <h2 class="serif">Stop the Premature 90-Day Clock</h2>
+          <p>See how Moorlands, Sunrise, Cottage Lake, and Hollywood Hill families can use the 2024 <em>Olympia</em> court precedent to stop a rushed March vote—forcing missing Jan./Feb. data into the open and keeping Board incumbents accountable into <strong>May 3–7 candidate filing</strong>.</p>
+          <ul class="bullets">
+            <li>Cross-school <strong>Email Builder</strong> (works for all 4 targeted schools)</li>
+            <li>1-click <strong>Group-Chat Message</strong> &amp; Dec. 1–3 Zoom Q&amp;A prompts</li>
+          </ul>
+          <div class="actions">
+            <a href="stop-the-clock.html" class="btn-primary">Open Track 4 Toolkit &rarr;</a>
+            <a href="pdfs/Handout_4_Stop_the_90_Day_Clock.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 2-Page Print PDF</a>
           </div>
         </article>
       </div>
