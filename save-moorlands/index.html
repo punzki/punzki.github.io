@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Save Moorlands Elementary — Parent Action &amp; Email Toolkit</title>
+  <meta name="description" content="Everything you need to speak up for Moorlands Elementary in 60 seconds—plain-English facts, personal email builders, and printable handouts backed by Northshore's own numbers." />
   <style>
     :root {
       --navy: #10244a;
@@ -32,7 +33,7 @@
       border-top: 6px solid var(--burgundy);
       border-bottom: 4px solid var(--burgundy);
       color: #fff;
-      padding: 40px 20px 44px;
+      padding: 34px 20px 36px;
     }
     .container { max-width: 1060px; margin: 0 auto; }
     .pill-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
@@ -43,9 +44,137 @@
       letter-spacing: 0.08em; text-transform: uppercase;
     }
     .badge-vote { background: var(--burgundy); border-color: rgba(255,255,255,0.25); }
-    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.12; margin: 0 0 12px; }
-    .subtitle { font-size: 16px; line-height: 1.55; color: #dce4f2; max-width: 760px; margin: 0; }
-    .main { padding: 32px 20px 48px; }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.12; margin: 0 0 10px; }
+    .subtitle { font-size: 16.5px; line-height: 1.5; color: #dce4f2; max-width: 960px; margin: 0; }
+    .main { padding: 26px 20px 48px; }
+
+    /* Editorial Intro Section */
+    .intro-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 12px rgba(16,36,74,0.06);
+    }
+    .intro-head {
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid #e9eef5;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfbf9 100%);
+    }
+    .intro-head h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin: 0;
+    }
+    .intro-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .intro-step {
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .intro-step + .intro-step {
+      border-top: 1px solid #e9eef5;
+    }
+    @media (min-width: 820px) {
+      .intro-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .intro-step {
+        padding: 18px 22px 20px;
+      }
+      .intro-step + .intro-step {
+        border-top: none;
+        border-left: 1px solid #e9eef5;
+      }
+    }
+    .step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .step-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--blush);
+      color: var(--burgundy);
+      border: 1px solid var(--blush-border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tool-pill:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #fff;
+    }
+    .step-title {
+      font-size: 15.5px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+    .step-desc {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--muted);
+      margin: 0;
+    }
+    .step-desc a {
+      color: var(--burgundy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(131,5,29,0.35);
+      text-underline-offset: 2px;
+    }
+    .step-desc a:hover {
+      text-decoration-color: var(--burgundy);
+    }
+    .intro-tip {
+      background: var(--blush);
+      border-top: 1px solid var(--blush-border);
+      padding: 11px 24px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .intro-tip strong {
+      color: var(--burgundy);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -138,16 +267,56 @@
       </div>
       <h1 class="serif">Keep Moorlands Together — Parent Action Toolkit</h1>
       <p class="subtitle">
-        Interactive email builders, plain-English talking points, and printable handouts—every single figure verified directly against Northshore School District&rsquo;s June 2026 Capital Facilities Plan and November 2026 Closure Analysis.
+        Everything you need to speak up for Moorlands in 60 seconds—backed by Northshore&rsquo;s own numbers.
       </p>
     </div>
   </header>
 
   <main class="main">
     <div class="container">
+      <section class="intro-box" aria-labelledby="how-to-use-heading">
+        <div class="intro-head">
+          <div class="kicker">Start Here · Make Your Voice Count in 3 Minutes</div>
+          <h2 id="how-to-use-heading" class="serif">How to Use This Toolkit</h2>
+        </div>
+        <div class="intro-steps">
+          <div class="intro-step">
+            <div class="step-meta">
+              <span class="step-num">Step 1</span>
+              <span class="step-links"><a href="top-5-facts.html" class="tool-pill">Tool 1&nbsp;&rarr;</a></span>
+            </div>
+            <h3 class="step-title">Catch up in 2 minutes</h3>
+            <p class="step-desc">Skim the 5 plain-English reasons why closing Moorlands doesn&rsquo;t add up, or grab the <a href="pdfs/Handout_1_Save_Moorlands_Top_5_Facts.pdf" target="_blank" rel="noopener" style="white-space:nowrap;">2-page handout</a> for a neighbor.</p>
+          </div>
+          <div class="intro-step">
+            <div class="step-meta">
+              <span class="step-num">Step 2</span>
+              <span class="step-links">
+                <a href="pick-your-cause.html" class="tool-pill">Tool 2&nbsp;&rarr;</a>
+                <span>or</span>
+                <a href="reach-the-board.html" class="tool-pill">Tool 3&nbsp;&rarr;</a>
+              </span>
+            </div>
+            <h3 class="step-title">Send a 60-second personal email</h3>
+            <p class="step-desc">Check 1–2 issues your family cares about to build an email in your own voice—or tailor a note to each of the 5 Board Directors.</p>
+          </div>
+          <div class="intro-step">
+            <div class="step-meta">
+              <span class="step-num">Step 3</span>
+              <span class="step-links"><a href="stop-the-clock.html" class="tool-pill">Track 4&nbsp;&rarr;</a></span>
+            </div>
+            <h3 class="step-title">Share across all 4 schools</h3>
+            <p class="step-desc">Connect with Sunrise, Cottage Lake, and Hollywood Hill families to challenge NSD&rsquo;s premature 90-day closure clock.</p>
+          </div>
+        </div>
+        <div class="intro-tip">
+          <strong>Why personal notes win:</strong> Identical form letters get skimmed—short, respectful emails in your own words move votes, and it only takes 3 of 5 Directors to keep Moorlands open.
+        </div>
+      </section>
+
       <div class="grid">
         <!-- Card 1 -->
-        <article class="card">
+        <article id="tool-1" class="card">
           <div class="kicker">Tool 1 · 2-Page Overview &amp; Scorecard</div>
           <h2 class="serif">5 Reasons to Keep Moorlands Open</h2>
           <p>Start here for a quick, plain-English summary of the Feb. 2026 bond bait-and-switch, Arrowhead capacity math, walkability, fragile savings &amp; unpriced Shelton View busing, and a full Moorlands vs. Arrowhead scorecard.</p>
@@ -156,13 +325,13 @@
             <li>Ready to share with neighbors or print front-and-back</li>
           </ul>
           <div class="actions">
-            <a href="top-5-facts.html" class="btn-primary btn-navy">Open Interactive Fact Sheet &rarr;</a>
+            <a href="top-5-facts.html" class="btn-primary btn-navy">Open Interactive Fact Sheet&nbsp;&rarr;</a>
             <a href="pdfs/Handout_1_Save_Moorlands_Top_5_Facts.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 2-Page Print PDF</a>
           </div>
         </article>
 
         <!-- Card 2 -->
-        <article class="card featured">
+        <article id="tool-2" class="card featured">
           <div class="kicker">Tool 2 · 9 Causes + Live Email Builder</div>
           <h2 class="serif">Pick Your Cause &amp; Draft Your Email</h2>
           <p>Browse all 9 issues—from Arrowhead overcrowding &amp; aging portables, Kenmore traffic, and fragile Shelton View busing math to the 2030 bond double standard—check 1–2 points you care about, and generate a personal email in 60 seconds.</p>
@@ -171,13 +340,13 @@
             <li>Built-in <strong>Email Draft Builder</strong> (Email App, Gmail, or Copy)</li>
           </ul>
           <div class="actions">
-            <a href="pick-your-cause.html" class="btn-primary">Open Cause Picker &amp; Email Builder &rarr;</a>
+            <a href="pick-your-cause.html" class="btn-primary">Open Cause Picker &amp; Email Builder&nbsp;&rarr;</a>
             <a href="pdfs/Handout_2_Pick_Your_Cause_Worksheet.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 3-Page Print PDF</a>
           </div>
         </article>
 
         <!-- Card 3 -->
-        <article class="card">
+        <article id="tool-3" class="card">
           <div class="kicker">Tool 3 · Director-by-Director Guide</div>
           <h2 class="serif">How to Reach the 5 Board Directors</h2>
           <p>See what matters most to each of Northshore&rsquo;s five volunteer Directors (including the three seats on the November 2027 ballot) and launch a tailored email to each one.</p>
@@ -186,13 +355,13 @@
             <li>4-step message recipe + Page 3 citation &amp; Policy 9270 cheat sheet</li>
           </ul>
           <div class="actions">
-            <a href="reach-the-board.html" class="btn-primary btn-navy">Open Director Guide &amp; Emailer &rarr;</a>
+            <a href="reach-the-board.html" class="btn-primary btn-navy">Open Director Guide &amp; Emailer&nbsp;&rarr;</a>
             <a href="pdfs/Handout_3_How_to_Appeal_to_the_Board.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 3-Page Print PDF</a>
           </div>
         </article>
 
         <!-- Card 4 -->
-        <article class="card featured">
+        <article id="track-4" class="card featured">
           <div class="kicker">Track 4 · Cross-School Tactical Track · All 4 Schools</div>
           <h2 class="serif">Stop the Premature 90-Day Clock</h2>
           <p>See how Moorlands, Sunrise, Cottage Lake, and Hollywood Hill families can use the 2024 <em>Olympia</em> court precedent to stop a rushed March vote—forcing missing Jan./Feb. data into the open and keeping Board incumbents accountable into <strong>May 3–7 candidate filing</strong>.</p>
@@ -201,7 +370,7 @@
             <li>1-click <strong>Group-Chat Message</strong> &amp; Dec. 1–3 Zoom Q&amp;A prompts</li>
           </ul>
           <div class="actions">
-            <a href="stop-the-clock.html" class="btn-primary">Open Track 4 Toolkit &rarr;</a>
+            <a href="stop-the-clock.html" class="btn-primary">Open Track 4 Toolkit&nbsp;&rarr;</a>
             <a href="pdfs/Handout_4_Stop_the_90_Day_Clock.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 2-Page Print PDF</a>
           </div>
         </article>
