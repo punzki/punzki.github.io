@@ -996,9 +996,90 @@
         background: transparent !important;
       }
     }
+
+    /* Unified V1 Cross-Site Top Navigation (Screen Only) */
+    .v1-unified-nav {
+      background: #0b1a36;
+      border-bottom: 2px solid #83051d;
+      padding: 8px 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.25;
+      -webkit-font-smoothing: antialiased;
+    }
+    .v1-unified-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .v1-unified-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .v1-unified-nav-link {
+      display: inline-flex;
+      align-items: center;
+      color: #dce4f2 !important;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .v1-unified-nav-link:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff !important;
+    }
+    .v1-unified-nav-link[aria-current="page"] {
+      background: #83051d !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+    .v1-unified-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .v1-unified-nav-cta:hover {
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    @media print {
+      .v1-unified-nav { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
+  <nav class="v1-unified-nav no-print" aria-label="Primary navigation">
+    <div class="v1-unified-nav-inner">
+      <div class="v1-unified-nav-links">
+        <a href="index.html" class="v1-unified-nav-link" aria-current="page">Toolkit Home</a>
+        <a href="top-5-facts.html" class="v1-unified-nav-link">The 5 Facts</a>
+        <a href="pick-your-cause.html" class="v1-unified-nav-link">Pick Your Cause</a>
+        <a href="reach-the-board.html" class="v1-unified-nav-link">School Board</a>
+        <a href="stop-the-clock.html" class="v1-unified-nav-link">Pause the Clock</a>
+        <a href="shelton-view.html" class="v1-unified-nav-link">Shelton View</a>
+      </div>
+      <a href="mailto:schoolboard@nsd.org?subject=Please%20Keep%20Moorlands%20Elementary%20Open" class="v1-unified-nav-cta">Email the Board &rarr;</a>
+    </div>
+  </nav>
   <header class="hero">
     <div class="container">
       <div class="pill-row">
@@ -1036,7 +1117,7 @@
             <div class="step-meta">
               <span class="step-num">Step 2</span>
               <span class="step-links">
-                <a href="pick-your-cause.html" class="tool-pill">10 Issues&nbsp;&rarr;</a>
+                <a href="pick-your-cause.html" class="tool-pill">Pick Your Cause&nbsp;&rarr;</a>
                 <span>or</span>
                 <a href="reach-the-board.html" class="tool-pill">5 Directors&nbsp;&rarr;</a>
               </span>
@@ -1077,14 +1158,14 @@
         <!-- Card 2 -->
         <article id="tool-2" class="card featured">
           <div class="kicker">Personal Email Builder · 10 Neighborhood Issues</div>
-          <h2 class="serif">All 10 Issues &amp; Email Builder</h2>
+          <h2 class="serif">Pick Your Cause &amp; Email Builder</h2>
           <p>Browse ten neighborhood concerns&mdash;including walkability, classrooms, <a href="https://resources.finalsite.net/images/v1784661181/nsdorg/tvdfosbqbzuxqlz9i8rc/2026NSDCFPFinal_BoardApproved_20260622.pdf#page=9" class="source-trigger" data-source-id="cfp-10048-growth" target="_blank" rel="noopener noreferrer">June vs. Nov. enrollment numbers</a>, and Shelton View busing&mdash;check one or two points you care about, and assemble a personal note in 60 seconds.</p>
           <ul class="bullets">
             <li>1-click <strong>Copy Starter</strong> quotes &amp; category filters</li>
             <li>Built-in <strong>Email Draft Builder</strong> (Email App, Gmail, or Copy)</li>
           </ul>
           <div class="actions">
-            <a href="pick-your-cause.html" class="btn-primary">All 10 Issues &amp; Email Builder&nbsp;&rarr;</a>
+            <a href="pick-your-cause.html" class="btn-primary">Pick Your Cause &amp; Email Builder&nbsp;&rarr;</a>
             <a href="pdfs/Handout_2_Pick_Your_Cause_Worksheet.pdf" target="_blank" rel="noopener" class="btn-secondary">Download 3-Page Print PDF</a>
           </div>
         </article>

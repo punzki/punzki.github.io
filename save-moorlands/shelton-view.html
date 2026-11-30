@@ -1590,16 +1590,95 @@
       .motion-list li { margin-bottom: 3.5px !important; }
       .p2-footer { padding: 8px 16px !important; font-size: 8.8px !important; }
     }
+
+    /* Unified V1 Cross-Site Top Navigation (Screen Only) */
+    .v1-unified-nav {
+      background: #0b1a36;
+      border-bottom: 2px solid #83051d;
+      padding: 8px 16px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.25;
+      -webkit-font-smoothing: antialiased;
+    }
+    .v1-unified-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .v1-unified-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .v1-unified-nav-link {
+      display: inline-flex;
+      align-items: center;
+      color: #dce4f2 !important;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .v1-unified-nav-link:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff !important;
+    }
+    .v1-unified-nav-link[aria-current="page"] {
+      background: #83051d !important;
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+    .v1-unified-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff !important;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .v1-unified-nav-cta:hover {
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    @media print {
+      .v1-unified-nav { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
 
   <!-- Self-Contained Sticky Utility / Navigation Bar (Screen Only) -->
-  <nav class="utility-bar no-print" aria-label="Shelton View Family Guide Actions">
+    <nav class="v1-unified-nav no-print" aria-label="Primary navigation">
+    <div class="v1-unified-nav-inner">
+      <div class="v1-unified-nav-links">
+        <a href="index.html" class="v1-unified-nav-link">Toolkit Home</a>
+        <a href="top-5-facts.html" class="v1-unified-nav-link">The 5 Facts</a>
+        <a href="pick-your-cause.html" class="v1-unified-nav-link">Pick Your Cause</a>
+        <a href="reach-the-board.html" class="v1-unified-nav-link">School Board</a>
+        <a href="stop-the-clock.html" class="v1-unified-nav-link">Pause the Clock</a>
+        <a href="shelton-view.html" class="v1-unified-nav-link" aria-current="page">Shelton View</a>
+      </div>
+      <a href="pdfs/Handout_5_Shelton_View_Families_Guide.pdf" target="_blank" rel="noopener" class="v1-unified-nav-cta">Download Print PDF &darr;</a>
+    </div>
+  </nav>
+  <div class="utility-bar no-print" role="region" aria-label="Shelton View Page Actions">
     <div class="utility-inner">
       <div class="utility-note">
-        <a href="index.html" class="btn-home">&larr; Toolkit Home</a>
-        <span class="utility-dot"></span>
         <span><strong style="color:var(--navy);">Shelton View &amp; Bothell Family Guide</strong> &middot; Prints to <strong>2 US Letter pages</strong></span>
       </div>
       <div class="utility-actions">
@@ -1621,7 +1700,7 @@
         </button>
       </div>
     </div>
-  </nav>
+  </div>
 
   <main class="main-wrap">
 
