@@ -1261,6 +1261,261 @@
 
     .print-only { display: none; }
 
+    /* Share Graphic Button & Modal (Screen Only) */
+    .quote-label-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .share-graphic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      color: var(--burgundy);
+      border: 1px solid #e4c1c9;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .share-graphic-btn:hover {
+      background: var(--burgundy);
+      color: #ffffff;
+      border-color: var(--burgundy);
+    }
+
+    .graphic-share-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(10, 23, 48, 0.56);
+      backdrop-filter: blur(2px);
+    }
+
+    .graphic-share-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1060;
+      margin: auto;
+      width: min(480px, calc(100vw - 24px));
+      height: fit-content;
+      max-height: calc(100vh - 24px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 8px;
+      box-shadow: 0 24px 56px rgba(10, 23, 48, 0.28);
+      outline: none;
+    }
+
+    .gsm-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .gsm-head-main { min-width: 0; flex: 1 1 auto; }
+    .gsm-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      line-height: 1.3;
+    }
+    .gsm-title {
+      margin: 3px 0 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.22;
+      color: var(--navy-deep);
+    }
+    .gsm-head-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .gsm-step-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .gsm-step-btn:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .gsm-close {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .gsm-close:hover { background: var(--canvas); border-color: var(--border); color: var(--ink); }
+
+    .gsm-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gsm-preview-wrap {
+      position: relative;
+      width: min(296px, 100%);
+      margin-inline: auto;
+      aspect-ratio: 4 / 5;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #edf0f5;
+      border: 1px solid var(--border);
+    }
+    .gsm-preview-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gsm-preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .gsm-fullres-link {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .gsm-fullres-link:hover { color: var(--burgundy); }
+
+    .gsm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .gsm-actions > * {
+      flex: 1 1 160px;
+      justify-content: center;
+    }
+    .gsm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--burgundy);
+      color: #ffffff;
+      border: 1px solid var(--burgundy);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .gsm-btn-primary:hover { background: var(--burgundy-dark); }
+    .gsm-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .gsm-btn-secondary:hover { background: var(--navy-deep); }
+
+    .gsm-caption-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 11px 12px;
+    }
+    .gsm-caption-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .gsm-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gsm-copy-btn:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .gsm-copy-btn.is-copied { background: #1f6b48; border-color: #1f6b48; color: #ffffff; }
+    .gsm-caption-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
     /* =====================================================================
        EXACT 3-PAGE US LETTER PRINT LAYOUT (Handout_2_Pick_Your_Cause_Worksheet.pdf)
        ===================================================================== */
@@ -1293,6 +1548,10 @@
       }
 
       .no-print,
+      #graphic-share-modal,
+      #graphic-share-backdrop,
+      .share-graphic-btn,
+      .graphics-gallery-band,
       .topbar,
       .chapter-rail,
       .filter-band,
@@ -1633,7 +1892,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-1"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="bond-promises"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-1"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-1" class="quote-text">&ldquo;Before the Feb. 2026 vote, NSD&rsquo;s bond webpage pitched specific upgrades for Moorlands, Sunrise, Cottage Lake, and Hollywood Hill—$33.7M in 2026-bond work, including $7.02M at Moorlands. Leaning on vague language in the bond&rsquo;s resolution eight months later to close those schools and turn Moorlands into a swing site breaks voter trust ahead of the 2030 bond.&rdquo;</p>
             </div>
@@ -1661,7 +1923,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-2"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="bond-double-standard"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-2"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-2" class="quote-text">&ldquo;If a 2030 bond isn&rsquo;t guaranteed, NSD has no funded rebuild pipeline after Shelton View in 2030 to justify closing a thriving school for a permanent swing site—and NSD&rsquo;s own consolidation plan relies on a 2030 bond too. Dismissing community alternatives over 2030 bond uncertainty is a double standard; please model keeping Moorlands open.&rdquo;</p>
             </div>
@@ -1689,7 +1954,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-3"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="pause-the-clock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-3"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-3" class="quote-text">&ldquo;In March 2024, a Washington judge halted Olympia&rsquo;s closures for starting the 90-day clock before completing the analysis. Please pause NSD&rsquo;s clock and start a clean 90-day review only after January&rsquo;s forecast, traffic, Special Ed, and swing-site studies are finished.&rdquo;</p>
             </div>
@@ -1754,7 +2022,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-4"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="moorlands-thriving"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-4"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-4" class="quote-text">&ldquo;Moorlands isn&rsquo;t a small school—we have 440 resident and 460 attending students, 73 per grade, and zero split classes for two years straight. Why dismantle a thriving school for a plan that still drops Arrowhead to 395 by 2030?&rdquo;</p>
             </div>
@@ -1782,7 +2053,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-5"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="arrowhead-overcrowding"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-5"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-5" class="quote-text">&ldquo;Arrowhead has only 326 permanent seats for 463 incoming students—142% of permanent capacity—squeezing small-group and IEP support space and relying on five 1988&ndash;1997 portables with no funded fix. Moorlands already fits every student indoors in 510 permanent seats with zero portables.&rdquo;</p>
             </div>
@@ -1810,7 +2084,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-6"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="walkability-traffic"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-6"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-6" class="quote-text">&ldquo;199 Moorlands kids walk safely today. Shifting them to 4 routes that leave 40&ndash;51 kids unseated—while doubling buses and nearly doubling students at Arrowhead with $0 budgeted for Kenmore traffic—creates a real safety hazard.&rdquo;</p>
             </div>
@@ -1875,7 +2152,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-7"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="forecast-flip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-7"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-7" class="quote-text">&ldquo;In June, Northshore certified growth to 10,048 K&ndash;5 students to collect $8,400&ndash;$11,395 per home in 100%-elementary growth impact fees. Five months later, an internal draft slashed that by 1,678 students using flat multipliers—before January&rsquo;s demographer report even arrives.&rdquo;</p>
             </div>
@@ -1903,7 +2183,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-8"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="paper-savings"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-8"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-8" class="quote-text">&ldquo;Net savings are only $1.16M&ndash;$1.21M a year with 0% attrition modeled—losing ~75 scattered students (before teacher cuts), or ~135&ndash;190 even after cutting classroom teachers, wipes out every dollar (F-195 ~$16K gross / ~$6.3K&ndash;$8.8K net). Shifting $134,832 in moving costs off-book and budgeting $0 for 2 years of Shelton View busing hides both the cost and the safety risk.&rdquo;</p>
             </div>
@@ -1931,7 +2214,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-9"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="unstudied-lots"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-9"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-9" class="quote-text">&ldquo;The 91-page closure report dismisses Moorlands over drop-off and site constraints, yet Northshore&rsquo;s own June facilities plan lists 6 adjacent district-owned lots—2 acres right beside Moorlands Park (~5 ac + ~2 ac = ~7 ac)—never studied once in the report.&rdquo;</p>
             </div>
@@ -1959,7 +2245,10 @@
             <div class="quote-box">
               <div class="quote-label">
                 <span>In Your Own Words</span>
-                <button type="button" class="copy-btn no-print" data-copy-target="quote-10"><span>Copy Starter</span></button>
+                <div class="quote-label-actions no-print">
+                  <button type="button" class="share-graphic-btn no-print" data-share-graphic="funded-8m-relocation"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share Graphic</span></button>
+                  <button type="button" class="copy-btn no-print" data-copy-target="quote-10"><span>Copy Starter</span></button>
+                </div>
               </div>
               <p id="quote-10" class="quote-text">&ldquo;Before the February bond vote, NSD&rsquo;s task force built $8M into the $698M bond for temporary student relocation because it was &lsquo;cheaper than [a] swing site,&rsquo; and closing Moorlands never appeared until April 2, 2026. Today NSD claims a swing site was &lsquo;priced at approximately $40 million,&rsquo; yet the task force&rsquo;s own packet has zero cost breakdown—just an unpriced map of free district-owned land at 19827 88th Ave NE, 1.3 miles from Shelton View.&rdquo;</p>
             </div>
@@ -2796,6 +3085,313 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
         if (activeTrigger && !popover.hidden) positionPopover(activeTrigger);
+      });
+    }
+  })();
+  </script>
+
+  <div id="graphic-share-backdrop" class="graphic-share-backdrop no-print" aria-hidden="true" hidden></div>
+  <div id="graphic-share-modal" class="graphic-share-modal no-print" role="dialog" aria-modal="true" aria-labelledby="gsm-title" tabindex="-1" hidden>
+    <div class="gsm-header">
+      <div class="gsm-head-main">
+        <div id="gsm-tag" class="gsm-tag"></div>
+        <h3 id="gsm-title" class="gsm-title"></h3>
+      </div>
+      <div class="gsm-head-controls">
+        <button type="button" id="gsm-prev" class="gsm-step-btn" aria-label="Previous graphic">&lsaquo; Prev</button>
+        <button type="button" id="gsm-next" class="gsm-step-btn" aria-label="Next graphic">Next &rsaquo;</button>
+        <button type="button" id="gsm-close" class="gsm-close" aria-label="Close share graphic dialog">&times;</button>
+      </div>
+    </div>
+    <div class="gsm-body">
+      <div class="gsm-preview-wrap">
+        <img id="gsm-img" src="" alt="" decoding="async" />
+      </div>
+      <div class="gsm-preview-meta">
+        <span id="gsm-counter"></span>
+        <a id="gsm-fullres" class="gsm-fullres-link" href="#" target="_blank" rel="noopener noreferrer">Open Full Res &#8599;</a>
+      </div>
+      <div class="gsm-actions">
+        <button type="button" id="gsm-native-share" class="gsm-btn-primary" hidden>Share Image</button>
+        <a id="gsm-download" class="gsm-btn-secondary" href="#" download>Download PNG (4:5)</a>
+      </div>
+      <div class="gsm-caption-box">
+        <div class="gsm-caption-head">
+          <span>Ready-to-Post Caption</span>
+          <button type="button" id="gsm-copy-caption" class="gsm-copy-btn">Copy Post Caption</button>
+        </div>
+        <p id="gsm-caption" class="gsm-caption-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  window.SAVE_MOORLANDS_GRAPHICS = [
+    {
+      id: "bond-promises",
+      issueNum: 1,
+      tag: "Feb. 2026 Bond",
+      title: "The Feb. 2026 Bond Bait-and-Switch",
+      thumb: "infographics/Feb_2026_Bond_Bait_and_Switch_4x5.webp",
+      png: "infographics/Feb_2026_Bond_Bait_and_Switch_4x5.png",
+      caption: "In February 2026, voters approved NSD’s $698M bond after the district’s webpage promised $33.7M in upgrades across Moorlands ($7.02M), Cottage Lake, Sunrise, and Hollywood Hill—only to propose closing all four schools 8 months later. See the official NSD records and how to speak up: SaveMoorlands.com"
+    },
+    {
+      id: "bond-double-standard",
+      issueNum: 2,
+      tag: "2030 Bond Standard",
+      title: "No 2030 Bond? Then No Need for a Permanent Swing Site",
+      thumb: "infographics/2030_Bond_Double_Standard_4x5.webp",
+      png: "infographics/2030_Bond_Double_Standard_4x5.png",
+      caption: "NSD staff dismissed parent alternatives because a 2030 bond “isn’t guaranteed”—yet without a 2030 bond, NSD has zero funded rebuilds after Shelton View in 2030 to justify closing Moorlands as a permanent swing site. Read the full breakdown from NSD’s own reports: SaveMoorlands.com"
+    },
+    {
+      id: "pause-the-clock",
+      issueNum: 3,
+      tag: "90-Day Clock Rush",
+      title: "Rushing to Close Four Schools Before the Facts Are In",
+      thumb: "infographics/Pause_the_90_Day_Clock_4x5.webp",
+      png: "infographics/Pause_the_90_Day_Clock_4x5.png",
+      caption: "NSD started the 90-day school closure clock on Nov. 23 before finishing its January 2027 enrollment forecast, Special Education walkthroughs, traffic studies, or swing-site busing budgets ($0). Ask the School Board to pause the clock until the homework is done: SaveMoorlands.com"
+    },
+    {
+      id: "moorlands-thriving",
+      issueNum: 4,
+      tag: "Moorlands Is Thriving",
+      title: "460 Students. Zero Split Classes. Not a Small School.",
+      thumb: "infographics/Moorlands_Is_Thriving_Not_Small_4x5.webp",
+      png: "infographics/Moorlands_Is_Thriving_Not_Small_4x5.png",
+      caption: "Moorlands Elementary serves 460 students (~73 per grade) with zero split-grade classes, zero portables, 199 neighborhood walkers, and a 2024 roof—even NSD’s own report admits closing Moorlands “is not about its own size.” Learn more and share your voice: SaveMoorlands.com"
+    },
+    {
+      id: "arrowhead-overcrowding",
+      issueNum: 5,
+      tag: "Arrowhead Capacity",
+      title: "463 Kids. 326 Permanent Seats. Pushed Into Aging Portables.",
+      thumb: "infographics/Arrowhead_Overcrowding_and_Portables_4x5.webp",
+      png: "infographics/Arrowhead_Overcrowding_and_Portables_4x5.png",
+      caption: "Splitting Moorlands packs 463 consolidated students onto Arrowhead’s 326-seat permanent building (142% of permanent capacity) and into aging 1988–1997 portables with $0 funded for replacement. Both Kenmore schools deserve investment, not overcrowding: SaveMoorlands.com"
+    },
+    {
+      id: "walkability-traffic",
+      issueNum: 6,
+      tag: "Walkability & Streets",
+      title: "199 Walkers Pushed Off Safe Sidewalks — $0 for Kenmore Streets",
+      thumb: "infographics/Walkability_and_Kenmore_Traffic_4x5.webp",
+      png: "infographics/Walkability_and_Kenmore_Traffic_4x5.png",
+      caption: "Closing Moorlands wipes out 199 safe neighborhood walk routes—adding 4 bus routes that leave 40–51 former walkers unseated while jumping Arrowhead to 463 students where drop-off already backs into Kenmore streets with $0 budgeted for traffic fixes. Details at SaveMoorlands.com"
+    },
+    {
+      id: "forecast-flip",
+      issueNum: 7,
+      tag: "Forecast Flip",
+      title: "Growing in June. Shrinking in November. 1,678 Students Erased.",
+      thumb: "infographics/Forecast_Flip_and_Growth_Fees_4x5.webp",
+      png: "infographics/Forecast_Flip_and_Growth_Fees_4x5.png",
+      caption: "In June 2026, the NSD Board certified K–5 growth to 10,048 students to collect $8,400–$11,395 per new home in growth impact fees—then 5 months later used an internal draft slashing 1,678 students to justify closing four schools before January’s demographer report arrives. See the receipts: SaveMoorlands.com"
+    },
+    {
+      id: "paper-savings",
+      issueNum: 8,
+      tag: "Paper Savings",
+      title: "Paper Savings. Hidden Costs. $0 for Shelton View Busing.",
+      thumb: "infographics/Paper_Savings_and_Hidden_Costs_4x5.webp",
+      png: "infographics/Paper_Savings_and_Hidden_Costs_4x5.png",
+      caption: "NSD’s projected $1.16M–$1.21M/yr savings from closing Moorlands assumes 0% student departures—meaning ~75 departing students (or ~135–190 after teacher cuts) wipe out every dollar of savings, while budgeting $0 to bus ~500 Shelton View students for two years. See the math: SaveMoorlands.com"
+    },
+    {
+      id: "unstudied-lots",
+      issueNum: 9,
+      tag: "6 Unstudied Lots",
+      title: "They Already Own the Land Next Door. They Never Studied It.",
+      thumb: "infographics/Six_Adjacent_Lots_Never_Studied_4x5.webp",
+      png: "infographics/Six_Adjacent_Lots_Never_Studied_4x5.png",
+      caption: "NSD’s Closure Analysis faults Moorlands’ site size and drop-off loop—without once mentioning the 6 undeveloped NSD-owned lots (~2 acres) right next door beside Moorlands Park listed in NSD’s own June 2026 Capital Facilities Plan. Read the official records: SaveMoorlands.com"
+    },
+    {
+      id: "funded-8m-relocation",
+      issueNum: 10,
+      tag: "$8M Bond Relocation",
+      title: "Voters Already Funded $8M for Relocation — Zero “$40M” Cost Study",
+      thumb: "infographics/Funded_8M_Relocation_and_Unpriced_40M_Claim_4x5.webp",
+      png: "infographics/Funded_8M_Relocation_and_Unpriced_40M_Claim_4x5.png",
+      caption: "Before the Feb. 2026 bond vote, NSD’s task force built $8M into the $698M bond for temporary Shelton View relocation (“cheaper than [a] swing site”), and closing Moorlands never appeared until April 2. Today’s “~$40M” swing-site excuse has zero cost breakdown—even on free NSD-owned Bothell land 1.3 miles away: SaveMoorlands.com"
+    },
+    {
+      id: "shelton-view-neighbors",
+      issueNum: null,
+      tag: "Shelton View Guide",
+      title: "Shelton View Families: You Voted for a Safe Rebuild",
+      thumb: "infographics/Shelton_View_Neighbors_4x5.webp",
+      png: "infographics/Shelton_View_Neighbors_4x5.png",
+      caption: "Shelton View families voted for a safe new school—not two years of cross-town busing onto church-staged Kenmore streets with $0 budgeted, or 5 Bothell neighborhoods split into Kenmore Middle School for grades 6–8. Both communities can win with zero closures: SaveMoorlands.com"
+    },
+    {
+      id: "impact-fee-high-range",
+      issueNum: null,
+      tag: "$11,395 Growth Fees",
+      title: "Claimed Growth to Charge $11,395 a Home. Now Closing Schools.",
+      thumb: "infographics/High_Range_Forecast_and_Impact_Fees_4x5.webp",
+      png: "infographics/High_Range_Forecast_and_Impact_Fees_4x5.png",
+      caption: "To keep collecting up to $11,395 per new home in elementary growth fees, NSD skipped its own demographer’s recommended forecast (which showed a +283-seat elementary surplus)—and is now rushing to close four neighborhood elementary schools. See the full paper trail: SaveMoorlands.com"
+    }
+  ];
+
+  (function () {
+    'use strict';
+    var ITEMS = window.SAVE_MOORLANDS_GRAPHICS || [];
+    var modal = document.getElementById('graphic-share-modal');
+    var backdrop = document.getElementById('graphic-share-backdrop');
+    if (!modal || !backdrop || !ITEMS.length) return;
+
+    var tagEl = document.getElementById('gsm-tag');
+    var titleEl = document.getElementById('gsm-title');
+    var imgEl = document.getElementById('gsm-img');
+    var counterEl = document.getElementById('gsm-counter');
+    var fullresEl = document.getElementById('gsm-fullres');
+    var nativeShareBtn = document.getElementById('gsm-native-share');
+    var downloadEl = document.getElementById('gsm-download');
+    var captionEl = document.getElementById('gsm-caption');
+    var copyBtn = document.getElementById('gsm-copy-caption');
+    var prevBtn = document.getElementById('gsm-prev');
+    var nextBtn = document.getElementById('gsm-next');
+    var closeBtn = document.getElementById('gsm-close');
+
+    var activeIndex = 0;
+    var lastTrigger = null;
+
+    var canShareFiles = (function () {
+      if (!navigator.share || typeof navigator.canShare !== 'function' || typeof File !== 'function') return false;
+      try {
+        return navigator.canShare({ files: [new File([''], 'test.png', { type: 'image/png' })] });
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve();
+        } catch (err) {
+          document.body.removeChild(ta);
+          reject(err);
+        }
+      });
+    }
+
+    function renderModal(idx) {
+      activeIndex = ((idx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+      var item = ITEMS[activeIndex];
+      var prefix = item.issueNum ? ('Issue ' + item.issueNum + ' · ') : '';
+      tagEl.textContent = prefix + item.tag;
+      titleEl.textContent = item.title;
+      imgEl.src = item.thumb;
+      imgEl.alt = item.title;
+      counterEl.textContent = (activeIndex + 1) + ' of ' + ITEMS.length + ' · 2160×2700 PNG';
+      fullresEl.href = item.png;
+      downloadEl.href = item.png;
+      downloadEl.setAttribute('download', item.png.split('/').pop());
+      captionEl.textContent = item.caption;
+      if (nativeShareBtn) nativeShareBtn.hidden = !canShareFiles;
+      if (copyBtn) {
+        copyBtn.classList.remove('is-copied');
+        copyBtn.textContent = 'Copy Post Caption';
+      }
+    }
+
+    function openGraphicModal(idOrIndex, triggerEl) {
+      var idx = typeof idOrIndex === 'number'
+        ? idOrIndex
+        : ITEMS.findIndex(function (g) { return g.id === idOrIndex; });
+      if (idx < 0) idx = 0;
+      lastTrigger = triggerEl || document.activeElement;
+      renderModal(idx);
+      backdrop.hidden = false;
+      modal.hidden = false;
+      modal.focus({ preventScroll: true });
+    }
+
+    function closeGraphicModal(restoreFocus) {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      backdrop.hidden = true;
+      if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus({ preventScroll: true });
+      }
+      lastTrigger = null;
+    }
+
+    document.querySelectorAll('[data-share-graphic]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openGraphicModal(btn.getAttribute('data-share-graphic'), btn);
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { renderModal(activeIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { renderModal(activeIndex + 1); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeGraphicModal(true); });
+    backdrop.addEventListener('click', function () { closeGraphicModal(true); });
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeGraphicModal(true);
+      } else if (e.key === 'ArrowLeft') {
+        renderModal(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        renderModal(activeIndex + 1);
+      }
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var item = ITEMS[activeIndex];
+        if (!item) return;
+        copyTextSafe(item.caption).then(function () {
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = 'Copied! ✓';
+          setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = 'Copy Post Caption';
+          }, 2000);
+        });
+      });
+    }
+
+    if (nativeShareBtn) {
+      nativeShareBtn.addEventListener('click', function () {
+        var item = ITEMS[activeIndex];
+        if (!item || !canShareFiles) return;
+        var origText = nativeShareBtn.textContent;
+        nativeShareBtn.textContent = 'Preparing…';
+        nativeShareBtn.disabled = true;
+        fetch(item.png)
+          .then(function (res) { return res.blob(); })
+          .then(function (blob) {
+            var fname = item.png.split('/').pop() || 'save-moorlands-graphic.png';
+            var file = new File([blob], fname, { type: 'image/png' });
+            return navigator.share({ files: [file], title: item.title, text: item.caption });
+          })
+          .catch(function () {})
+          .finally(function () {
+            nativeShareBtn.textContent = origText;
+            nativeShareBtn.disabled = false;
+          });
       });
     }
   })();
